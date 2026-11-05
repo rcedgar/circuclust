@@ -1638,9 +1638,12 @@ const char *PctStr(double x, double y)
 		else
 			return "inf%";
 		}
-	static char Str[16];
+	static char Str[16+1];
 	double p = x*100.0/y;
-	sprintf(Str, "%5.1f%%", p);
+	if (p < 0.1)
+		snprintf(Str, 16, "%.3g%%", p);
+	else
+		snprintf(Str, 16, "%5.1f%%", p);
 	return Str;
 	}
 
