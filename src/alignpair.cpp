@@ -177,6 +177,7 @@ void AlignPairPlusOnly(const string &LabelQ, const string &Q,
 	ViterbiFastMem(Mem, Q2, T, *PI);
 
 	PI->GetPathStr(AD.m_DoublePath);
+	ObjMgr::Down(PI);
 
 	uint StartPosQ = UINT_MAX;
 
