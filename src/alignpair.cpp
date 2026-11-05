@@ -235,3 +235,22 @@ void AlignPair(
 		AD.m_Plus = false;
 		}
 	}
+
+void AlignPairStrand(
+  const string &LabelQ, const string &SeqQ,
+  const string &LabelT, const string &SeqT,
+  bool Plus, AlnData &AD)
+	{
+	if (Plus)
+		{
+		AlignPairPlusOnly(LabelQ, SeqQ, LabelT, SeqT, AD);
+		AD.m_Plus = true;
+		}
+	else
+		{
+		string SeqQRC = SeqQ;
+		RevCompInPlace(SeqQRC);
+		AlignPairPlusOnly(LabelQ, SeqQRC, LabelT, SeqT, AD);
+		AD.m_Plus = false;
+		}
+	}

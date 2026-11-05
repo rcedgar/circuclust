@@ -136,44 +136,176 @@ static unsigned GetUniqueWordsInCommon(const string &Target)
 	return Count;
 	}
 
-void USortS(const string &Query, uint MinTargetLength, uint MaxTargetLength, 
-  const SeqDB &DB, vector<unsigned> &WordCounts, vector<unsigned> &Order)
-	{
-	//CheckDB();
+static byte **g_PlusBits;
+static byte **g_MinusBits;
+static unsigned g_BitsThreads;
 
+struct CmpWordDesc
+	{
+	const vector<unsigned> *Counts;
+
+	bool operator()(unsigned a, unsigned b) const
+		{
+		return (*Counts)[a] > (*Counts)[b];
+		}
+	};
+
+static unsigned WordDictSize()
+	{
+	unsigned D = g_AlphaSize;
+	for (unsigned i = 1; i < opt_w; ++i)
+		D *= g_AlphaSize;
+	return D;
+	}
+
+void PrepareUSort(unsigned ThreadCount)
+	{
+// Mark -plusonly used. Workers read opt_plusonly and must not call opt().
+	opt(plusonly);
+
+	if (ThreadCount < 1)
+		ThreadCount = 1;
+	if (g_DictSize == 0)
+		g_DictSize = WordDictSize();
+	asserta(g_DictSize > 0);
+	if (g_PlusBits != 0 && ThreadCount <= g_BitsThreads)
+		return;
+
+	byte **NewPlus = myalloc(byte *, ThreadCount);
+	byte **NewMinus = myalloc(byte *, ThreadCount);
+	unsigned i = 0;
+	for (; i < g_BitsThreads; ++i)
+		{
+		NewPlus[i] = g_PlusBits[i];
+		NewMinus[i] = g_MinusBits[i];
+		}
+	for (; i < ThreadCount; ++i)
+		{
+		NewPlus[i] = myalloc(byte, g_DictSize);
+		NewMinus[i] = myalloc(byte, g_DictSize);
+		}
+	if (g_PlusBits != 0)
+		{
+		myfree(g_PlusBits);
+		myfree(g_MinusBits);
+		}
+	g_PlusBits = NewPlus;
+	g_MinusBits = NewMinus;
+	g_BitsThreads = ThreadCount;
+	}
+
+static void FillWordBits(byte *Bits, const byte *Seq, unsigned L)
+	{
+	memset(Bits, 0, g_DictSize);
+	if (L < opt_w)
+		return;
+
+	const unsigned N = L - opt_w + 1;
+	for (unsigned i = 0; i < N; ++i)
+		{
+		unsigned Word = GetWord(Seq + i);
+		if (Word == UINT_MAX)
+			continue;
+		Bits[Word] = 1;
+		}
+	}
+
+static void CountStrandWords(const byte *Seq, unsigned L,
+  const byte *PlusBits, const byte *MinusBits,
+  unsigned &PlusCount, unsigned &MinusCount)
+	{
+	PlusCount = 0;
+	MinusCount = 0;
+	if (L < opt_w)
+		return;
+
+	const unsigned N = L - opt_w + 1;
+	for (unsigned i = 0; i < N; ++i)
+		{
+		unsigned Word = GetWord(Seq + i);
+		if (Word == UINT_MAX)
+			continue;
+		if (PlusBits[Word])
+			++PlusCount;
+		if (MinusBits != 0 && MinusBits[Word])
+			++MinusCount;
+		}
+	}
+
+void RevCompInPlace(string &Seq);
+
+// Writes WordCounts[i] and PlusStrand[i] for i in [Begin, End).
+// Each thread fills its own word bitmaps, so callers may split the range.
+void ScoreQueryRange(const string &Query, uint MinTargetLength, uint MaxTargetLength,
+  const SeqDB &DB, unsigned Begin, unsigned End,
+  unsigned *WordCounts, char *PlusStrand)
+	{
+	if (Begin >= End)
+		return;
+
+	const unsigned ThreadIndex = (unsigned) omp_get_thread_num();
+	asserta(g_PlusBits != 0 && ThreadIndex < g_BitsThreads);
+
+	byte *PlusBits = g_PlusBits[ThreadIndex];
+	byte *MinusBits = g_MinusBits[ThreadIndex];
+	FillWordBits(PlusBits, (const byte *) Query.c_str(), SIZE(Query));
+
+	const byte *MinusArg = 0;
+	if (!opt_plusonly)
+		{
+		string QueryRC = Query;
+		RevCompInPlace(QueryRC);
+		FillWordBits(MinusBits, (const byte *) QueryRC.c_str(), SIZE(QueryRC));
+		MinusArg = MinusBits;
+		}
+
+	for (unsigned SeqIndex = Begin; SeqIndex < End; ++SeqIndex)
+		{
+		PlusStrand[SeqIndex] = 1;
+		WordCounts[SeqIndex] = 0;
+		const unsigned L = DB.GetSeqLength(SeqIndex);
+		if (L < MinTargetLength || L > MaxTargetLength)
+			continue;
+
+		unsigned PlusCount = 0;
+		unsigned MinusCount = 0;
+		CountStrandWords(DB.GetSeq(SeqIndex), L, PlusBits, MinusArg,
+		  PlusCount, MinusCount);
+		if (MinusCount > PlusCount)
+			{
+			WordCounts[SeqIndex] = MinusCount;
+			PlusStrand[SeqIndex] = 0;
+			}
+		else
+			WordCounts[SeqIndex] = PlusCount;
+		}
+	}
+
+// PlusStrand[target] is 1 when the plus word count is >= the minus word count.
+void USortS(const string &Query, uint MinTargetLength, uint MaxTargetLength,
+  const SeqDB &DB, vector<unsigned> &WordCounts, vector<unsigned> &Order,
+  vector<char> &PlusStrand)
+	{
 	WordCounts.clear();
 	Order.clear();
-
-	//CheckDB();
-	SetQuery(Query);
-	//CheckDB();
+	PlusStrand.clear();
 
 	const unsigned SeqCount = DB.GetSeqCount();
-	float MaxU = 0;
-	float NextU = 0;
-	vector<float> WordCountsf;
+	WordCounts.resize(SeqCount, 0);
+	PlusStrand.resize(SeqCount, 1);
+	Order.resize(SeqCount);
+	if (SeqCount == 0)
+		return;
+
+	ScoreQueryRange(Query, MinTargetLength, MaxTargetLength, DB,
+	  0, SeqCount, &WordCounts[0], &PlusStrand[0]);
+
 	for (unsigned SeqIndex = 0; SeqIndex < SeqCount; ++SeqIndex)
-		{
-		//CheckDB();
-		uint TargetLength = DB.GetSeqLength(SeqIndex);
-		if (TargetLength < MinTargetLength || TargetLength > MaxTargetLength)
-			{
-			WordCountsf.push_back(0);
-			continue;
-			}
-		string Target;
-		DB.GetSeqStr(SeqIndex, Target);
-		//CheckDB();
-		unsigned WordCount = GetUniqueWordsInCommon(Target);
-		//CheckDB();
-		WordCountsf.push_back(float(WordCount));
-		//CheckDB();
-		}
-	//CheckDB();
-	SortDescending(WordCountsf, Order);
-	for (unsigned i = 0; i < SeqCount; ++i)
-		WordCounts.push_back(unsigned(WordCountsf[i]));
-	//CheckDB();
+		Order[SeqIndex] = SeqIndex;
+
+	CmpWordDesc Cmp;
+	Cmp.Counts = &WordCounts;
+	sort(Order.begin(), Order.end(), Cmp);
 	}
 
 void USort(const string &Query, const SeqDB &DB, vector<unsigned> &WordCounts, 

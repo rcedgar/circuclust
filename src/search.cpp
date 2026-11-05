@@ -5,10 +5,12 @@
 #include "seq.h"
 
 void SetSubstMx(const SeqDB &DB);
-void USortS(const string &Query, uint MinTargetLength, uint MaxTargetLength, 
-  const SeqDB &DB, vector<unsigned> &WordCounts, vector<unsigned> &Order);
-void AlignPair(const string &LabelQ, const string &SeqQ,
-  const string &LabelT, const string &SeqT, AlnData &AD);
+void PrepareUSort(unsigned ThreadCount);
+void USortS(const string &Query, uint MinTargetLength, uint MaxTargetLength,
+  const SeqDB &DB, vector<unsigned> &WordCounts, vector<unsigned> &Order,
+  vector<char> &PlusStrand);
+void AlignPairStrand(const string &LabelQ, const string &SeqQ,
+  const string &LabelT, const string &SeqT, bool Plus, AlnData &AD);
 void SeqToFasta(FILE *f, const char *Label, const byte *Seq, unsigned L);
 void SeqToFasta(FILE *f, const string &Label, const string &Seq);
 bool ReportOverhangs(FILE *f, const AlnData &AD);
@@ -73,6 +75,7 @@ void cmd_search()
 	const uint MaxOv = (optset_maxoverhangs ? opt(maxoverhangs) : 50);
 
 	SetSubstMx(Query);
+	PrepareUSort(1);
 	const unsigned QuerySeqCount = Query.GetSeqCount();
 
 	uint ShortCount = 0;
@@ -103,34 +106,39 @@ void cmd_search()
 
 		vector<uint> WordCounts;
 		vector<uint> Order;
-		USortS(QuerySeq, MinTL, MaxTL, DB, WordCounts, Order);
+		vector<char> PlusStrand;
+		USortS(QuerySeq, MinTL, MaxTL, DB, WordCounts, Order, PlusStrand);
 
-		uint TopWordCount = UINT_MAX;
+		uint TopWordCount = 0;
 		const uint N = SIZE(Order);
 		if (N > 0)
 			TopWordCount = WordCounts[Order[0]];
 
 		bool HitFound = false;
-		for (uint i = 0; i < N; ++i)
+		if (TopWordCount != 0)
 			{
-			uint TargetSeqIndex = Order[i];
-			uint WordCount = WordCounts[TargetSeqIndex];
-			if (WordCount < TopWordCount/2)
-				break;
-
-			string TargetLabel;
-			string TargetSeq;
-			DB.GetStrs(TargetSeqIndex, TargetLabel, TargetSeq);
-
-			AlnData AD;
-			AlignPair(QueryLabel, QuerySeq, TargetLabel, TargetSeq, AD);
-
-			if (AD.m_FractId >= MinFractId)
+			for (uint i = 0; i < N; ++i)
 				{
-				++HitCount;
-				HitFound = true;
-				OnHit(AD, TargetSeqIndex);
-				break;
+				uint TargetSeqIndex = Order[i];
+				uint WordCount = WordCounts[TargetSeqIndex];
+				if (WordCount < TopWordCount/2)
+					break;
+
+				string TargetLabel;
+				string TargetSeq;
+				DB.GetStrs(TargetSeqIndex, TargetLabel, TargetSeq);
+
+				AlnData AD;
+				AlignPairStrand(QueryLabel, QuerySeq, TargetLabel, TargetSeq,
+				  PlusStrand[TargetSeqIndex] != 0, AD);
+
+				if (AD.m_FractId >= MinFractId)
+					{
+					++HitCount;
+					HitFound = true;
+					OnHit(AD, TargetSeqIndex);
+					break;
+					}
 				}
 			}
 		if (!HitFound)

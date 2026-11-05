@@ -5,10 +5,15 @@
 #include "seq.h"
 
 void SetSubstMx(const SeqDB &DB);
-void USortS(const string &Query, uint MinTargetLength, uint MaxTargetLength, 
-  const SeqDB &DB, vector<unsigned> &WordCounts, vector<unsigned> &Order);
-void AlignPair(const string &LabelQ, const string &SeqQ,
-  const string &LabelT, const string &SeqT, AlnData &AD);
+void PrepareUSort(unsigned ThreadCount);
+void ScoreQueryRange(const string &Query, uint MinTargetLength, uint MaxTargetLength,
+  const SeqDB &DB, unsigned Begin, unsigned End,
+  unsigned *WordCounts, char *PlusStrand);
+void USortS(const string &Query, uint MinTargetLength, uint MaxTargetLength,
+  const SeqDB &DB, vector<unsigned> &WordCounts, vector<unsigned> &Order,
+  vector<char> &PlusStrand);
+void AlignPairStrand(const string &LabelQ, const string &SeqQ,
+  const string &LabelT, const string &SeqT, bool Plus, AlnData &AD);
 void SeqToFasta(FILE *f, const char *Label, const byte *Seq, unsigned L);
 void SeqToFasta(FILE *f, const string &Label, const string &Seq);
 bool ReportOverhangs(FILE *f, const AlnData &AD);
@@ -25,6 +30,215 @@ static bool g_Explode;
 static string g_ExplodeDir;
 
 static const uint MINL = 32;
+
+struct SnapHit
+	{
+	bool Short;
+	bool Hit;
+	uint TargetIndex;
+	uint WordCount;
+	uint TopWordCount;
+	AlnData AD;
+	};
+
+static void LengthBand(uint QL, double MinFractId, uint &MinTL, uint &MaxTL)
+	{
+	uint MaxDeltaL = uint(QL*(1 - MinFractId));
+	if (MaxDeltaL < 8)
+		MaxDeltaL = 8;
+	MinTL = QL - MaxDeltaL;
+	MaxTL = QL + MaxDeltaL;
+	}
+
+static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
+  const string &QuerySeq, double MinFractId, SnapHit &R)
+	{
+	R.Short = false;
+	R.Hit = false;
+	R.TargetIndex = UINT_MAX;
+	R.WordCount = 0;
+	R.TopWordCount = 0;
+
+	const uint QL = SIZE(QuerySeq);
+	if (QL < MINL)
+		{
+		R.Short = true;
+		return;
+		}
+
+	uint MinTL = 0;
+	uint MaxTL = 0;
+	LengthBand(QL, MinFractId, MinTL, MaxTL);
+
+	vector<uint> WordCounts;
+	vector<uint> Order;
+	vector<char> PlusStrand;
+	USortS(QuerySeq, MinTL, MaxTL, DB, WordCounts, Order, PlusStrand);
+
+	const uint N = SIZE(Order);
+	if (N == 0)
+		return;
+
+	R.TopWordCount = WordCounts[Order[0]];
+	if (R.TopWordCount == 0)
+		return;
+
+	const uint Floor = R.TopWordCount/2;
+	for (uint i = 0; i < N; ++i)
+		{
+		const uint TargetSeqIndex = Order[i];
+		const uint WordCount = WordCounts[TargetSeqIndex];
+		if (WordCount < Floor)
+			break;
+
+		string TargetLabel;
+		string TargetSeq;
+		DB.GetStrs(TargetSeqIndex, TargetLabel, TargetSeq);
+
+		AlnData AD;
+		AlignPairStrand(QueryLabel, QuerySeq, TargetLabel, TargetSeq,
+		  PlusStrand[TargetSeqIndex] != 0, AD);
+		if (AD.m_FractId >= MinFractId)
+			{
+			R.Hit = true;
+			R.TargetIndex = TargetSeqIndex;
+			R.WordCount = WordCount;
+			R.AD = AD;
+			return;
+			}
+		}
+	}
+
+enum RepairDecision
+	{
+	DEC_SNAP,
+	DEC_NEW,
+	DEC_MISS
+	};
+
+struct CmpWordDesc
+	{
+	const vector<uint> *Counts;
+
+	bool operator()(uint a, uint b) const
+		{
+		return (*Counts)[a] > (*Counts)[b];
+		}
+	};
+
+static bool AlignNewTarget(const string &QueryLabel, const string &QuerySeq,
+  const SeqDB &NewDB, uint Target, bool Plus, double MinFractId, AlnData &AD)
+	{
+	string TargetLabel;
+	string TargetSeq;
+	NewDB.GetStrs(Target, TargetLabel, TargetSeq);
+	AlignPairStrand(QueryLabel, QuerySeq, TargetLabel, TargetSeq, Plus, AD);
+	return AD.m_FractId >= MinFractId;
+	}
+
+static RepairDecision RepairQuery(const string &QueryLabel, const string &QuerySeq,
+  const SeqDB &NewDB, const vector<uint> &NewToGlobal, double MinFractId,
+  const SnapHit &Snap, uint &NewHitGlobal, AlnData &NewAD)
+	{
+	const uint QL = SIZE(QuerySeq);
+	uint MinTL = 0;
+	uint MaxTL = 0;
+	LengthBand(QL, MinFractId, MinTL, MaxTL);
+
+	const unsigned N = NewDB.GetSeqCount();
+	vector<uint> WordCounts(N, 0);
+	vector<char> PlusStrand(N, 1);
+	vector<uint> Order(N);
+
+// The centroid list is already fixed. Split the word scan, and any alignments
+// the word-count band still requires, across the worker threads.
+	if (N >= 32)
+		{
+#pragma omp parallel
+		{
+		const unsigned T = (unsigned) omp_get_num_threads();
+		const unsigned tid = (unsigned) omp_get_thread_num();
+		const unsigned Begin = (unsigned) ((uint64) N * tid / T);
+		const unsigned End = (unsigned) ((uint64) N * (tid + 1) / T);
+		if (Begin < End)
+			ScoreQueryRange(QuerySeq, MinTL, MaxTL, NewDB, Begin, End,
+			  &WordCounts[0], &PlusStrand[0]);
+		}
+		for (unsigned i = 0; i < N; ++i)
+			Order[i] = i;
+		CmpWordDesc Cmp;
+		Cmp.Counts = &WordCounts;
+		sort(Order.begin(), Order.end(), Cmp);
+		}
+	else
+		USortS(QuerySeq, MinTL, MaxTL, NewDB, WordCounts, Order, PlusStrand);
+
+	uint NewTop = 0;
+	if (N > 0)
+		NewTop = WordCounts[Order[0]];
+
+	uint CombinedTop = Snap.TopWordCount;
+	if (NewTop > CombinedTop)
+		CombinedTop = NewTop;
+	if (CombinedTop == 0)
+		return DEC_MISS;
+
+	const uint Floor = CombinedTop/2;
+	const bool SnapInBand = Snap.Hit && Snap.WordCount >= Floor;
+
+	vector<uint> CandTarget;
+	vector<char> CandPlus;
+	for (uint i = 0; i < N; ++i)
+		{
+		const uint TargetSeqIndex = Order[i];
+		const uint WordCount = WordCounts[TargetSeqIndex];
+		if (WordCount < Floor)
+			break;
+		if (SnapInBand && WordCount <= Snap.WordCount)
+			break;
+		CandTarget.push_back(TargetSeqIndex);
+		CandPlus.push_back(PlusStrand[TargetSeqIndex]);
+		}
+
+	const unsigned NC = SIZE(CandTarget);
+	vector<char> CandPass(NC, 0);
+	vector<AlnData> CandAD(NC);
+	if (NC >= 4)
+		{
+#pragma omp parallel for schedule(dynamic)
+		for (int i = 0; i < (int) NC; ++i)
+			{
+			AlnData AD;
+			if (AlignNewTarget(QueryLabel, QuerySeq, NewDB, CandTarget[i],
+			  CandPlus[i] != 0, MinFractId, AD))
+				{
+				CandPass[i] = 1;
+				CandAD[i] = AD;
+				}
+			}
+		}
+	else
+		{
+		for (unsigned i = 0; i < NC; ++i)
+			{
+			if (AlignNewTarget(QueryLabel, QuerySeq, NewDB, CandTarget[i],
+			  CandPlus[i] != 0, MinFractId, CandAD[i]))
+				CandPass[i] = 1;
+			}
+		}
+
+	for (unsigned i = 0; i < NC; ++i)
+		{
+		if (!CandPass[i])
+			continue;
+		NewHitGlobal = NewToGlobal[CandTarget[i]];
+		NewAD = CandAD[i];
+		return DEC_NEW;
+		}
+	if (SnapInBand)
+		return DEC_SNAP;
+	return DEC_MISS;
+	}
 
 static void OnHit(const AlnData &AD, uint TargetSeqIndex)
 	{
@@ -106,65 +320,70 @@ void cmd_cluster()
 	g_RefDB = &g_DB;
 
 	SetSubstMx(Input);
+	const unsigned ThreadCount = GetRequestedThreadCount();
+	omp_set_num_threads((int) ThreadCount);
+	PrepareUSort(ThreadCount);
+
 	const unsigned QuerySeqCount = Input.GetSeqCount();
+	const unsigned BatchSize = 32*ThreadCount;
 
 	uint ShortCount = 0;
 	uint ClusterCount = 0;
 	uint HitCount = 0;
 	uint OverhangCount = 0;
-	for (unsigned QuerySeqIndex = 0; QuerySeqIndex < QuerySeqCount+1; ++QuerySeqIndex)
+
+	for (unsigned BatchStart = 0; BatchStart < QuerySeqCount; )
 		{
-		if (optset_overhangs)
-			ProgressStep(QuerySeqIndex, QuerySeqCount+1, "Clustering, %u overhangs", OverhangCount);
-		else
-			ProgressStep(QuerySeqIndex, QuerySeqCount+1, "Clustering %u clusters %u hits",
-			  ClusterCount, HitCount);
-		if (QuerySeqIndex == QuerySeqCount)
-			break;
+		unsigned BatchEnd = BatchStart + BatchSize;
+		if (BatchEnd > QuerySeqCount)
+			BatchEnd = QuerySeqCount;
+		const int BatchN = (int) (BatchEnd - BatchStart);
 
-		string QueryLabel;
-		string QuerySeq;
-		Input.GetStrs(QuerySeqIndex, QueryLabel, QuerySeq);
-
-		const uint QL = SIZE(QuerySeq);
-		if (QL < MINL)
+		vector<SnapHit> Results(BatchN);
+#pragma omp parallel for schedule(dynamic)
+		for (int k = 0; k < BatchN; ++k)
 			{
-			++ShortCount;
-			continue;
+			const unsigned QuerySeqIndex = BatchStart + (unsigned) k;
+			string QueryLabel;
+			string QuerySeq;
+			Input.GetStrs(QuerySeqIndex, QueryLabel, QuerySeq);
+			SearchSnapshot(g_DB, QueryLabel, QuerySeq, MinFractId, Results[k]);
 			}
-		uint MaxDeltaL = uint(QL*(1 - MinFractId));
-		if (MaxDeltaL < 8)
-			MaxDeltaL = 8;
-		uint MinTL = QL - MaxDeltaL;
-		uint MaxTL = QL + MaxDeltaL;
 
-		vector<uint> WordCounts;
-		vector<uint> Order;
-		USortS(QuerySeq, MinTL, MaxTL, g_DB, WordCounts, Order);
-
-		uint TopWordCount = UINT_MAX;
-		const uint N = SIZE(Order);
-		if (N > 0)
-			TopWordCount = WordCounts[Order[0]];
-		bool AssignedToCluster = false;
-		for (uint i = 0; i < N; ++i)
+// New centroids accepted earlier in this batch. Appended to g_DB only on this
+// thread, after the snapshot search above has joined.
+		SeqDB NewDB;
+		vector<uint> NewToGlobal;
+		for (int k = 0; k < BatchN; ++k)
 			{
-			uint TargetSeqIndex = Order[i];
-			uint WordCount = WordCounts[TargetSeqIndex];
-			if (WordCount < TopWordCount/2)
-				break;
+			const unsigned QuerySeqIndex = BatchStart + (unsigned) k;
+			if (optset_overhangs)
+				ProgressStep(QuerySeqIndex, QuerySeqCount+1, "Clustering, %u overhangs", OverhangCount);
+			else
+				ProgressStep(QuerySeqIndex, QuerySeqCount+1, "Clustering %u clusters %u hits",
+				  ClusterCount, HitCount);
 
-			string TargetLabel;
-			string TargetSeq;
-			g_DB.GetStrs(TargetSeqIndex, TargetLabel, TargetSeq);
-
-			AlnData AD;
-			AlignPair(QueryLabel, QuerySeq, TargetLabel, TargetSeq, AD);
-
-			if (AD.m_FractId >= MinFractId)
+			const SnapHit &Snap = Results[k];
+			if (Snap.Short)
 				{
+				++ShortCount;
+				continue;
+				}
+
+			string QueryLabel;
+			string QuerySeq;
+			Input.GetStrs(QuerySeqIndex, QueryLabel, QuerySeq);
+
+			uint NewHitGlobal = UINT_MAX;
+			AlnData NewAD;
+			const RepairDecision Decision = RepairQuery(QueryLabel, QuerySeq,
+			  NewDB, NewToGlobal, MinFractId, Snap, NewHitGlobal, NewAD);
+
+			if (Decision == DEC_SNAP || Decision == DEC_NEW)
+				{
+				const AlnData &AD = (Decision == DEC_SNAP ? Snap.AD : NewAD);
+				const uint TargetSeqIndex = (Decision == DEC_SNAP ? Snap.TargetIndex : NewHitGlobal);
 				++HitCount;
-				AssignedToCluster = true;
 				OnHit(AD, TargetSeqIndex);
 				if (optset_overhangs)
 					{
@@ -179,19 +398,29 @@ void cmd_cluster()
 							}
 						}
 					}
-				break;
+				}
+			else
+				{
+				if (opt(rotate_longorf))
+					RotateLongorf(QuerySeq);
+				OnNewCluster(QueryLabel, QuerySeq, ClusterCount);
+				const uint GIndex = g_DB.AddSeq(QueryLabel.c_str(),
+				  (const byte *) QuerySeq.c_str(), SIZE(QuerySeq));
+				NewDB.AddSeq(QueryLabel.c_str(),
+				  (const byte *) QuerySeq.c_str(), SIZE(QuerySeq));
+				NewToGlobal.push_back(GIndex);
+				SeqToFasta(g_fFa, QueryLabel, QuerySeq.c_str());
+				++ClusterCount;
 				}
 			}
-		if (!AssignedToCluster)
-			{
-			if (opt(rotate_longorf))
-				RotateLongorf(QuerySeq);
-			OnNewCluster(QueryLabel, QuerySeq, ClusterCount);
-			++ClusterCount;
-			g_DB.AddSeq(QueryLabel.c_str(), (const byte *) QuerySeq.c_str(), SIZE(QuerySeq));
-			SeqToFasta(g_fFa, QueryLabel, QuerySeq.c_str());
-			}
+		BatchStart = BatchEnd;
 		}
+
+	if (optset_overhangs)
+		ProgressStep(QuerySeqCount, QuerySeqCount+1, "Clustering, %u overhangs", OverhangCount);
+	else
+		ProgressStep(QuerySeqCount, QuerySeqCount+1, "Clustering %u clusters %u hits",
+		  ClusterCount, HitCount);
 
 	if (ShortCount > 0)
 		Warning("%u short sequences < %unt discarded", ShortCount, MINL);
