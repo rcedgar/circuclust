@@ -296,6 +296,13 @@ void cmd_cluster()
 
 	if (!optset_id)
 		Die("-id required");
+	if (optset_fastaout)
+		{
+		Warning("-fastaout is deprecated, use -centroids in future");
+		optset_centroids = true;
+		opt_centroids = opt(fastaout).c_str();
+		optset_fastaout = false;
+		}
 
 	asserta(!optset_output);
 	double MinFractId = opt(id);
@@ -307,7 +314,7 @@ void cmd_cluster()
 		g_ExplodeDir = string(opt(explode));
 
 	g_fTsv = CreateStdioFile(opt(tsvout));
-	g_fFa = CreateStdioFile(opt(fastaout));
+	g_fFa = CreateStdioFile(opt(centroids));
 	g_fAln = CreateStdioFile(opt(alnout));
 
 	if (optset_overhangs)

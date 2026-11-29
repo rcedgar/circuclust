@@ -2073,7 +2073,7 @@ void Help()
 	printf("Cluster using UCLUST algorithm with circular global alignment,\n");
 	printf("  both plus and minus strands are checked,\n");
 	printf("  minimum fractional identity is specified by -id option:\n\n");
-	printf("   circuclust -cluster seqs.fa -id 0.9 -fastaout centroids.fa -tsvout hits.tsv\n");
+	printf("   circuclust -cluster seqs.fa -id 0.9 -centroids centroids.fa -tsvout hits.tsv\n");
 	printf("\n");
 	exit(0);
 	}
