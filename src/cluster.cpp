@@ -18,6 +18,9 @@ void SeqToFasta(FILE *f, const char *Label, const byte *Seq, unsigned L);
 void SeqToFasta(FILE *f, const string &Label, const string &Seq);
 bool ReportOverhangs(FILE *f, const AlnData &AD);
 void RotateLongorf(string &QuerySeq);
+unsigned GetWord(const byte *Seq);
+
+extern unsigned opt_w;
 
 SeqDB *g_RefDB;
 
@@ -52,6 +55,39 @@ static void LengthBand(uint QL, double MinFractId, uint &MinTL, uint &MaxTL)
 		MaxDeltaL = 8;
 	MinTL = QL - MaxDeltaL;
 	MaxTL = QL + MaxDeltaL;
+	}
+
+/***
+Lower bound on the word count (as computed by ScoreQueryRange) of any target
+whose alignment to the query can reach MinFractId. Candidates below it are
+rejected without alignment; no hits are lost.
+
+FractId = Ids/Cols, and the differences d = Cols - Ids satisfy Cols <= MinL + d,
+so d <= MinL*(1 - MinFractId)/MinFractId. The alignment is an edit script
+between T and a rotation of Q with at most d edits, and each edit destroys at
+most k of T's k-mers (q-gram lemma). So at least (TL - k + 1) - k*d target
+k-mers occur in the rotated query. Up to k - 1 of those span the rotation
+junction and are missing from the linear query, and target k-mers with a
+non-alphabet letter (e.g. N) are never counted but can still align as
+identities. The word count is a superset of what remains.
+
+One difference is added to d as slack for float rounding of m_FractId.
+***/
+static uint GetMinWordCount(uint QL, const byte *T, uint TL, double MinFractId)
+	{
+	const uint k = opt_w;
+	if (MinFractId <= 0 || TL < k)
+		return 0;
+
+	uint InvalidWords = 0;
+	for (uint i = 0; i + k <= TL; ++i)
+		if (GetWord(T + i) == UINT_MAX)
+			++InvalidWords;
+
+	const uint MinL = (QL < TL ? QL : TL);
+	const double MaxDiffs = floor(MinL*(1 - MinFractId)/MinFractId) + 1;
+	const double Bound = double(TL - k + 1) - k*MaxDiffs - (k - 1) - InvalidWords;
+	return Bound > 0 ? uint(Bound) : 0;
 	}
 
 static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
@@ -98,6 +134,11 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 	// Every earlier candidate was a reject, since a hit returns.
 		if (g_MaxRejects > 0 && i >= g_MaxRejects)
 			break;
+
+	// Certain reject, skip the alignment. Still counts towards g_MaxRejects.
+		if (WordCount < GetMinWordCount(QL, DB.GetSeq(TargetSeqIndex),
+		  DB.GetSeqLength(TargetSeqIndex), MinFractId))
+			continue;
 
 		string TargetLabel;
 		string TargetSeq;
@@ -196,6 +237,7 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 
 	vector<uint> CandTarget;
 	vector<char> CandPlus;
+	uint SkipCount = 0;
 	for (uint i = 0; i < N; ++i)
 		{
 		const uint TargetSeqIndex = Order[i];
@@ -204,8 +246,15 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 			break;
 		if (SnapInBand && WordCount <= Snap.WordCount)
 			break;
-		if (g_MaxRejects > 0 && SIZE(CandTarget) >= g_MaxRejects)
+		if (g_MaxRejects > 0 && SIZE(CandTarget) + SkipCount >= g_MaxRejects)
 			break;
+	// Certain reject, skip the alignment. Still counts towards g_MaxRejects.
+		if (WordCount < GetMinWordCount(QL, NewDB.GetSeq(TargetSeqIndex),
+		  NewDB.GetSeqLength(TargetSeqIndex), MinFractId))
+			{
+			++SkipCount;
+			continue;
+			}
 		CandTarget.push_back(TargetSeqIndex);
 		CandPlus.push_back(PlusStrand[TargetSeqIndex]);
 		}
