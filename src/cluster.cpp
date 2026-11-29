@@ -4,6 +4,7 @@
 #include "objmgr.h"
 #include "seq.h"
 #include "bandalign.h"
+#include "kmerindex.h"
 
 void SetSubstMx(const SeqDB &DB);
 void PrepareUSort(unsigned ThreadCount);
@@ -25,6 +26,32 @@ bool AlignPairStrandId(const string &LabelQ, const string &SeqQ,
 void GetBandStats(uint64 &Banded, uint64 &Full, uint64 &SeedRejected);
 
 SeqDB *g_RefDB;
+
+void RevCompInPlace(string &Seq);
+unsigned GetWord(const byte *Seq);
+extern unsigned opt_w;
+extern uint g_AlphaSize;
+
+// Index over g_DB (centroids from earlier batches).
+static KmerIndex g_Index;
+
+static void GetUniqueWords(const string &Seq, vector<unsigned> &Words)
+	{
+	Words.clear();
+	const uint L = SIZE(Seq);
+	const uint k = opt_w;
+	if (L < k)
+		return;
+	const byte *s = (const byte *) Seq.c_str();
+	for (uint i = 0; i + k <= L; ++i)
+		{
+		unsigned Word = GetWord(s + i);
+		if (Word != UINT_MAX)
+			Words.push_back(Word);
+		}
+	sort(Words.begin(), Words.end());
+	Words.erase(unique(Words.begin(), Words.end()), Words.end());
+	}
 
 static SeqDB g_DB;
 static FILE *g_fTsv;
@@ -92,17 +119,33 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 	uint MaxTL = 0;
 	LengthBand(QL, MinFractId, MinTL, MaxTL);
 
-	vector<uint> WordCounts;
-	vector<uint> Order;
-	vector<char> PlusStrand;
-	USortS(QuerySeq, MinTL, MaxTL, DB, WordCounts, Order, PlusStrand);
+// Word counts from the index; same values as ScoreQueryRange over DB.
+	static thread_local vector<uint32> Targets;
+	static thread_local vector<uint16> PlusCounts;
+	static thread_local vector<uint16> MinusCounts;
+	vector<unsigned> PlusWords;
+	vector<unsigned> MinusWords;
+	GetUniqueWords(QuerySeq, PlusWords);
+	if (!opt_plusonly)
+		{
+		string QueryRC = QuerySeq;
+		RevCompInPlace(QueryRC);
+		GetUniqueWords(QueryRC, MinusWords);
+		}
+	asserta(g_Index.GetSeqCount() == DB.GetSeqCount());
+	g_Index.Search(PlusWords, MinusWords, MinTL, MaxTL, Targets, PlusCounts,
+	  MinusCounts);
 
-	const uint N = SIZE(Order);
-	if (N == 0)
-		return;
-
-	R.TopWordCount = WordCounts[Order[0]];
-	if (R.TopWordCount == 0)
+	const uint NT = SIZE(Targets);
+	uint Top = 0;
+	for (uint i = 0; i < NT; ++i)
+		{
+		uint c = (MinusCounts[i] > PlusCounts[i] ? MinusCounts[i] : PlusCounts[i]);
+		if (c > Top)
+			Top = c;
+		}
+	R.TopWordCount = Top;
+	if (Top == 0)
 		return;
 
 // RepairQuery's floor is at least this high, so this covers every snapshot
@@ -111,12 +154,25 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 // would otherwise admit targets sharing no words (incl. outside the length
 // band) as candidates.
 	const uint Floor = (R.TopWordCount/2 > 0 ? R.TopWordCount/2 : 1);
+
+// Candidates in search order: word count desc, then index asc.
+	struct Cand { uint Count; uint Index; bool Plus; };
+	vector<Cand> Cands;
+	for (uint i = 0; i < NT; ++i)
+		{
+		const bool Plus = !(MinusCounts[i] > PlusCounts[i]);
+		const uint c = (Plus ? PlusCounts[i] : MinusCounts[i]);
+		if (c >= Floor)
+			Cands.push_back(Cand{c, Targets[i], Plus});
+		}
+	sort(Cands.begin(), Cands.end(), [](const Cand &a, const Cand &b)
+		{ return a.Count != b.Count ? a.Count > b.Count : a.Index < b.Index; });
+
+	const uint N = SIZE(Cands);
 	for (uint i = 0; i < N; ++i)
 		{
-		const uint TargetSeqIndex = Order[i];
-		const uint WordCount = WordCounts[TargetSeqIndex];
-		if (WordCount < Floor)
-			break;
+		const uint TargetSeqIndex = Cands[i].Index;
+		const uint WordCount = Cands[i].Count;
 
 	// Every earlier candidate was a reject, since a hit returns.
 		if (g_MaxRejects > 0 && i >= g_MaxRejects)
@@ -141,7 +197,7 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 
 		AlnData AD;
 		if (AlignPairStrandId(QueryLabel, QuerySeq, TargetLabel, TargetSeq,
-		  PlusStrand[TargetSeqIndex] != 0, MinFractId, AD))
+		  Cands[i].Plus, MinFractId, AD))
 			{
 			C.Outcome = CAND_HIT;
 			R.Cands.push_back(C);
@@ -420,6 +476,12 @@ void cmd_cluster()
 	const unsigned ThreadCount = GetRequestedThreadCount();
 	omp_set_num_threads((int) ThreadCount);
 	PrepareUSort(ThreadCount);
+	{
+	unsigned DictSize = 1;
+	for (unsigned i = 0; i < opt_w; ++i)
+		DictSize *= g_AlphaSize;
+	g_Index.Init(DictSize);
+	}
 
 	const unsigned QuerySeqCount = Input.GetSeqCount();
 // Output does not depend on batch size (see RepairQuery). Small batches keep
@@ -507,6 +569,8 @@ void cmd_cluster()
 				OnNewCluster(QueryLabel, QuerySeq, ClusterCount);
 				const uint GIndex = g_DB.AddSeq(QueryLabel.c_str(),
 				  (const byte *) QuerySeq.c_str(), SIZE(QuerySeq));
+				g_Index.AddSeq(GIndex, (const byte *) QuerySeq.c_str(),
+				  SIZE(QuerySeq));
 				NewDB.AddSeq(QueryLabel.c_str(),
 				  (const byte *) QuerySeq.c_str(), SIZE(QuerySeq));
 				NewToGlobal.push_back(GIndex);
@@ -525,6 +589,10 @@ void cmd_cluster()
 
 	if (ShortCount > 0)
 		Warning("%u short sequences < %unt discarded", ShortCount, MINL);
+
+	ProgressLog("Index: %u centroids, %.0f M postings, %.2f GB\n",
+	  g_Index.GetSeqCount(), g_Index.GetPostingCount()/1e6,
+	  g_Index.GetMemBytes()/1e9);
 
 	uint64 Banded, Full, SeedRejected;
 	GetBandStats(Banded, Full, SeedRejected);

@@ -25,6 +25,7 @@ HDRS = \
   fileseqsource.h \
   filetype.h \
   gobuff.h \
+  kmerindex.h \
   linereader.h \
   lockobj.h \
   lockobjs.h \
@@ -60,6 +61,7 @@ OBJS = \
   $(OBJDIR)/fastq.o \
   $(OBJDIR)/fastqseqsource.o \
   $(OBJDIR)/fileseqsource.o \
+  $(OBJDIR)/kmerindex.o \
   $(OBJDIR)/filetype.o \
   $(OBJDIR)/linereader.o \
   $(OBJDIR)/lockobj.o \

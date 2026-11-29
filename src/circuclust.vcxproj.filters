@@ -62,6 +62,9 @@
     <ClInclude Include="bandalign.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="kmerindex.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="tracebit.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -149,6 +152,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="bandalign.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="kmerindex.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="writealn.cpp">
