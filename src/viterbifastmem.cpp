@@ -16,7 +16,8 @@ float ViterbiFastMem(XDPMem &Mem, const string &A, const string &B, PathInfo &PI
 	{
 	const uint LA = SIZE(A);
 	const uint LB = SIZE(B);
-	if (LA*LB > 100*1000*1000)
+// Traceback is LA*LB bytes; Q2 x T for two 10kb sequences is 2e8.
+	if (double(LA)*double(LB) > 4e8)
 		Die("ViterbiFastMem, seqs too long LA=%u, LB=%u", LA, LB);
 
 	Mem.Alloc(LA, LB);

@@ -107,7 +107,10 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 
 // RepairQuery's floor is at least this high, so this covers every snapshot
 // candidate it can reach.
-	const uint Floor = R.TopWordCount/2;
+// At least one shared word: with TopWordCount 1 the floor is 0, which
+// would otherwise admit targets sharing no words (incl. outside the length
+// band) as candidates.
+	const uint Floor = (R.TopWordCount/2 > 0 ? R.TopWordCount/2 : 1);
 	for (uint i = 0; i < N; ++i)
 		{
 		const uint TargetSeqIndex = Order[i];
@@ -237,7 +240,7 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 		CombinedTop = NewTop;
 	if (CombinedTop == 0)
 		return DEC_MISS;
-	const uint Floor = CombinedTop/2;
+	const uint Floor = (CombinedTop/2 > 0 ? CombinedTop/2 : 1);
 
 // Merged walk. Each step is a snapshot candidate (Step >= 0 indexes
 // Snap.Cands) or a new candidate to align (Step < 0, -1 - index into

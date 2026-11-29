@@ -189,6 +189,11 @@ static void FullDP(const string &Q2, const string &T, PathInfo &PI)
 // ~45MB for 5kb genomes, and allocating it per alignment was costly.
 	static thread_local XDPMem Mem;
 	ViterbiFastMem(Mem, Q2, T, PI);
+
+// Release big buffers (long sequences are rare and come first in a
+// length-sorted input), so threads do not each keep hundreds of MB.
+	if (double(SIZE(Q2))*double(SIZE(T)) > 32e6)
+		Mem.Clear();
 	}
 
 void AlignPairPlusOnly(const string &LabelQ, const string &Q,

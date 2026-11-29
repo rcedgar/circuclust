@@ -372,7 +372,11 @@ bool ViterbiBandMem(const string &A, const string &B, int SeedLo, int SeedHi,
 	Mem.CurM.assign(Width, MINUS_INFINITY);
 	Mem.CurD.assign(Width, MINUS_INFINITY);
 	Mem.CurI.assign(Width, MINUS_INFINITY);
-	Mem.TB.resize(size_t(LA + 1)*size_t(Width));
+	const size_t TBBytes = size_t(LA + 1)*size_t(Width);
+// Release a big traceback buffer once alignments are small again.
+	if (Mem.TB.capacity() > 64*1024*1024 && TBBytes < Mem.TB.capacity()/4)
+		vector<byte>().swap(Mem.TB);
+	Mem.TB.resize(TBBytes);
 	Mem.D0.assign(LA + 1, MINUS_INFINITY);
 	Mem.DL.assign(LA + 1, MINUS_INFINITY);
 	Mem.D0Bit.assign(LA + 1, 0);
