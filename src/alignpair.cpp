@@ -163,7 +163,9 @@ void AlignPairPlusOnly(const string &LabelQ, const string &Q,
 	{
 	AD.Clear();
 
-	XDPMem Mem;
+// One buffer per thread, reused. The traceback matrix is (2*QL)*TL bytes,
+// ~45MB for 5kb genomes, and allocating it per alignment was costly.
+	static thread_local XDPMem Mem;
 
 	const uint QL = SIZE(Q);
 	const uint TL = SIZE(T);

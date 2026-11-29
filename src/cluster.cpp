@@ -31,6 +31,10 @@ static string g_ExplodeDir;
 
 static const uint MINL = 32;
 
+// Max failed alignments per query in each search phase, 0 = no limit.
+// Read once in cmd_cluster; workers must not call opt().
+static uint g_MaxRejects;
+
 struct SnapHit
 	{
 	bool Short;
@@ -89,6 +93,10 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 		const uint TargetSeqIndex = Order[i];
 		const uint WordCount = WordCounts[TargetSeqIndex];
 		if (WordCount < Floor)
+			break;
+
+	// Every earlier candidate was a reject, since a hit returns.
+		if (g_MaxRejects > 0 && i >= g_MaxRejects)
 			break;
 
 		string TargetLabel;
@@ -195,6 +203,8 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 		if (WordCount < Floor)
 			break;
 		if (SnapInBand && WordCount <= Snap.WordCount)
+			break;
+		if (g_MaxRejects > 0 && SIZE(CandTarget) >= g_MaxRejects)
 			break;
 		CandTarget.push_back(TargetSeqIndex);
 		CandPlus.push_back(PlusStrand[TargetSeqIndex]);
@@ -325,6 +335,12 @@ void cmd_cluster()
 	const uint MaxOv = (optset_maxoverhangs ? opt(maxoverhangs) : 50);
 
 	g_RefDB = &g_DB;
+
+// Same default as usearch -cluster_fast. Without a cap, a query that starts
+// a new cluster is aligned to nearly every centroid, because chance 8-mer
+// matches put most centroids within the TopWordCount/2 floor.
+	default_opt(maxrejects, 8);
+	g_MaxRejects = opt(maxrejects);
 
 	SetSubstMx(Input);
 	const unsigned ThreadCount = GetRequestedThreadCount();
