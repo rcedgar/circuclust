@@ -149,9 +149,11 @@ static float FixPath(const string &Q, const string &T,
 		QRow += '-';
 		TRow += T[TPos++];
 		}
+// Remaining query letters continue the rotation, as in the loop above.
 	while (QPos < QL)
 		{
-		QRow += Q[QPos++];
+		QRow += Q[(StartPosQ + QPos)%QL];
+		++QPos;
 		TRow += '-';
 		}
 
