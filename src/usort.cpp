@@ -144,9 +144,14 @@ struct CmpWordDesc
 	{
 	const vector<unsigned> *Counts;
 
+// Ties by ascending index, so the order is fully determined (sort is unstable).
 	bool operator()(unsigned a, unsigned b) const
 		{
-		return (*Counts)[a] > (*Counts)[b];
+		const unsigned ca = (*Counts)[a];
+		const unsigned cb = (*Counts)[b];
+		if (ca != cb)
+			return ca > cb;
+		return a < b;
 		}
 	};
 

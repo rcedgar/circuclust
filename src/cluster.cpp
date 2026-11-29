@@ -38,14 +38,29 @@ static const uint MINL = 32;
 // Read once in cmd_cluster; workers must not call opt().
 static uint g_MaxRejects;
 
+// Candidate from the snapshot (centroids from earlier batches), in search order.
+enum CandOutcome
+	{
+	CAND_SKIP,		// below GetMinWordCount, not aligned
+	CAND_REJECT,
+	CAND_HIT
+	};
+
+struct SnapCand
+	{
+	uint WordCount;
+	uint TargetIndex;
+	CandOutcome Outcome;
+	};
+
+// Snapshot search result for one query. Cands stops at the first hit, or once
+// it holds g_MaxRejects rejects, which is all RepairQuery can need.
 struct SnapHit
 	{
 	bool Short;
-	bool Hit;
-	uint TargetIndex;
-	uint WordCount;
 	uint TopWordCount;
-	AlnData AD;
+	vector<SnapCand> Cands;
+	AlnData HitAD;
 	};
 
 static void LengthBand(uint QL, double MinFractId, uint &MinTL, uint &MaxTL)
@@ -94,10 +109,8 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
   const string &QuerySeq, double MinFractId, SnapHit &R)
 	{
 	R.Short = false;
-	R.Hit = false;
-	R.TargetIndex = UINT_MAX;
-	R.WordCount = 0;
 	R.TopWordCount = 0;
+	R.Cands.clear();
 
 	const uint QL = SIZE(QuerySeq);
 	if (QL < MINL)
@@ -123,6 +136,8 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 	if (R.TopWordCount == 0)
 		return;
 
+// RepairQuery's floor is at least this high, so this covers every snapshot
+// candidate it can reach.
 	const uint Floor = R.TopWordCount/2;
 	for (uint i = 0; i < N; ++i)
 		{
@@ -135,10 +150,18 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 		if (g_MaxRejects > 0 && i >= g_MaxRejects)
 			break;
 
-	// Certain reject, skip the alignment. Still counts towards g_MaxRejects.
+		SnapCand C;
+		C.WordCount = WordCount;
+		C.TargetIndex = TargetSeqIndex;
+		C.Outcome = CAND_REJECT;
+
 		if (WordCount < GetMinWordCount(QL, DB.GetSeq(TargetSeqIndex),
 		  DB.GetSeqLength(TargetSeqIndex), MinFractId))
+			{
+			C.Outcome = CAND_SKIP;
+			R.Cands.push_back(C);
 			continue;
+			}
 
 		string TargetLabel;
 		string TargetSeq;
@@ -149,12 +172,12 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 		  PlusStrand[TargetSeqIndex] != 0, AD);
 		if (AD.m_FractId >= MinFractId)
 			{
-			R.Hit = true;
-			R.TargetIndex = TargetSeqIndex;
-			R.WordCount = WordCount;
-			R.AD = AD;
+			C.Outcome = CAND_HIT;
+			R.Cands.push_back(C);
+			R.HitAD = AD;
 			return;
 			}
+		R.Cands.push_back(C);
 		}
 	}
 
@@ -165,13 +188,19 @@ enum RepairDecision
 	DEC_MISS
 	};
 
+// Descending word count, ties by ascending index, so the order is fully
+// determined. NewDB indexes follow global centroid order.
 struct CmpWordDesc
 	{
 	const vector<uint> *Counts;
 
 	bool operator()(uint a, uint b) const
 		{
-		return (*Counts)[a] > (*Counts)[b];
+		const uint ca = (*Counts)[a];
+		const uint cb = (*Counts)[b];
+		if (ca != cb)
+			return ca > cb;
+		return a < b;
 		}
 	};
 
@@ -185,9 +214,20 @@ static bool AlignNewTarget(const string &QueryLabel, const string &QuerySeq,
 	return AD.m_FractId >= MinFractId;
 	}
 
+/***
+Decide the query against all centroids, as if searched serially: snapshot and
+batch-new candidates are merged by descending word count (ties by global
+index, and every snapshot centroid precedes every new one), with one floor
+(top/2 over both) and one g_MaxRejects budget. The result therefore does not
+depend on batch boundaries, so batch size and thread count only affect speed.
+
+The new candidates that may need aligning are found first, assuming each is
+a reject, and aligned in parallel. The merged walk is then replayed with the
+real outcomes; up to the first hit it is the same walk.
+***/
 static RepairDecision RepairQuery(const string &QueryLabel, const string &QuerySeq,
   const SeqDB &NewDB, const vector<uint> &NewToGlobal, double MinFractId,
-  const SnapHit &Snap, uint &NewHitGlobal, AlnData &NewAD)
+  const SnapHit &Snap, uint &HitGlobal, AlnData &NewAD)
 	{
 	const uint QL = SIZE(QuerySeq);
 	uint MinTL = 0;
@@ -199,8 +239,6 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 	vector<char> PlusStrand(N, 1);
 	vector<uint> Order(N);
 
-// The centroid list is already fixed. Split the word scan, and any alignments
-// the word-count band still requires, across the worker threads.
 	if (N >= 32)
 		{
 #pragma omp parallel
@@ -231,30 +269,49 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 		CombinedTop = NewTop;
 	if (CombinedTop == 0)
 		return DEC_MISS;
-
 	const uint Floor = CombinedTop/2;
-	const bool SnapInBand = Snap.Hit && Snap.WordCount >= Floor;
 
+// Merged walk. Each step is a snapshot candidate (Step >= 0 indexes
+// Snap.Cands) or a new candidate to align (Step < 0, -1 - index into
+// CandTarget). Skipped new candidates only consume budget.
+	const vector<SnapCand> &SC = Snap.Cands;
+	const uint NSC = SIZE(SC);
+	vector<int> Steps;
 	vector<uint> CandTarget;
 	vector<char> CandPlus;
-	uint SkipCount = 0;
-	for (uint i = 0; i < N; ++i)
+	uint io = 0;
+	uint in = 0;
+	uint Rejects = 0;
+	for (;;)
 		{
-		const uint TargetSeqIndex = Order[i];
-		const uint WordCount = WordCounts[TargetSeqIndex];
+		const bool HaveOld = (io < NSC);
+		const bool HaveNew = (in < N);
+		if (!HaveOld && !HaveNew)
+			break;
+		const bool TakeOld = HaveOld &&
+		  (!HaveNew || SC[io].WordCount >= WordCounts[Order[in]]);
+		const uint WordCount = (TakeOld ? SC[io].WordCount : WordCounts[Order[in]]);
 		if (WordCount < Floor)
 			break;
-		if (SnapInBand && WordCount <= Snap.WordCount)
+		if (g_MaxRejects > 0 && Rejects >= g_MaxRejects)
 			break;
-		if (g_MaxRejects > 0 && SIZE(CandTarget) + SkipCount >= g_MaxRejects)
-			break;
-	// Certain reject, skip the alignment. Still counts towards g_MaxRejects.
-		if (WordCount < GetMinWordCount(QL, NewDB.GetSeq(TargetSeqIndex),
-		  NewDB.GetSeqLength(TargetSeqIndex), MinFractId))
+
+		if (TakeOld)
 			{
-			++SkipCount;
+			Steps.push_back((int) io);
+			if (SC[io].Outcome == CAND_HIT)
+				break;
+			++io;
+			++Rejects;
 			continue;
 			}
+
+		const uint TargetSeqIndex = Order[in++];
+		++Rejects;
+		if (WordCount < GetMinWordCount(QL, NewDB.GetSeq(TargetSeqIndex),
+		  NewDB.GetSeqLength(TargetSeqIndex), MinFractId))
+			continue;
+		Steps.push_back(-1 - (int) SIZE(CandTarget));
 		CandTarget.push_back(TargetSeqIndex);
 		CandPlus.push_back(PlusStrand[TargetSeqIndex]);
 		}
@@ -262,40 +319,35 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 	const unsigned NC = SIZE(CandTarget);
 	vector<char> CandPass(NC, 0);
 	vector<AlnData> CandAD(NC);
-	if (NC >= 4)
+#pragma omp parallel for schedule(dynamic) if (NC >= 2)
+	for (int i = 0; i < (int) NC; ++i)
 		{
-#pragma omp parallel for schedule(dynamic)
-		for (int i = 0; i < (int) NC; ++i)
-			{
-			AlnData AD;
-			if (AlignNewTarget(QueryLabel, QuerySeq, NewDB, CandTarget[i],
-			  CandPlus[i] != 0, MinFractId, AD))
-				{
-				CandPass[i] = 1;
-				CandAD[i] = AD;
-				}
-			}
-		}
-	else
-		{
-		for (unsigned i = 0; i < NC; ++i)
-			{
-			if (AlignNewTarget(QueryLabel, QuerySeq, NewDB, CandTarget[i],
-			  CandPlus[i] != 0, MinFractId, CandAD[i]))
-				CandPass[i] = 1;
-			}
+		if (AlignNewTarget(QueryLabel, QuerySeq, NewDB, CandTarget[i],
+		  CandPlus[i] != 0, MinFractId, CandAD[i]))
+			CandPass[i] = 1;
 		}
 
-	for (unsigned i = 0; i < NC; ++i)
+	const uint NS = SIZE(Steps);
+	for (uint s = 0; s < NS; ++s)
 		{
-		if (!CandPass[i])
+		const int Step = Steps[s];
+		if (Step >= 0)
+			{
+			if (SC[Step].Outcome == CAND_HIT)
+				{
+				HitGlobal = SC[Step].TargetIndex;
+				return DEC_SNAP;
+				}
 			continue;
-		NewHitGlobal = NewToGlobal[CandTarget[i]];
-		NewAD = CandAD[i];
-		return DEC_NEW;
+			}
+		const uint c = (uint) (-1 - Step);
+		if (CandPass[c])
+			{
+			HitGlobal = NewToGlobal[CandTarget[c]];
+			NewAD = CandAD[c];
+			return DEC_NEW;
+			}
 		}
-	if (SnapInBand)
-		return DEC_SNAP;
 	return DEC_MISS;
 	}
 
@@ -397,7 +449,11 @@ void cmd_cluster()
 	PrepareUSort(ThreadCount);
 
 	const unsigned QuerySeqCount = Input.GetSeqCount();
-	const unsigned BatchSize = 32*ThreadCount;
+// Output does not depend on batch size (see RepairQuery). Small batches keep
+// most work in the parallel snapshot search; the serial repair step only
+// covers centroids created within the batch. 2x threads was fastest on
+// ambivirus (476 seqs, 32 threads): 27s vs 55s for 32x.
+	const unsigned BatchSize = 2*ThreadCount;
 
 	uint ShortCount = 0;
 	uint ClusterCount = 0;
@@ -446,15 +502,15 @@ void cmd_cluster()
 			string QuerySeq;
 			Input.GetStrs(QuerySeqIndex, QueryLabel, QuerySeq);
 
-			uint NewHitGlobal = UINT_MAX;
+			uint HitGlobal = UINT_MAX;
 			AlnData NewAD;
 			const RepairDecision Decision = RepairQuery(QueryLabel, QuerySeq,
-			  NewDB, NewToGlobal, MinFractId, Snap, NewHitGlobal, NewAD);
+			  NewDB, NewToGlobal, MinFractId, Snap, HitGlobal, NewAD);
 
 			if (Decision == DEC_SNAP || Decision == DEC_NEW)
 				{
-				const AlnData &AD = (Decision == DEC_SNAP ? Snap.AD : NewAD);
-				const uint TargetSeqIndex = (Decision == DEC_SNAP ? Snap.TargetIndex : NewHitGlobal);
+				const AlnData &AD = (Decision == DEC_SNAP ? Snap.HitAD : NewAD);
+				const uint TargetSeqIndex = HitGlobal;
 				++HitCount;
 				OnHit(AD, TargetSeqIndex);
 				if (optset_overhangs)
