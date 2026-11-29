@@ -26,6 +26,7 @@ Options for `-cluster`:
 
 * `-maxrejects N` stops a query's search after N failed alignments (default 8, 0 = no limit).
 * `-fulldp` uses full dynamic programming for every alignment. By default, k-mer seeds are used to skip pairs that cannot reach `-id` and to restrict alignments to a band around the seeded diagonals, falling back to full DP when the band may not contain the optimal alignment.
+* `-rotated FILE` writes every clustered input sequence to FASTA in input order. Centroids are written as input with `centroidN;` appended to the label (N = 1-based cluster number). Members are rotated, and reverse-complemented if they hit on the minus strand, to start where they align to the start of their centroid, with `memberN;rotated=P;strand=S;` appended (P = 0-based position in the input sequence of the first letter written, S = + or -).
 * `-threads N` sets the number of threads (default: one per core). On small inputs, fewer threads (e.g. 8-32) may be faster.
 
 ### Download pre-compiled binaries

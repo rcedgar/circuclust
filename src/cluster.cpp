@@ -57,6 +57,7 @@ static SeqDB g_DB;
 static FILE *g_fTsv;
 static FILE *g_fFa;
 static FILE *g_fAln;
+static FILE *g_fRot;
 static FILE *g_fOv;
 static bool g_Explode;
 static string g_ExplodeDir;
@@ -378,6 +379,44 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 	return DEC_MISS;
 	}
 
+/***
+-rotated: one record per clustered input sequence, in input order.
+Centroid: as stored, label + " centroid<N>;" (N = 1-based cluster number).
+Member: rotated (reverse-complemented first if on the minus strand) to start
+where it aligns to the centroid's start, label +
+" member<N>;rotated=<P>;strand=<+|->;", P = 0-based position in the input
+sequence of the first letter written.
+
+The rotation is built from m_StartPosQ rather than m_QRow, because FixPath
+fills the tail of m_QRow non-circularly.
+***/
+static void WriteRotatedCentroid(const string &Label, const string &Seq,
+  uint ClusterIndex)
+	{
+	if (g_fRot == 0)
+		return;
+	string L = Label;
+	Psa(L, " centroid%u;", ClusterIndex + 1);
+	SeqToFasta(g_fRot, L, Seq);
+	}
+
+static void WriteRotatedMember(const string &Label, const string &InputSeq,
+  const AlnData &AD, uint ClusterIndex)
+	{
+	if (g_fRot == 0)
+		return;
+	const string &Q = AD.m_SeqQ;		// already revcomp'd if minus
+	const uint QL = SIZE(Q);
+	asserta(QL == SIZE(InputSeq) && QL > 0);
+	const uint S = AD.m_StartPosQ%QL;
+	const string Rot = Q.substr(S) + Q.substr(0, S);
+	const uint Pos = (AD.m_Plus ? S : QL - 1 - S);
+	string L = Label;
+	Psa(L, " member%u;rotated=%u;strand=%c;", ClusterIndex + 1, Pos,
+	  pom(AD.m_Plus));
+	SeqToFasta(g_fRot, L, Rot);
+	}
+
 static void OnHit(const AlnData &AD, uint TargetSeqIndex)
 	{
 	if (g_fTsv != 0)
@@ -454,6 +493,7 @@ void cmd_cluster()
 	g_fTsv = CreateStdioFile(opt(tsvout));
 	g_fFa = CreateStdioFile(opt(centroids));
 	g_fAln = CreateStdioFile(opt(alnout));
+	g_fRot = CreateStdioFile(opt(rotated));
 
 	if (optset_overhangs)
 		{
@@ -548,6 +588,7 @@ void cmd_cluster()
 				const uint TargetSeqIndex = HitGlobal;
 				++HitCount;
 				OnHit(AD, TargetSeqIndex);
+				WriteRotatedMember(QueryLabel, QuerySeq, AD, TargetSeqIndex);
 				if (optset_overhangs)
 					{
 					bool Ov = ReportOverhangs(g_fOv, AD);
@@ -567,6 +608,7 @@ void cmd_cluster()
 				if (opt(rotate_longorf))
 					RotateLongorf(QuerySeq);
 				OnNewCluster(QueryLabel, QuerySeq, ClusterCount);
+				WriteRotatedCentroid(QueryLabel, QuerySeq, ClusterCount);
 				const uint GIndex = g_DB.AddSeq(QueryLabel.c_str(),
 				  (const byte *) QuerySeq.c_str(), SIZE(QuerySeq));
 				g_Index.AddSeq(GIndex, (const byte *) QuerySeq.c_str(),
@@ -603,4 +645,5 @@ void cmd_cluster()
 	CloseStdioFile(g_fTsv);
 	CloseStdioFile(g_fFa);
 	CloseStdioFile(g_fAln);
+	CloseStdioFile(g_fRot);
 	}
