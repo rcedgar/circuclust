@@ -22,6 +22,12 @@ Cluster using UCLUST algorithm with circular global alignment,
 	-tsvout hits.tsv
 </pre>
 
+Options for `-cluster`:
+
+* `-maxrejects N` stops a query's search after N failed alignments (default 8, 0 = no limit).
+* `-fulldp` uses full dynamic programming for every alignment. By default, k-mer seeds are used to skip pairs that cannot reach `-id` and to restrict alignments to a band around the seeded diagonals, falling back to full DP when the band may not contain the optimal alignment.
+* `-threads N` sets the number of threads (default: one per core). On small inputs, fewer threads (e.g. 8-32) may be faster.
+
 ### Download pre-compiled binaries
 Go to **Releases** at the github project home [https://github.com/rcedgar/circuclust/releases](https://github.com/rcedgar/circuclust/releases "https://github.com/rcedgar/circuclust/releases").
 

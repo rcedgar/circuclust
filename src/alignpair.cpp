@@ -5,6 +5,7 @@
 #include "seq.h"
 #include "alndata.h"
 #include "pathinfo.h"
+#include "bandalign.h"
 
 #define LOG_ALNS	0
 
@@ -19,6 +20,8 @@ https://doi.org/10.1093/bioinformatics/15.11.930
 ***/
 
 float ViterbiFastMem(XDPMem &Mem, const string &A, const string &B, PathInfo &PI);
+void AlignPairStrand(const string &LabelQ, const string &SeqQ,
+  const string &LabelT, const string &SeqT, bool Plus, AlnData &AD);
 void RevCompSeq(const byte *Seq, unsigned L, byte *RCSeq);
 void WriteAln(FILE *f, const byte *A, const byte *B,
   const char *Path, unsigned ColCount);
@@ -158,45 +161,16 @@ static float FixPath(const string &Q, const string &T,
 	return FractId;
 	}
 
-void AlignPairPlusOnly(const string &LabelQ, const string &Q,
-  const string &LabelT, const string &T, AlnData &AD)
+// Fill AD from a Viterbi path of Q2 (Q doubled) against T.
+static void PathToAln(const string &LabelQ, const string &Q,
+  const string &LabelT, const string &T, const PathInfo &PI, AlnData &AD)
 	{
-	AD.Clear();
-
-// One buffer per thread, reused. The traceback matrix is (2*QL)*TL bytes,
-// ~45MB for 5kb genomes, and allocating it per alignment was costly.
-	static thread_local XDPMem Mem;
-
-	const uint QL = SIZE(Q);
-	const uint TL = SIZE(T);
-	const uint QL2 = QL*2;
-
-// Q2 is tandem duplication of Q
-	string Q2 = Q + Q;
-
-	PathInfo *PI = ObjMgr::GetPathInfo();
-
-	ViterbiFastMem(Mem, Q2, T, *PI);
-
-	PI->GetPathStr(AD.m_DoublePath);
-	ObjMgr::Down(PI);
+	PI.GetPathStr(AD.m_DoublePath);
 
 	uint StartPosQ = UINT_MAX;
-
 	string QRow;
 	string TRow;
 	float FractId = FixPath(Q, T, AD.m_DoublePath, StartPosQ, QRow, TRow);
-
-#if LOG_ALNS
-	Log("______________________________________________________________________\n");
-	Log("Q>%s\n", LabelQ.c_str());
-	Log("T>%s\n", LabelT.c_str());
-	Log("\nDouble:\n");
-	WriteAln(g_fLog, Q2, T, DoublePath.c_str(), SIZE(DoublePath));
-	Log("\nSingle (Start=%u, QL=%d):\n", StartPosQ, QL);
-	Log("Q:  %s\n", QRow.c_str());
-	Log("T:  %s\n", TRow.c_str());
-#endif
 
 	AD.m_LabelQ = LabelQ;
 	AD.m_LabelT = LabelT;
@@ -207,6 +181,131 @@ void AlignPairPlusOnly(const string &LabelQ, const string &Q,
 	AD.m_FractId = FractId;
 	AD.m_QRow = QRow;
 	AD.m_TRow = TRow;
+	}
+
+static void FullDP(const string &Q2, const string &T, PathInfo &PI)
+	{
+// One buffer per thread, reused. The traceback matrix is (2*QL)*TL bytes,
+// ~45MB for 5kb genomes, and allocating it per alignment was costly.
+	static thread_local XDPMem Mem;
+	ViterbiFastMem(Mem, Q2, T, PI);
+	}
+
+void AlignPairPlusOnly(const string &LabelQ, const string &Q,
+  const string &LabelT, const string &T, AlnData &AD)
+	{
+	AD.Clear();
+
+// Q2 is tandem duplication of Q
+	string Q2 = Q + Q;
+
+	PathInfo *PI = ObjMgr::GetPathInfo();
+	FullDP(Q2, T, *PI);
+	PathToAln(LabelQ, Q, LabelT, T, *PI, AD);
+	ObjMgr::Down(PI);
+	}
+
+static uint64 g_BandedCount;
+static uint64 g_FullCount;
+static uint64 g_SeedRejectCount;
+
+void GetBandStats(uint64 &Banded, uint64 &Full, uint64 &SeedRejected)
+	{
+	Banded = g_BandedCount;
+	Full = g_FullCount;
+	SeedRejected = g_SeedRejectCount;
+	}
+
+/***
+For -cluster: align Q (reverse-complemented if !Plus) to T. Returns
+AD.m_FractId >= MinFractId. With -fulldp, always uses full DP.
+
+The k-mer seed (bandalign.cpp) may show the pair cannot reach MinFractId;
+then returns false without aligning, and AD is not set.
+
+Otherwise banded DP. A banded path equals the full DP path whenever the
+latter lies in the band; a path touching the band edge suggests it may not.
+Misses are the costly error (a lost hit), so:
+  narrow band, untouched, accepted -> accept;
+  else wide band (if different), untouched -> its decision;
+  else full DP.
+A reject is thus only taken from a band covering every exact-match run
+diagonal in the best seed window.
+***/
+bool AlignPairStrandId(const string &LabelQ, const string &SeqQ,
+  const string &LabelT, const string &SeqT, bool Plus, double MinFractId,
+  AlnData &AD)
+	{
+	if (opt_fulldp)
+		{
+		AlignPairStrand(LabelQ, SeqQ, LabelT, SeqT, Plus, AD);
+#pragma omp atomic
+		++g_FullCount;
+		return AD.m_FractId >= MinFractId;
+		}
+
+	AD.Clear();
+	string Q = SeqQ;
+	if (!Plus)
+		RevCompInPlace(Q);
+	const uint QL = SIZE(Q);
+
+	BandSeed S;
+	SeedResult SR = SeedBand(Q, SeqT, MinFractId, S);
+	if (SR == SEED_REJECT)
+		{
+#pragma omp atomic
+		++g_SeedRejectCount;
+		AD.m_FractId = 0;
+		return false;
+		}
+
+	string Q2 = Q + Q;
+	PathInfo *PI = ObjMgr::GetPathInfo();
+	bool Done = false;
+	if (SR == SEED_OK)
+		{
+		bool Touched = false;
+		bool Ok = ViterbiBandMem(Q2, SeqT, S.Lo, S.Hi, QL, *PI, Touched);
+		bool NarrowDecides = false;
+		if (Ok && !Touched)
+			{
+			PathToAln(LabelQ, Q, LabelT, SeqT, *PI, AD);
+			if (AD.m_FractId >= MinFractId)
+				Done = true;
+			else
+				NarrowDecides = true;
+			}
+
+		const bool Wider = (S.WideLo != S.Lo || S.WideHi != S.Hi);
+		if (!Done && Wider)
+			{
+			Ok = ViterbiBandMem(Q2, SeqT, S.WideLo, S.WideHi, QL, *PI, Touched);
+			if (Ok && !Touched)
+				{
+				PathToAln(LabelQ, Q, LabelT, SeqT, *PI, AD);
+				Done = true;
+				}
+			}
+		else if (!Done && NarrowDecides)
+			Done = true;	// narrow band is the wide band
+		}
+
+	if (Done)
+		{
+#pragma omp atomic
+		++g_BandedCount;
+		}
+	else
+		{
+		FullDP(Q2, SeqT, *PI);
+		PathToAln(LabelQ, Q, LabelT, SeqT, *PI, AD);
+#pragma omp atomic
+		++g_FullCount;
+		}
+	ObjMgr::Down(PI);
+	AD.m_Plus = Plus;
+	return AD.m_FractId >= MinFractId;
 	}
 
 void AlignPair(

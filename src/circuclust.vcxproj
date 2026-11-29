@@ -20,6 +20,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="alndata.h" />
+    <ClInclude Include="bandalign.h" />
     <ClInclude Include="alpha.h" />
     <ClInclude Include="cmds.h" />
     <ClInclude Include="fastaseqsource.h" />
@@ -43,6 +44,7 @@
     <ClCompile Include="alignpair.cpp" />
     <ClCompile Include="alndata.cpp" />
     <ClCompile Include="alpha.cpp" />
+    <ClCompile Include="bandalign.cpp" />
     <ClCompile Include="cluster.cpp" />
     <ClCompile Include="codes.cpp" />
     <ClCompile Include="fastaseqsource.cpp" />

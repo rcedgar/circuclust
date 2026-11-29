@@ -15,6 +15,7 @@ endif
 
 HDRS = \
   alndata.h \
+  bandalign.h \
   alpha.h \
   cmds.h \
   countsort.h \
@@ -52,6 +53,7 @@ OBJS = \
   $(OBJDIR)/alignpair.o \
   $(OBJDIR)/alndata.o \
   $(OBJDIR)/alpha.o \
+  $(OBJDIR)/bandalign.o \
   $(OBJDIR)/cluster.o \
   $(OBJDIR)/codes.o \
   $(OBJDIR)/fastaseqsource.o \
