@@ -289,6 +289,7 @@ UNS_OPT(minchunk,			64,			2,			UINT_MAX)	// Min chunk size.
 
 UNS_OPT(maxaccepts,			1,			0,			UINT_MAX)	// Max number of accepts.
 UNS_OPT(maxrejects,			32,			0,			UINT_MAX)	// Max number of rejects.
+UNS_OPT(trust_narrow_minl,	5000,		0,			UINT_MAX)	// -cluster: queries >= this length take narrow-band rejects as final (0 = never).
 
 UNS_OPT(band,				16,			0,			UINT_MAX)	// Min band width.
 UNS_OPT(hspw,				0,			1,			UINT_MAX)	// Word length for HSP finding.

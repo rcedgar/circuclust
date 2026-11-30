@@ -215,12 +215,24 @@ void AlignPairPlusOnly(const string &LabelQ, const string &Q,
 static uint64 g_BandedCount;
 static uint64 g_FullCount;
 static uint64 g_SeedRejectCount;
+static uint64 g_TrustedNarrowCount;
 
-void GetBandStats(uint64 &Banded, uint64 &Full, uint64 &SeedRejected)
+// Queries at least this long take an untouched narrow-band reject as final
+// (0 = never). Set once by cmd_cluster; workers must not call opt().
+static uint g_TrustNarrowMinL;
+
+void SetTrustNarrowMinL(uint MinL)
+	{
+	g_TrustNarrowMinL = MinL;
+	}
+
+void GetBandStats(uint64 &Banded, uint64 &Full, uint64 &SeedRejected,
+  uint64 &TrustedNarrow)
 	{
 	Banded = g_BandedCount;
 	Full = g_FullCount;
 	SeedRejected = g_SeedRejectCount;
+	TrustedNarrow = g_TrustedNarrowCount;
 	}
 
 /***
@@ -237,7 +249,11 @@ Misses are the costly error (a lost hit), so:
   else wide band (if different), untouched -> its decision;
   else full DP.
 A reject is thus only taken from a band covering every exact-match run
-diagonal in the best seed window.
+diagonal in the best seed window -- except for queries of length >=
+-trust_narrow_minl, where an untouched narrow-band reject is final. Long
+pairs dominate alignment time (cost ~ L^2) and at low -id their wide band
+is nearly full DP; the risk is a lost hit whose optimal path leaves the
+narrow band without touching its edge (e.g. a large indel).
 ***/
 bool AlignPairStrandId(const string &LabelQ, const string &SeqQ,
   const string &LabelT, const string &SeqT, bool Plus, double MinFractId,
@@ -285,7 +301,14 @@ bool AlignPairStrandId(const string &LabelQ, const string &SeqQ,
 			}
 
 		const bool Wider = (S.WideLo != S.Lo || S.WideHi != S.Hi);
-		if (!Done && Wider)
+		if (!Done && NarrowDecides && g_TrustNarrowMinL > 0 &&
+		  QL >= g_TrustNarrowMinL)
+			{
+			Done = true;
+#pragma omp atomic
+			++g_TrustedNarrowCount;
+			}
+		else if (!Done && Wider)
 			{
 			Ok = ViterbiBandMem(Q2, SeqT, S.WideLo, S.WideHi, QL, *PI, Touched);
 			if (Ok && !Touched)
