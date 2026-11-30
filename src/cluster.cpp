@@ -386,8 +386,9 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 Centroid: as stored, label + " centroid<N>;" (N = 1-based cluster number).
 Member: rotated (reverse-complemented first if on the minus strand) to start
 where it aligns to the centroid's start, label +
-" member<N>;rotated=<P>;strand=<+|->;", P = 0-based position in the input
-sequence of the first letter written.
+" member<N>;rotated=<P>;strand=<+|->;pctid=<X>;", P = 0-based position in
+the input sequence of the first letter written, X = percent identity to the
+centroid (as in -tsvout).
 
 The rotation is built from m_StartPosQ rather than m_QRow, because FixPath
 fills the tail of m_QRow non-circularly.
@@ -414,8 +415,8 @@ static void WriteRotatedMember(const string &Label, const string &InputSeq,
 	const string Rot = Q.substr(S) + Q.substr(0, S);
 	const uint Pos = (AD.m_Plus ? S : QL - 1 - S);
 	string L = Label;
-	Psa(L, " member%u;rotated=%u;strand=%c;", ClusterIndex + 1, Pos,
-	  pom(AD.m_Plus));
+	Psa(L, " member%u;rotated=%u;strand=%c;pctid=%.1f;", ClusterIndex + 1,
+	  Pos, pom(AD.m_Plus), 100.0*AD.m_FractId);
 	SeqToFasta(g_fRot, L, Rot);
 	}
 
