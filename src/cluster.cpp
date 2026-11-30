@@ -382,7 +382,8 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 	}
 
 /***
--rotated: one record per clustered input sequence, in input order.
+-rotated: one record per clustered input sequence, in processing order
+(decreasing length, ties in file order).
 Centroid: as stored, label + " centroid<N>;" (N = 1-based cluster number).
 Member: rotated (reverse-complemented first if on the minus strand) to start
 where it aligns to the centroid's start, label +
@@ -541,6 +542,20 @@ void cmd_cluster()
 	}
 
 	const unsigned QuerySeqCount = Input.GetSeqCount();
+
+// Greedy clustering wants the longest sequences first (they become the
+// centroids), and the k-mer index needs non-increasing centroid lengths
+// to restrict each search to the length band. Stable, so equal lengths keep
+// file order and already-sorted input is processed unchanged. All outputs
+// follow this order.
+	ProgressLog("Sorting by decreasing length...");
+	vector<uint> SortedOrder(QuerySeqCount);
+	for (uint i = 0; i < QuerySeqCount; ++i)
+		SortedOrder[i] = i;
+	stable_sort(SortedOrder.begin(), SortedOrder.end(),
+	  [&Input](uint a, uint b)
+		{ return Input.GetSeqLength(a) > Input.GetSeqLength(b); });
+	ProgressLog(" done.\n");
 // Output does not depend on batch size (see RepairQuery). Small batches keep
 // most work in the parallel snapshot search; the serial repair step only
 // covers centroids created within the batch. 2x threads was fastest on
@@ -569,7 +584,7 @@ void cmd_cluster()
 			const unsigned QuerySeqIndex = BatchStart + (unsigned) k;
 			string QueryLabel;
 			string QuerySeq;
-			Input.GetStrs(QuerySeqIndex, QueryLabel, QuerySeq);
+			Input.GetStrs(SortedOrder[QuerySeqIndex], QueryLabel, QuerySeq);
 			SearchSnapshot(g_DB, QueryLabel, QuerySeq, MinFractId, Results[k]);
 			}
 
@@ -585,7 +600,7 @@ void cmd_cluster()
 			else
 				ClusterProgress(QuerySeqIndex, QuerySeqCount+1, ClusterCount,
 				  HitCount, LargestCluster, LastLength);
-			LastLength = Input.GetSeqLength(QuerySeqIndex);
+			LastLength = Input.GetSeqLength(SortedOrder[QuerySeqIndex]);
 
 			const SnapHit &Snap = Results[k];
 			if (Snap.Short)
@@ -596,7 +611,7 @@ void cmd_cluster()
 
 			string QueryLabel;
 			string QuerySeq;
-			Input.GetStrs(QuerySeqIndex, QueryLabel, QuerySeq);
+			Input.GetStrs(SortedOrder[QuerySeqIndex], QueryLabel, QuerySeq);
 
 			uint HitGlobal = UINT_MAX;
 			AlnData NewAD;
