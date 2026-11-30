@@ -216,6 +216,34 @@ static uint64 g_BandedCount;
 static uint64 g_FullCount;
 static uint64 g_SeedRejectCount;
 static uint64 g_TrustedNarrowCount;
+static uint64 g_HspRejectCount;
+
+// HSP filter: reject without DP if the best ungapped HSP scores below
+// max(g_MinHsp, g_MinHspFrac*QL), both scaled by HspIdFactor (see below).
+static uint g_MinHsp;
+static double g_MinHspFrac;
+
+void SetHspFilter(uint MinHsp, double MinHspFrac)
+	{
+	g_MinHsp = MinHsp;
+	g_MinHspFrac = MinHspFrac;
+	}
+
+/***
+Thresholds were set at -id 0.7, where on uniques.len100to10k.fa samples
+max(30, 0.04*QL) skipped 59-94% of reject alignments and lost 1 of ~29k
+hits; the weakest hit scored 0.06*QL (2-5kb) and 0.09*QL (>5kb). A hit's
+expected HSP score per letter is ~(2*id - 1) with +1/-1 scoring, so below
+0.7 the thresholds are scaled down by (2*id - 1)/0.4, reaching 0 (off) at
+-id 0.5. Above 0.7 they are left as is (conservative).
+***/
+static double HspIdFactor(double MinFractId)
+	{
+	if (MinFractId >= 0.7)
+		return 1.0;
+	double f = (2*MinFractId - 1)/0.4;
+	return f > 0 ? f : 0.0;
+	}
 
 // Queries at least this long take an untouched narrow-band reject as final
 // (0 = never). Set once by cmd_cluster; workers must not call opt().
@@ -227,8 +255,9 @@ void SetTrustNarrowMinL(uint MinL)
 	}
 
 void GetBandStats(uint64 &Banded, uint64 &Full, uint64 &SeedRejected,
-  uint64 &TrustedNarrow)
+  uint64 &TrustedNarrow, uint64 &HspRejected)
 	{
+	HspRejected = g_HspRejectCount;
 	Banded = g_BandedCount;
 	Full = g_FullCount;
 	SeedRejected = g_SeedRejectCount;
@@ -249,7 +278,8 @@ Misses are the costly error (a lost hit), so:
   else wide band (if different), untouched -> its decision;
   else full DP.
 A reject is thus only taken from a band covering every exact-match run
-diagonal in the best seed window -- except for queries of length >=
+diagonal in the best seed window (or by the HSP filter below, a heuristic)
+-- except for queries of length >=
 -trust_narrow_minl, where an untouched narrow-band reject is final. Long
 pairs dominate alignment time (cost ~ L^2) and at low -id their wide band
 is nearly full DP; the risk is a lost hit whose optimal path leaves the
@@ -282,6 +312,21 @@ bool AlignPairStrandId(const string &LabelQ, const string &SeqQ,
 		AD.m_FractId = 0;
 		return false;
 		}
+
+	{
+	const double f = HspIdFactor(MinFractId);
+	double MinScore = g_MinHspFrac*QL;
+	if (MinScore < g_MinHsp)
+		MinScore = g_MinHsp;
+	MinScore *= f;
+	if (MinScore > 0 && double(S.MaxHspScore) < MinScore)
+		{
+#pragma omp atomic
+		++g_HspRejectCount;
+		AD.m_FractId = 0;
+		return false;
+		}
+	}
 
 	string Q2 = Q + Q;
 	PathInfo *PI = ObjMgr::GetPathInfo();

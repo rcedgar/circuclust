@@ -133,8 +133,52 @@ struct SeedMem
 	vector<uint> Runs;		// diagonal -> number of runs >= RUN_WORDS
 	vector<int> LastT;		// diagonal -> last target pos voting
 	vector<uint> RunLen;	// diagonal -> current run length
+	vector<int> HspEnd;		// diagonal -> last target pos of an HSP found on it
 	vector<uint> TouchedWords;
 	};
+
+// Ungapped HSP scoring (+1 / -1) and X-drop for extending runs.
+static const int HSP_MATCH = 1;
+static const int HSP_MISMATCH = -1;
+static const int HSP_XDROP = 16;
+
+// Extend the exact run T[Lo..Hi] on diagonal d (query pos = (t + d) % QL)
+// in both directions; returns the HSP score and sets End to its last
+// target position.
+static int ExtendHsp(const byte *Q, uint QL, const byte *T, uint TL, uint d,
+  int Lo, int Hi, int &End)
+	{
+	int Score = (Hi - Lo + 1)*HSP_MATCH;
+
+	int Best = 0;
+	int s = 0;
+	End = Hi;
+	for (int i = Hi + 1; i < (int) TL; ++i)
+		{
+		s += (toupper(T[i]) == toupper(Q[(i + d)%QL]) ? HSP_MATCH : HSP_MISMATCH);
+		if (s > Best)
+			{
+			Best = s;
+			End = i;
+			}
+		else if (Best - s > HSP_XDROP)
+			break;
+		}
+	Score += Best;
+
+	Best = 0;
+	s = 0;
+	for (int i = Lo - 1; i >= 0; --i)
+		{
+		s += (toupper(T[i]) == toupper(Q[(i + d)%QL]) ? HSP_MATCH : HSP_MISMATCH);
+		if (s > Best)
+			Best = s;
+		else if (Best - s > HSP_XDROP)
+			break;
+		}
+	Score += Best;
+	return Score;
+	}
 
 static uint DictSize()
 	{
@@ -160,6 +204,7 @@ SeedResult SeedBand(const string &Q, const string &T, double MinFractId,
 	const uint k = opt_w;
 	const uint QL = SIZE(Q);
 	const uint TL = SIZE(T);
+	S.MaxHspScore = 0;
 	if (QL < k || TL < k)
 		return SEED_NONE;
 
@@ -171,7 +216,9 @@ SeedResult SeedBand(const string &Q, const string &T, double MinFractId,
 	M.Runs.assign(QL, 0);
 	M.LastT.assign(QL, -2);
 	M.RunLen.assign(QL, 0);
+	M.HspEnd.assign(QL, -1);
 	M.TouchedWords.clear();
+	int MaxHsp = 0;
 
 // Circular query words: start positions 0..QL-1 in Q2.
 	string Q2 = Q + Q.substr(0, k - 1);
@@ -203,9 +250,24 @@ SeedResult SeedBand(const string &Q, const string &T, double MinFractId,
 				M.RunLen[d] = 1;
 			M.LastT[d] = (int) tp;
 			if (M.RunLen[d] == RUN_WORDS)
+				{
 				++M.Runs[d];
+			// Run covers T[tp - RUN_WORDS + 1 .. tp + k - 1]; extend it unless
+			// it lies in an HSP already found on this diagonal.
+				const int Lo = (int) tp - (int) RUN_WORDS + 1;
+				if (Lo > M.HspEnd[d])
+					{
+					int End = 0;
+					int Score = ExtendHsp((const byte *) Q.c_str(), QL, t, TL, d,
+					  Lo, (int) (tp + k - 1), End);
+					M.HspEnd[d] = End;
+					if (Score > MaxHsp)
+						MaxHsp = Score;
+					}
+				}
 			}
 		}
+	S.MaxHspScore = (uint) MaxHsp;
 
 	for (uint i = 0; i < SIZE(M.TouchedWords); ++i)
 		M.Head[M.TouchedWords[i]] = -1;

@@ -24,7 +24,8 @@ bool AlignPairStrandId(const string &LabelQ, const string &SeqQ,
   const string &LabelT, const string &SeqT, bool Plus, double MinFractId,
   AlnData &AD);
 void GetBandStats(uint64 &Banded, uint64 &Full, uint64 &SeedRejected,
-  uint64 &TrustedNarrow);
+  uint64 &TrustedNarrow, uint64 &HspRejected);
+void SetHspFilter(uint MinHsp, double MinHspFrac);
 void SetTrustNarrowMinL(uint MinL);
 
 SeqDB *g_RefDB;
@@ -529,6 +530,7 @@ void cmd_cluster()
 // Mark -fulldp used. Workers read opt_fulldp and must not call opt().
 	opt(fulldp);
 	SetTrustNarrowMinL(opt(trust_narrow_minl));
+	SetHspFilter(opt(hsp_minscore), opt(hsp_minfrac));
 
 	SetSubstMx(Input);
 	const unsigned ThreadCount = GetRequestedThreadCount();
@@ -678,11 +680,12 @@ void cmd_cluster()
 	  g_Index.GetSeqCount(), g_Index.GetPostingCount()/1e6,
 	  g_Index.GetMemBytes()/1e9);
 
-	uint64 Banded, Full, SeedRejected, TrustedNarrow;
-	GetBandStats(Banded, Full, SeedRejected, TrustedNarrow);
-	ProgressLog("Alignments: %llu banded (%llu narrow-band rejects trusted), %llu full DP, %llu rejected by k-mer seed\n",
+	uint64 Banded, Full, SeedRejected, TrustedNarrow, HspRejected;
+	GetBandStats(Banded, Full, SeedRejected, TrustedNarrow, HspRejected);
+	ProgressLog("Alignments: %llu banded (%llu narrow-band rejects trusted), %llu full DP, %llu rejected by k-mer seed, %llu by HSP filter\n",
 	  (unsigned long long) Banded, (unsigned long long) TrustedNarrow,
-	  (unsigned long long) Full, (unsigned long long) SeedRejected);
+	  (unsigned long long) Full, (unsigned long long) SeedRejected,
+	  (unsigned long long) HspRejected);
 
 	CloseStdioFile(g_fTsv);
 	CloseStdioFile(g_fFa);

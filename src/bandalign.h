@@ -18,6 +18,7 @@ struct BandSeed
 	int Hi;
 	int WideLo;		// all run diagonals in the best window
 	int WideHi;
+	uint MaxHspScore;	// best ungapped HSP from extending runs (+1/-1, X-drop)
 	};
 
 SeedResult SeedBand(const string &Q, const string &T, double MinFractId,
