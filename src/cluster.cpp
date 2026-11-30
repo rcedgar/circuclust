@@ -468,6 +468,19 @@ static void OnNewCluster(const string &QueryLabel,
 		}
 	}
 
+// IntToStr returns a shared buffer, so copy each value before the next call.
+static void ClusterProgress(uint i, uint N, uint ClusterCount, uint HitCount,
+  uint LargestCluster, uint LastLength)
+	{
+	const string C = IntToStr(ClusterCount);
+	const string H = IntToStr(HitCount);
+	const string Lg = IntToStr(LargestCluster);
+	const double Mean = (ClusterCount == 0 ? 0.0 :
+	  double(ClusterCount + HitCount)/ClusterCount);
+	ProgressStep(i, N, "%s clusters, %s hits, largest %s, mean %.1f, len %u",
+	  C.c_str(), H.c_str(), Lg.c_str(), Mean, LastLength);
+	}
+
 void cmd_cluster()
 	{
 	SeqDB Input;
@@ -535,6 +548,9 @@ void cmd_cluster()
 
 	uint ShortCount = 0;
 	uint ClusterCount = 0;
+	vector<uint> ClusterSizes;	// centroid + members, by cluster index
+	uint LargestCluster = 0;
+	uint LastLength = 0;		// of the last processed query
 	uint HitCount = 0;
 	uint OverhangCount = 0;
 
@@ -566,8 +582,9 @@ void cmd_cluster()
 			if (optset_overhangs)
 				ProgressStep(QuerySeqIndex, QuerySeqCount+1, "Clustering, %u overhangs", OverhangCount);
 			else
-				ProgressStep(QuerySeqIndex, QuerySeqCount+1, "Clustering %u clusters %u hits",
-				  ClusterCount, HitCount);
+				ClusterProgress(QuerySeqIndex, QuerySeqCount+1, ClusterCount,
+				  HitCount, LargestCluster, LastLength);
+			LastLength = Input.GetSeqLength(QuerySeqIndex);
 
 			const SnapHit &Snap = Results[k];
 			if (Snap.Short)
@@ -592,6 +609,9 @@ void cmd_cluster()
 				++HitCount;
 				OnHit(AD, TargetSeqIndex);
 				WriteRotatedMember(QueryLabel, QuerySeq, AD, TargetSeqIndex);
+				asserta(TargetSeqIndex < SIZE(ClusterSizes));
+				if (++ClusterSizes[TargetSeqIndex] > LargestCluster)
+					LargestCluster = ClusterSizes[TargetSeqIndex];
 				if (optset_overhangs)
 					{
 					bool Ov = ReportOverhangs(g_fOv, AD);
@@ -621,6 +641,9 @@ void cmd_cluster()
 				NewToGlobal.push_back(GIndex);
 				SeqToFasta(g_fFa, QueryLabel, QuerySeq.c_str());
 				++ClusterCount;
+				ClusterSizes.push_back(1);
+				if (LargestCluster == 0)
+					LargestCluster = 1;
 				}
 			}
 		BatchStart = BatchEnd;
@@ -629,8 +652,8 @@ void cmd_cluster()
 	if (optset_overhangs)
 		ProgressStep(QuerySeqCount, QuerySeqCount+1, "Clustering, %u overhangs", OverhangCount);
 	else
-		ProgressStep(QuerySeqCount, QuerySeqCount+1, "Clustering %u clusters %u hits",
-		  ClusterCount, HitCount);
+		ClusterProgress(QuerySeqCount, QuerySeqCount+1, ClusterCount,
+		  HitCount, LargestCluster, LastLength);
 
 	if (ShortCount > 0)
 		Warning("%u short sequences < %unt discarded", ShortCount, MINL);
