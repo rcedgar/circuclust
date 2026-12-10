@@ -246,7 +246,7 @@ static double HspIdFactor(double MinFractId)
 	}
 
 // Queries at least this long take an untouched narrow-band reject as final
-// (0 = never). Set once by cmd_cluster; workers must not call opt().
+// (0 = never). Set once by the command; workers must not call opt().
 static uint g_TrustNarrowMinL;
 
 void SetTrustNarrowMinL(uint MinL)
@@ -265,7 +265,7 @@ void GetBandStats(uint64 &Banded, uint64 &Full, uint64 &SeedRejected,
 	}
 
 /***
-For -cluster: align Q (reverse-complemented if !Plus) to T. Returns
+For -cluster and -align with -id: align Q (reverse-complemented if !Plus) to T. Returns
 AD.m_FractId >= MinFractId. With -fulldp, always uses full DP.
 
 The k-mer seed (bandalign.cpp) may show the pair cannot reach MinFractId;
@@ -396,7 +396,8 @@ void AlignPair(
 
 	AlignPairPlusOnly(LabelQ, SeqQ, LabelT, SeqT, ADPlus);
 
-	if (opt(plusonly))
+// Callers mark -plusonly used; workers must not call opt().
+	if (opt_plusonly)
 		ADMinus.m_FractId = -1.0;
 	else
 		AlignPairPlusOnly(LabelQ, SeqQRC, LabelT, SeqT, ADMinus);

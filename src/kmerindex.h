@@ -1,7 +1,8 @@
 #pragma once
 
 /***
-Inverted word index over the -cluster centroids: word -> centroid indexes,
+Inverted word index over the -cluster centroids or the -align db (below,
+"centroid" means either): word -> centroid indexes,
 one entry per occurrence, so per-target counts equal ScoreQueryRange's
 (number of target positions whose word is in the query's word set).
 
@@ -9,6 +10,9 @@ Postings are appended in centroid order and stored in fixed-size blocks
 from a shared pool. Appends happen only on the main thread, between the
 parallel searches.
 ***/
+
+// Distinct words of Seq, sorted; words with non-alphabet letters are skipped.
+void GetUniqueWords(const string &Seq, vector<unsigned> &Words);
 
 class KmerIndex
 	{

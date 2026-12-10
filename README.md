@@ -7,9 +7,35 @@ all-vs-all circular global alignment of query-vs-database:
 <pre>
   circuclust -align query.fa \
 	-db db.fa \
-	-output alignments.txt \
-	-tsvout hits.tsv \
+	-alnout alignments.txt \
+	-tsvout hits.tsv
 </pre>
+
+This aligns every query to every database sequence, which is slow for large inputs.
+Giving any of `-id`, `-maxaccepts` or `-maxrejects` selects a much faster k-mer index search, which is not exhaustive:
+
+<pre>
+  circuclust -align query.fa \
+	-db db.fa \
+	-id 0.9 \
+	-maxaccepts 4 \
+	-maxrejects 32 \
+	-tsvout hits.tsv
+</pre>
+
+Options for `-align` index search:
+
+* Database sequences are tried in order of decreasing number of 8-mers shared with the query, on the strand sharing more.
+* `-id F` reports only alignments with fractional identity >= F. Without `-id`, every alignment is accepted, so `-maxaccepts N` reports the N database sequences sharing most 8-mers.
+* `-maxaccepts N` stops a query's search after N accepted alignments (default 1, 0 = no limit).
+* `-maxrejects N` stops a query's search after N failed alignments (default 32, 0 = no limit).
+* `-fulldp`, `-trust_narrow_minl`, `-hsp_minscore` and `-hsp_minfrac` are as for `-cluster`, and apply if `-id` is given.
+* Hits are written in query order, by decreasing identity for each query. Queries without hits are not reported.
+
+Options for both methods:
+
+* `-noself` skips pairs where the query and database labels are identical, without aligning them. Use it when comparing a file to itself. Skipped pairs do not count towards `-maxaccepts` or `-maxrejects`.
+* `-threads N` sets the number of threads.
 
 Cluster using UCLUST algorithm with circular global alignment.
   Input is sorted by decreasing length before clustering (ties keep input order),

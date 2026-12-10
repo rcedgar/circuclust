@@ -19,6 +19,7 @@ void cmd_rotate()
 	FILE *fOut = CreateStdioFile(opt(output));
 
 	SetSubstMx(Input);
+	opt(plusonly);	// mark used, AlignPair reads opt_plusonly
 
 	const unsigned SeqCount = Input.GetSeqCount();
 

@@ -5,6 +5,24 @@
 extern unsigned opt_w;
 unsigned GetWord(const byte *Seq);
 
+void GetUniqueWords(const string &Seq, vector<unsigned> &Words)
+	{
+	Words.clear();
+	const uint L = SIZE(Seq);
+	const uint k = opt_w;
+	if (L < k)
+		return;
+	const byte *s = (const byte *) Seq.c_str();
+	for (uint i = 0; i + k <= L; ++i)
+		{
+		unsigned Word = GetWord(s + i);
+		if (Word != UINT_MAX)
+			Words.push_back(Word);
+		}
+	sort(Words.begin(), Words.end());
+	Words.erase(unique(Words.begin(), Words.end()), Words.end());
+	}
+
 KmerIndex::KmerIndex()
 	{
 	m_DictSize = 0;

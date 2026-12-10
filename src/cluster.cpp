@@ -31,30 +31,11 @@ void SetTrustNarrowMinL(uint MinL);
 SeqDB *g_RefDB;
 
 void RevCompInPlace(string &Seq);
-unsigned GetWord(const byte *Seq);
 extern unsigned opt_w;
 extern uint g_AlphaSize;
 
 // Index over g_DB (centroids from earlier batches).
 static KmerIndex g_Index;
-
-static void GetUniqueWords(const string &Seq, vector<unsigned> &Words)
-	{
-	Words.clear();
-	const uint L = SIZE(Seq);
-	const uint k = opt_w;
-	if (L < k)
-		return;
-	const byte *s = (const byte *) Seq.c_str();
-	for (uint i = 0; i + k <= L; ++i)
-		{
-		unsigned Word = GetWord(s + i);
-		if (Word != UINT_MAX)
-			Words.push_back(Word);
-		}
-	sort(Words.begin(), Words.end());
-	Words.erase(unique(Words.begin(), Words.end()), Words.end());
-	}
 
 static SeqDB g_DB;
 static FILE *g_fTsv;

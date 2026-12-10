@@ -289,9 +289,9 @@ UNS_OPT(minchunk,			64,			2,			UINT_MAX)	// Min chunk size.
 
 UNS_OPT(maxaccepts,			1,			0,			UINT_MAX)	// Max number of accepts.
 UNS_OPT(maxrejects,			32,			0,			UINT_MAX)	// Max number of rejects.
-UNS_OPT(hsp_minscore,		30,			0,			UINT_MAX)	// -cluster: HSP filter min score (0 with -hsp_minfrac 0 = off).
-FLT_OPT(hsp_minfrac,		0.04,		0.0,		1.0)		// -cluster: HSP filter min score as fraction of query length.
-UNS_OPT(trust_narrow_minl,	5000,		0,			UINT_MAX)	// -cluster: queries >= this length take narrow-band rejects as final (0 = never).
+UNS_OPT(hsp_minscore,		30,			0,			UINT_MAX)	// -cluster, -align: HSP filter min score (0 with -hsp_minfrac 0 = off).
+FLT_OPT(hsp_minfrac,		0.04,		0.0,		1.0)		// -cluster, -align: HSP filter min score as fraction of query length.
+UNS_OPT(trust_narrow_minl,	5000,		0,			UINT_MAX)	// -cluster, -align: queries >= this length take narrow-band rejects as final (0 = never).
 
 UNS_OPT(band,				16,			0,			UINT_MAX)	// Min band width.
 UNS_OPT(hspw,				0,			1,			UINT_MAX)	// Word length for HSP finding.
@@ -457,6 +457,7 @@ FLAG_OPT(quiet)				// Show only errors and warning messages on the terminal.
 FLAG_OPT(compilerinfo)		// -
 FLAG_OPT(quicksort)			// -
 FLAG_OPT(kmerid)			// -
+FLAG_OPT(noself)			// -align: skip targets with same label as query.
 FLAG_OPT(self)				// Ignore hits with same label.
 FLAG_OPT(notself)			// Ignore hits with different labels.
 FLAG_OPT(selfid)			// Ignore hits to identical sequence.
