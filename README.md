@@ -35,7 +35,7 @@ Options for `-align` index search:
 Options for both methods:
 
 * `-noself` skips pairs where the query and database labels are identical, without aligning them. Use it when comparing a file to itself. Skipped pairs do not count towards `-maxaccepts` or `-maxrejects`.
-* `-threads N` sets the number of threads.
+* `-threads N` sets the number of threads (default: one per core, maximum 10).
 
 Cluster using UCLUST algorithm with circular global alignment.
   Input is sorted by decreasing length before clustering (ties keep input order),
@@ -56,7 +56,7 @@ Options for `-cluster`:
 * `-rotated FILE` writes every clustered input sequence to FASTA in processing order (decreasing length, ties in input order). Centroids are written as input with `centroidN;` appended to the label (N = 1-based cluster number). Members are rotated, and reverse-complemented if they hit on the minus strand, to start where they align to the start of their centroid, with `memberN;rotated=P;strand=S;pctid=X;` appended (P = 0-based position in the input sequence of the first letter written, S = + or -, X = percent identity to the centroid).
 * `-trust_narrow_minl L` (default 5000): for queries of length >= L, a reject from the narrow band is final, skipping the wider band and full DP. About 2x faster on long sequences at low `-id`, at the cost of occasionally missing a hit whose alignment leaves the narrow band (e.g. a large indel). 0 = never.
 * `-hsp_minscore S` (default 30) and `-hsp_minfrac F` (default 0.04): HSP filter. Exact-match seeds are extended without gaps (+1/-1, X-drop); a candidate is rejected without alignment if its best HSP scores below max(S, F x query length). Thresholds are scaled down for `-id` below 0.7 and off at 0.5. 2-6x faster in tests at `-id` 0.7-0.9 with ~0.01% of hits lost (all near the `-id` threshold). Set both to 0 to disable.
-* `-threads N` sets the number of threads (default: one per core). On small inputs, fewer threads (e.g. 8-32) may be faster.
+* `-threads N` sets the number of threads (default: one per core, maximum 10). On small inputs, fewer threads (e.g. 8-32) may be faster.
 
 ### Download pre-compiled binaries
 Go to **Releases** at the github project home [https://github.com/rcedgar/circuclust/releases](https://github.com/rcedgar/circuclust/releases "https://github.com/rcedgar/circuclust/releases").

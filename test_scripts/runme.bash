@@ -28,3 +28,20 @@ $circuclust \
   -rotated test_rotated.fa \
   -tsvout test_align.tsv \
   -alnout test_align.aln
+
+# Deltavirus.fna is 860 Deltavirus genomes, ~1.7kb
+$circuclust \
+  -cluster ../test_data/Deltavirus.fna \
+  -id 0.9 \
+  -tsvout Deltavirus_cluster.tsv \
+  -centroids Deltavirus_centroids.fa
+
+# All-vs-all by k-mer index search, skipping self-hits
+$circuclust \
+  -align ../test_data/Deltavirus.fna \
+  -db ../test_data/Deltavirus.fna \
+  -id 0.9 \
+  -maxaccepts 4 \
+  -maxrejects 32 \
+  -noself \
+  -tsvout Deltavirus_align.tsv
