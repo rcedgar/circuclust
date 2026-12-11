@@ -33,7 +33,7 @@ int main(int argc, char **argv)
 		asserta(false);
 		}
 
-	CheckUsedOpts(opt_log_used_opts);
+	CheckUsedOpts(opt(log_used_opts));
 
 	LogElapsedTimeAndRAM();
 	return 0;

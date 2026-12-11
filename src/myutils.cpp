@@ -2078,7 +2078,7 @@ void Help()
 	printf("\n");
 	printf("Align query vs. database, both strands:\n");
 	printf("\n");
-	printf("   circuclust -align query.fa -db db.fa -alnout alignments.txt -tsvout hits.tsv -rotated rot.fa\n");
+	printf("   circuclust -search query.fa -db db.fa -alnout alignments.txt -tsvout hits.tsv -rotated rot.fa\n");
 	printf("\n");
 	printf("  By default, aligns all pairs (slow for large inputs). Any of these options\n");
 	printf("  selects a much faster k-mer index search, which is not exhaustive:\n");
@@ -2086,23 +2086,32 @@ void Help()
 	printf("   -id F           Report alignments with fractional identity >= F (0.0 to 1.0).\n");
 	printf("                     If not given, all alignments are accepted.\n");
 	printf("   -maxaccepts N   Stop after N accepted alignments per query (default 1, 0 = no limit).\n");
-	printf("   -maxrejects N   Stop after N failed alignments per query (default 32, 0 = no limit).\n");
+	printf("   -maxrejects N   Stop after N failed alignments per query (default 8, 0 = no limit).\n");
 	printf("\n");
 	printf("  Example:\n");
 	printf("\n");
-	printf("   circuclust -align query.fa -db db.fa -id 0.9 -maxaccepts 4 -maxrejects 32 -tsvout hits.tsv\n");
+	printf("   circuclust -search query.fa -db db.fa -id 0.9 -maxaccepts 4 -maxrejects 32 -tsvout hits.tsv\n");
 	printf("\n");
 	printf("  -noself skips pairs with identical labels, for comparing a file to itself.\n");
 	printf("  -rotated writes each query rotated to match the db sequence, one per alignment.\n");
+	printf("  -align is a deprecated alias for -search.\n");
 	printf("\n");
 	printf("Cluster using UCLUST algorithm with circular global alignment, both strands:\n");
 	printf("\n");
 	printf("   circuclust -cluster seqs.fa -id 0.9 -centroids centroids.fa -tsvout hits.tsv\n");
 	printf("\n");
 	printf("   -id F           Minimum fractional identity (0.0 to 1.0), required.\n");
+	printf("   -maxaccepts N   Stop after N accepted centroids per query and assign the query to\n");
+	printf("                     the one with highest identity (default 1, 0 = no limit).\n");
 	printf("   -maxrejects N   Stop after N failed alignments per query (default 8, 0 = no limit).\n");
 	printf("\n");
-	printf("Options for -align and -cluster:\n");
+	printf("Rotate all sequences to match the first, reverse-complementing if needed:\n");
+	printf("\n");
+	printf("   circuclust -rotate seqs.fa -output rotated.fa\n");
+	printf("\n");
+	printf("   -rotate_longorf First rotate the first sequence to start at its longest ORF.\n");
+	printf("\n");
+	printf("Options for -search and -cluster:\n");
 	printf("\n");
 	printf("   -threads N      Number of threads (default: one per core, maximum 10).\n");
 	printf("\n");
@@ -2502,18 +2511,20 @@ vector<string> g_Argv;
 #define STR_OPT(Name)						string opt_##Name; bool optset_##Name; bool optused_##Name;
 #include "myopts.h"
 
-static void CheckUsedOpt(bool Set, bool Used, const char *Name)
+static void CheckUsedOpt(bool LogAll, bool Set, bool Used, const char *Name)
 	{
+	if (LogAll && Set && Used)
+		Log("Option -%s used\n", Name);
 	if (Set && !Used)
 		Warning("Option -%s not used", Name);
 	}
 
 void CheckUsedOpts(bool LogAll)
 	{
-#define FLAG_OPT(Name)						CheckUsedOpt(optset_##Name, optused_##Name, #Name);
-#define UNS_OPT(Name, Default, Min, Max)	CheckUsedOpt(optset_##Name, optused_##Name, #Name);
-#define FLT_OPT(Name, Default, Min, Max)	CheckUsedOpt(optset_##Name, optused_##Name, #Name);
-#define STR_OPT(Name)						CheckUsedOpt(optset_##Name, optused_##Name, #Name);
+#define FLAG_OPT(Name)						CheckUsedOpt(LogAll, optset_##Name, optused_##Name, #Name);
+#define UNS_OPT(Name, Default, Min, Max)	CheckUsedOpt(LogAll, optset_##Name, optused_##Name, #Name);
+#define FLT_OPT(Name, Default, Min, Max)	CheckUsedOpt(LogAll, optset_##Name, optused_##Name, #Name);
+#define STR_OPT(Name)						CheckUsedOpt(LogAll, optset_##Name, optused_##Name, #Name);
 #include "myopts.h"
 	}
 

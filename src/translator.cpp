@@ -211,6 +211,11 @@ void Translator::GetAaSubStr(uint AaStart, uint AaLength, string &AaStr) const
 		}
 	}
 
+/***
+An ORF is maximal: from the first ATG after a STOP up to the next STOP.
+If circular, it may continue past the end of the sequence, and if there is
+no STOP in the frame it runs from an ATG all the way around, back to itself.
+***/
 void Translator::SetOrfs(uint MinCodonCount)
 	{
 	m_OrfMinCodonCount = MinCodonCount;
@@ -243,6 +248,19 @@ void Translator::SetOrfs(uint MinCodonCount)
 
 	if (StopCount == 0)
 		{
+		if (m_Circular)
+			{
+			if (MetCount > 0)
+				{
+				m_OrfAaStarts.push_back(PosVec[0]);
+				m_OrfAaLengths.push_back(m_CodonCount);
+				m_OrfHasStops.push_back(false);
+				m_OrfHasMets.push_back(true);
+				m_OrfEndless.push_back(true);
+				}
+			return;
+			}
+
 	// Add ORF terminated by end of sequence
 		uint StartPos = UINT_MAX;
 		if (MetCount > 0)
@@ -259,15 +277,11 @@ void Translator::SetOrfs(uint MinCodonCount)
 			}
 		m_OrfAaLengths.push_back(m_CodonCount - StartPos);
 		m_OrfHasStops.push_back(false);
-		if (m_Circular)
-			m_OrfEndless.push_back(true);
-		else
-			m_OrfEndless.push_back(false);
+		m_OrfEndless.push_back(false);
 		return;
 		}
 
 	uint MetPos = UINT_MAX;
-	uint LastMetPos = UINT_MAX;
 	uint FirstStopPos = UINT_MAX;
 	const uint N = SIZE(PosVec);
 	for (uint i = 0; i < N; ++i)
@@ -278,7 +292,6 @@ void Translator::SetOrfs(uint MinCodonCount)
 			{
 			if (MetPos == UINT_MAX)
 				MetPos = Pos;
-			LastMetPos = Pos;
 			}
 		else
 			{
@@ -297,21 +310,21 @@ void Translator::SetOrfs(uint MinCodonCount)
 					}
 				}
 			MetPos = UINT_MAX;
-			LastMetPos = UINT_MAX;
 			}
 		}
 
 	if (m_Circular)
 		{
-	// Circular, special case at start/end of sequence
-		if (FirstStopPos != UINT_MAX && LastMetPos != UINT_MAX)
+	// Circular, special case at start/end of sequence.
+	// MetPos is the first ATG after the last STOP.
+		if (FirstStopPos != UINT_MAX && MetPos != UINT_MAX)
 			{
 			uint AaLength_Start = FirstStopPos;
-			uint AaLength_End = m_CodonCount - LastMetPos;
+			uint AaLength_End = m_CodonCount - MetPos;
 			uint AaLength = AaLength_Start + AaLength_End;
 			if (AaLength >= MinCodonCount)
 				{
-				m_OrfAaStarts.push_back(LastMetPos);
+				m_OrfAaStarts.push_back(MetPos);
 				m_OrfAaLengths.push_back(AaLength);
 				m_OrfHasStops.push_back(true);
 				m_OrfHasMets.push_back(true);

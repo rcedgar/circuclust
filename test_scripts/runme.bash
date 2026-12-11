@@ -23,11 +23,11 @@ $circuclust \
   -alnout test_cluster.aln
 
 $circuclust \
-  -align ../test_data/test.fa \
+  -search ../test_data/test.fa \
   -db ../test_data/test1.fa \
   -rotated test_rotated.fa \
-  -tsvout test_align.tsv \
-  -alnout test_align.aln
+  -tsvout test_search.tsv \
+  -alnout test_search.aln
 
 # Deltavirus.fna is 860 Deltavirus genomes, ~1.7kb
 $circuclust \
@@ -38,10 +38,10 @@ $circuclust \
 
 # All-vs-all by k-mer index search, skipping self-hits
 $circuclust \
-  -align ../test_data/Deltavirus.fna \
+  -search ../test_data/Deltavirus.fna \
   -db ../test_data/Deltavirus.fna \
   -id 0.9 \
   -maxaccepts 4 \
   -maxrejects 32 \
   -noself \
-  -tsvout Deltavirus_align.tsv
+  -tsvout Deltavirus_search.tsv

@@ -88,12 +88,16 @@ static float FixPath(const string &Q, const string &T,
 			++StartPosQ;
 			break;
 		case 'I':
-			++TPos;
+		// Target letters before the first aligned pair are gap columns.
+			QRow += '-';
+			TRow += T[TPos++];
 			break;
 		default:
 			asserta(false);
 			}
 		}
+// The path may start in the second copy of Q.
+	StartPosQ %= QL;
 
 	uint IdCount = 0;
 	uint QPos = 0;

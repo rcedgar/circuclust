@@ -54,9 +54,6 @@ uint32 KmerIndex::NewBlock()
 void KmerIndex::AddSeq(uint32 SeqIndex, const byte *Seq, unsigned L)
 	{
 	asserta(SeqIndex == SIZE(m_Lengths));
-// Counts are uint16 in Search.
-	if (L > 65535)
-		Die("KmerIndex: sequence too long (%u)", L);
 	if (!m_Lengths.empty() && L > m_Lengths.back())
 		m_LengthsSorted = false;
 	m_Lengths.push_back(L);
@@ -110,10 +107,10 @@ void KmerIndex::GetIdRange(unsigned MinTL, unsigned MaxTL,
 
 void KmerIndex::Search(const vector<unsigned> &PlusWords,
   const vector<unsigned> &MinusWords, unsigned MinTL, unsigned MaxTL,
-  vector<uint32> &Targets, vector<uint16> &PlusCounts,
-  vector<uint16> &MinusCounts) const
+  vector<uint32> &Targets, vector<uint32> &PlusCounts,
+  vector<uint32> &MinusCounts) const
 	{
-	struct Cell { uint16 Plus; uint16 Minus; };
+	struct Cell { uint32 Plus; uint32 Minus; };
 	static thread_local vector<Cell> Cells;
 
 	Targets.clear();

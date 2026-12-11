@@ -148,9 +148,6 @@
     <ClCompile Include="revcompseq.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="align.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="bandalign.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>

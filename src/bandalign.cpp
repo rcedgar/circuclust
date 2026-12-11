@@ -57,46 +57,23 @@ Lower bound on the number of target words (positions in T whose word occurs
 in the query) for any alignment with FractId >= MinFractId, as computed by
 FixPath in alignpair.cpp.
 
-FixPath drops target letters before the first M column (leading I's), so
-let P be their number. The rows hold all QL query letters and the TL - P
-remaining target letters. With Ids identity columns and d other columns,
-FractId = Ids/(Ids + d) >= id gives d <= Ids*(1-id)/id, Ids <= min(QL, TL-P);
-and Cols >= QL gives Ids >= id*QL, so P <= TL - id*QL.
+The rows hold all QL query letters and all TL target letters. With Ids
+identity columns and d other columns, FractId = Ids/(Ids + d) >= id gives
+d <= Ids*(1-id)/id, Ids <= min(QL, TL).
 
-The rows are an edit script with d edits between T[P..] and a rotation of
-the query, and each edit destroys at most k of its words (q-gram lemma), so
-at least f(P) = (TL - P - k + 1) - k*d(P) target words match the rotated
-query. f is piecewise linear in P, so its minimum over [0, Pmax] is at 0,
-Pmax or the breakpoint TL - QL. Then subtract k - 1 words spanning the
-rotation junction (absent from the linear query) and target words with a
-non-alphabet letter (never counted, but can align as identities, e.g. N).
-One extra difference and one extra P are allowed for float rounding.
+The rows are an edit script with d edits between T and a rotation of the
+query, and each edit destroys at most k of its words (q-gram lemma), so at
+least (TL - k + 1) - k*d target words match the rotated query. Then subtract
+k - 1 words spanning the rotation junction (absent from the linear query) and
+target words with a non-alphabet letter (never counted, but can align as
+identities, e.g. N). One extra difference is allowed for float rounding.
 ***/
 static double GetMinMatchedWords(uint QL, uint TL, double MinFractId)
 	{
 	const double k = opt_w;
-	const double r = (1 - MinFractId)/MinFractId;
-	double Pmax = TL - MinFractId*QL + 1;
-	if (Pmax < 0)
-		Pmax = 0;
-
-	double Ps[3] = { 0, double(TL) - double(QL), Pmax };
-	double MinF = 1e30;
-	for (int n = 0; n < 3; ++n)
-		{
-		double P = Ps[n];
-		if (P < 0)
-			P = 0;
-		if (P > Pmax)
-			P = Pmax;
-		double Rest = TL - P;
-		double MaxIds = (QL < Rest ? QL : Rest);
-		double d = MaxIds*r + 1;
-		double f = (TL - P - k + 1) - k*d;
-		if (f < MinF)
-			MinF = f;
-		}
-	return MinF - (k - 1);
+	const double MaxIds = (QL < TL ? QL : TL);
+	const double d = MaxIds*(1 - MinFractId)/MinFractId + 1;
+	return (TL - k + 1) - k*d - (k - 1);
 	}
 
 static uint CountInvalidWords(const byte *T, uint TL)

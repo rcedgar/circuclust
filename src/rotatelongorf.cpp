@@ -1,36 +1,33 @@
 #include "myutils.h"
 #include "translator.h"
 
+// Rotate a circular sequence to start at the first base of the given codon
+// in the current frame, reverse-complementing if it is a minus frame.
+static void RotateToCodon(const Translator &T, uint AaPos, string &Seq)
+	{
+	const uint L = T.m_NtL;
+
+// T refers to the bytes of Seq, so Seq must not change until this is done.
+	string Rotated;
+	for (uint i = 0; i < L; ++i)
+		Rotated += (char) T.GetNt(AaPos + i/3, i%3);
+	Seq = Rotated;
+	}
+
 void RotateLongorf(string &Seq)
 	{
 	Translator T;
 	T.SetStr(Seq, true);
-
-	vector<int> EndlessFrames;
-	vector<bool> HasMets;
-	T.GetEndlessFrames(EndlessFrames, HasMets);
-	if (SIZE(EndlessFrames) > 0)
-		{
-		int Frame = EndlessFrames[0];
-		T.SetFrame(Frame);
-
-		string NtSeq_EndlessFrame;
-		T.GetNtStr(NtSeq_EndlessFrame);
-
-		Seq = NtSeq_EndlessFrame;
-		return;
-		}
 
 	int Frame;
 	uint OrfIndex;
 	T.GetLongestOrf(Frame, OrfIndex);
 
 	if (Frame == 0)
-		return;
+		return;		// no ORF, leave unchanged
 
-	T.SetFrame(Frame);
-	asserta(OrfIndex  < SIZE(T.m_OrfAaLengths));
-	uint CodonCount = T.m_OrfAaLengths[OrfIndex];
-	uint AaPos = T.m_OrfAaStarts[OrfIndex];
-	T.GetNtSubStr(AaPos, CodonCount, Seq);
+// GetLongestOrf leaves T set to the last frame, so find the ORFs again.
+	T.SetFrame(Frame, true);
+	asserta(OrfIndex < SIZE(T.m_OrfAaStarts));
+	RotateToCodon(T, T.m_OrfAaStarts[OrfIndex], Seq);
 	}

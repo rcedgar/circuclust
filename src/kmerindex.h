@@ -1,7 +1,7 @@
 #pragma once
 
 /***
-Inverted word index over the -cluster centroids or the -align db (below,
+Inverted word index over the -cluster centroids or the -search db (below,
 "centroid" means either): word -> centroid indexes,
 one entry per occurrence, so per-target counts equal ScoreQueryRange's
 (number of target positions whose word is in the query's word set).
@@ -52,8 +52,8 @@ public:
 // in no particular order.
 	void Search(const vector<unsigned> &PlusWords,
 	  const vector<unsigned> &MinusWords, unsigned MinTL, unsigned MaxTL,
-	  vector<uint32> &Targets, vector<uint16> &PlusCounts,
-	  vector<uint16> &MinusCounts) const;
+	  vector<uint32> &Targets, vector<uint32> &PlusCounts,
+	  vector<uint32> &MinusCounts) const;
 
 private:
 	uint32 *GetBlock(uint32 BlockIndex) const

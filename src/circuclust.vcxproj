@@ -41,7 +41,6 @@
     <ClInclude Include="tracebit.h" />
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="align.cpp" />
     <ClCompile Include="alignpair.cpp" />
     <ClCompile Include="alndata.cpp" />
     <ClCompile Include="alpha.cpp" />

@@ -48,33 +48,27 @@ static string g_ExplodeDir;
 
 static const uint MINL = 32;
 
-// Max failed alignments per query in each search phase, 0 = no limit.
-// Read once in cmd_cluster; workers must not call opt().
+// A query's search stops after this many accepts or rejects, UINT_MAX = no
+// limit. Read once in cmd_cluster; workers must not call opt().
+static uint g_MaxAccepts;
 static uint g_MaxRejects;
 
 // Candidate from the snapshot (centroids from earlier batches), in search order.
-enum CandOutcome
-	{
-	CAND_SKIP,		// below GetMinWordCount, not aligned
-	CAND_REJECT,
-	CAND_HIT
-	};
-
 struct SnapCand
 	{
 	uint WordCount;
 	uint TargetIndex;
-	CandOutcome Outcome;
+	uint HitIndex;		// in SnapHit::HitADs, UINT_MAX if rejected
 	};
 
-// Snapshot search result for one query. Cands stops at the first hit, or once
-// it holds g_MaxRejects rejects, which is all RepairQuery can need.
+// Snapshot search result for one query. Cands stops once it holds
+// g_MaxAccepts accepts or g_MaxRejects rejects, which is all RepairQuery can
+// need.
 struct SnapHit
 	{
 	bool Short;
-	uint TopWordCount;
 	vector<SnapCand> Cands;
-	AlnData HitAD;
+	vector<AlnData> HitADs;
 	};
 
 static void LengthBand(uint QL, double MinFractId, uint &MinTL, uint &MaxTL)
@@ -90,8 +84,8 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
   const string &QuerySeq, double MinFractId, SnapHit &R)
 	{
 	R.Short = false;
-	R.TopWordCount = 0;
 	R.Cands.clear();
+	R.HitADs.clear();
 
 	const uint QL = SIZE(QuerySeq);
 	if (QL < MINL)
@@ -106,8 +100,8 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 
 // Word counts from the index; same values as ScoreQueryRange over DB.
 	static thread_local vector<uint32> Targets;
-	static thread_local vector<uint16> PlusCounts;
-	static thread_local vector<uint16> MinusCounts;
+	static thread_local vector<uint32> PlusCounts;
+	static thread_local vector<uint32> MinusCounts;
 	vector<unsigned> PlusWords;
 	vector<unsigned> MinusWords;
 	GetUniqueWords(QuerySeq, PlusWords);
@@ -121,84 +115,65 @@ static void SearchSnapshot(const SeqDB &DB, const string &QueryLabel,
 	g_Index.Search(PlusWords, MinusWords, MinTL, MaxTL, Targets, PlusCounts,
 	  MinusCounts);
 
-	const uint NT = SIZE(Targets);
-	uint Top = 0;
-	for (uint i = 0; i < NT; ++i)
-		{
-		uint c = (MinusCounts[i] > PlusCounts[i] ? MinusCounts[i] : PlusCounts[i]);
-		if (c > Top)
-			Top = c;
-		}
-	R.TopWordCount = Top;
-	if (Top == 0)
-		return;
-
-// RepairQuery's floor is at least this high, so this covers every snapshot
-// candidate it can reach.
-// At least one shared word: with TopWordCount 1 the floor is 0, which
-// would otherwise admit targets sharing no words (incl. outside the length
-// band) as candidates.
-	const uint Floor = (R.TopWordCount/2 > 0 ? R.TopWordCount/2 : 1);
-
 // Candidates in search order: word count desc, then index asc.
-	struct Cand { uint Count; uint Index; bool Plus; };
-	vector<Cand> Cands;
+// Heap, not sort: chance matches make most centroids candidates, and few of
+// them are tried.
+	struct Cand
+		{
+		uint Count;
+		uint Index;
+		bool Plus;
+
+	// "Less" = tried later, for std heap functions.
+		bool operator<(const Cand &rhs) const
+			{
+			return Count != rhs.Count ? Count < rhs.Count : Index > rhs.Index;
+			}
+		};
+	static thread_local vector<Cand> Cands;
+	Cands.clear();
+	const uint NT = SIZE(Targets);
 	for (uint i = 0; i < NT; ++i)
 		{
 		const bool Plus = !(MinusCounts[i] > PlusCounts[i]);
 		const uint c = (Plus ? PlusCounts[i] : MinusCounts[i]);
-		if (c >= Floor)
-			Cands.push_back(Cand{c, Targets[i], Plus});
+		Cands.push_back(Cand{c, Targets[i], Plus});
 		}
-	sort(Cands.begin(), Cands.end(), [](const Cand &a, const Cand &b)
-		{ return a.Count != b.Count ? a.Count > b.Count : a.Index < b.Index; });
+	make_heap(Cands.begin(), Cands.end());
 
-	const uint N = SIZE(Cands);
-	for (uint i = 0; i < N; ++i)
+	uint Rejects = 0;
+	while (!Cands.empty() && SIZE(R.HitADs) < g_MaxAccepts &&
+	  Rejects < g_MaxRejects)
 		{
-		const uint TargetSeqIndex = Cands[i].Index;
-		const uint WordCount = Cands[i].Count;
-
-	// Every earlier candidate was a reject, since a hit returns.
-		if (g_MaxRejects > 0 && i >= g_MaxRejects)
-			break;
+		pop_heap(Cands.begin(), Cands.end());
+		const Cand Top = Cands.back();
+		Cands.pop_back();
 
 		SnapCand C;
-		C.WordCount = WordCount;
-		C.TargetIndex = TargetSeqIndex;
-		C.Outcome = CAND_REJECT;
+		C.WordCount = Top.Count;
+		C.TargetIndex = Top.Index;
+		C.HitIndex = UINT_MAX;
 
-		if (WordCount < GetMinSharedWords(QL, DB.GetSeq(TargetSeqIndex),
-		  DB.GetSeqLength(TargetSeqIndex), MinFractId))
+		if (Top.Count >= GetMinSharedWords(QL, DB.GetSeq(Top.Index),
+		  DB.GetSeqLength(Top.Index), MinFractId))
 			{
-			C.Outcome = CAND_SKIP;
-			R.Cands.push_back(C);
-			continue;
-			}
+			string TargetLabel;
+			string TargetSeq;
+			DB.GetStrs(Top.Index, TargetLabel, TargetSeq);
 
-		string TargetLabel;
-		string TargetSeq;
-		DB.GetStrs(TargetSeqIndex, TargetLabel, TargetSeq);
-
-		AlnData AD;
-		if (AlignPairStrandId(QueryLabel, QuerySeq, TargetLabel, TargetSeq,
-		  Cands[i].Plus, MinFractId, AD))
-			{
-			C.Outcome = CAND_HIT;
-			R.Cands.push_back(C);
-			R.HitAD = AD;
-			return;
+			AlnData AD;
+			if (AlignPairStrandId(QueryLabel, QuerySeq, TargetLabel, TargetSeq,
+			  Top.Plus, MinFractId, AD))
+				{
+				C.HitIndex = SIZE(R.HitADs);
+				R.HitADs.push_back(AD);
+				}
 			}
+		if (C.HitIndex == UINT_MAX)
+			++Rejects;
 		R.Cands.push_back(C);
 		}
 	}
-
-enum RepairDecision
-	{
-	DEC_SNAP,
-	DEC_NEW,
-	DEC_MISS
-	};
 
 // Descending word count, ties by ascending index, so the order is fully
 // determined. NewDB indexes follow global centroid order.
@@ -229,17 +204,20 @@ static bool AlignNewTarget(const string &QueryLabel, const string &QuerySeq,
 /***
 Decide the query against all centroids, as if searched serially: snapshot and
 batch-new candidates are merged by descending word count (ties by global
-index, and every snapshot centroid precedes every new one), with one floor
-(top/2 over both) and one g_MaxRejects budget. The result therefore does not
+index, and every snapshot centroid precedes every new one), with one
+g_MaxAccepts and one g_MaxRejects budget. The result therefore does not
 depend on batch boundaries, so batch size and thread count only affect speed.
 
-The new candidates that may need aligning are found first, assuming each is
-a reject, and aligned in parallel. The merged walk is then replayed with the
-real outcomes; up to the first hit it is the same walk.
+The query is assigned to the accepted centroid with highest identity (ties:
+first in search order). Returns false if there were no accepts.
+
+The new candidates that may need aligning are found first, without knowing
+which will be accepted, and aligned in parallel. The merged walk is then
+replayed with the real outcomes, stopping at the same place or earlier.
 ***/
-static RepairDecision RepairQuery(const string &QueryLabel, const string &QuerySeq,
+static bool RepairQuery(const string &QueryLabel, const string &QuerySeq,
   const SeqDB &NewDB, const vector<uint> &NewToGlobal, double MinFractId,
-  const SnapHit &Snap, uint &HitGlobal, AlnData &NewAD)
+  const SnapHit &Snap, uint &HitGlobal, AlnData &HitAD)
 	{
 	const uint QL = SIZE(QuerySeq);
 	uint MinTL = 0;
@@ -272,60 +250,60 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 	else
 		USortS(QuerySeq, MinTL, MaxTL, NewDB, WordCounts, Order, PlusStrand);
 
-	uint NewTop = 0;
-	if (N > 0)
-		NewTop = WordCounts[Order[0]];
-
-	uint CombinedTop = Snap.TopWordCount;
-	if (NewTop > CombinedTop)
-		CombinedTop = NewTop;
-	if (CombinedTop == 0)
-		return DEC_MISS;
-	const uint Floor = (CombinedTop/2 > 0 ? CombinedTop/2 : 1);
-
-// Merged walk. Each step is a snapshot candidate (Step >= 0 indexes
-// Snap.Cands) or a new candidate to align (Step < 0, -1 - index into
-// CandTarget). Skipped new candidates only consume budget.
+// Merged walk. New candidates which are not rejected by word count have
+// unknown outcome until aligned.
+	struct Step
+		{
+		uint Old;		// in Snap.Cands, or UINT_MAX if new
+		uint New;		// in CandTarget, or UINT_MAX if old or rejected
+		};
 	const vector<SnapCand> &SC = Snap.Cands;
 	const uint NSC = SIZE(SC);
-	vector<int> Steps;
+	vector<Step> Steps;
 	vector<uint> CandTarget;
-	vector<char> CandPlus;
 	uint io = 0;
 	uint in = 0;
-	uint Rejects = 0;
+	uint Accepts = 0;		// known accepts
+	uint Rejects = 0;		// known rejects
 	for (;;)
 		{
+	// Having taken n steps, the real walk is still going only if it has
+	// at most MaxAccepts-1 accepts and MaxRejects-1 rejects.
+		if (Accepts >= g_MaxAccepts || Rejects >= g_MaxRejects ||
+		  uint64(SIZE(Steps)) + 2 > uint64(g_MaxAccepts) + uint64(g_MaxRejects))
+			break;
+
 		const bool HaveOld = (io < NSC);
-		const bool HaveNew = (in < N);
+		const bool HaveNew = (in < N && WordCounts[Order[in]] > 0);
 		if (!HaveOld && !HaveNew)
 			break;
 		const bool TakeOld = HaveOld &&
 		  (!HaveNew || SC[io].WordCount >= WordCounts[Order[in]]);
-		const uint WordCount = (TakeOld ? SC[io].WordCount : WordCounts[Order[in]]);
-		if (WordCount < Floor)
-			break;
-		if (g_MaxRejects > 0 && Rejects >= g_MaxRejects)
-			break;
 
+		Step S;
+		S.Old = UINT_MAX;
+		S.New = UINT_MAX;
 		if (TakeOld)
 			{
-			Steps.push_back((int) io);
-			if (SC[io].Outcome == CAND_HIT)
-				break;
-			++io;
-			++Rejects;
-			continue;
+			if (SC[io].HitIndex == UINT_MAX)
+				++Rejects;
+			else
+				++Accepts;
+			S.Old = io++;
 			}
-
-		const uint TargetSeqIndex = Order[in++];
-		++Rejects;
-		if (WordCount < GetMinSharedWords(QL, NewDB.GetSeq(TargetSeqIndex),
-		  NewDB.GetSeqLength(TargetSeqIndex), MinFractId))
-			continue;
-		Steps.push_back(-1 - (int) SIZE(CandTarget));
-		CandTarget.push_back(TargetSeqIndex);
-		CandPlus.push_back(PlusStrand[TargetSeqIndex]);
+		else
+			{
+			const uint Target = Order[in++];
+			if (WordCounts[Target] < GetMinSharedWords(QL, NewDB.GetSeq(Target),
+			  NewDB.GetSeqLength(Target), MinFractId))
+				++Rejects;
+			else
+				{
+				S.New = SIZE(CandTarget);
+				CandTarget.push_back(Target);
+				}
+			}
+		Steps.push_back(S);
 		}
 
 	const unsigned NC = SIZE(CandTarget);
@@ -335,32 +313,50 @@ static RepairDecision RepairQuery(const string &QueryLabel, const string &QueryS
 	for (int i = 0; i < (int) NC; ++i)
 		{
 		if (AlignNewTarget(QueryLabel, QuerySeq, NewDB, CandTarget[i],
-		  CandPlus[i] != 0, MinFractId, CandAD[i]))
+		  PlusStrand[CandTarget[i]] != 0, MinFractId, CandAD[i]))
 			CandPass[i] = 1;
 		}
 
-	const uint NS = SIZE(Steps);
-	for (uint s = 0; s < NS; ++s)
+	const AlnData *BestAD = 0;
+	Accepts = 0;
+	Rejects = 0;
+	for (uint s = 0; s < SIZE(Steps); ++s)
 		{
-		const int Step = Steps[s];
-		if (Step >= 0)
+		if (Accepts >= g_MaxAccepts || Rejects >= g_MaxRejects)
+			break;
+
+		const Step &S = Steps[s];
+		const AlnData *AD = 0;
+		uint Global = UINT_MAX;
+		if (S.Old != UINT_MAX)
 			{
-			if (SC[Step].Outcome == CAND_HIT)
-				{
-				HitGlobal = SC[Step].TargetIndex;
-				return DEC_SNAP;
-				}
+			const SnapCand &C = SC[S.Old];
+			Global = C.TargetIndex;
+			if (C.HitIndex != UINT_MAX)
+				AD = &Snap.HitADs[C.HitIndex];
+			}
+		else if (S.New != UINT_MAX && CandPass[S.New])
+			{
+			Global = NewToGlobal[CandTarget[S.New]];
+			AD = &CandAD[S.New];
+			}
+
+		if (AD == 0)
+			{
+			++Rejects;
 			continue;
 			}
-		const uint c = (uint) (-1 - Step);
-		if (CandPass[c])
+		++Accepts;
+		if (BestAD == 0 || AD->m_FractId > BestAD->m_FractId)
 			{
-			HitGlobal = NewToGlobal[CandTarget[c]];
-			NewAD = CandAD[c];
-			return DEC_NEW;
+			BestAD = AD;
+			HitGlobal = Global;
 			}
 		}
-	return DEC_MISS;
+	if (BestAD == 0)
+		return false;
+	HitAD = *BestAD;
+	return true;
 	}
 
 /***
@@ -372,9 +368,6 @@ where it aligns to the centroid's start, label +
 " member<N>;rotated=<P>;strand=<+|->;pctid=<X>;", P = 0-based position in
 the input sequence of the first letter written, X = percent identity to the
 centroid (as in -tsvout).
-
-The rotation is built from m_StartPosQ rather than m_QRow, because FixPath
-fills the tail of m_QRow non-circularly.
 ***/
 static void WriteRotatedCentroid(const string &Label, const string &Seq,
   uint ClusterIndex)
@@ -503,11 +496,12 @@ void cmd_cluster()
 
 	g_RefDB = &g_DB;
 
-// Same default as usearch -cluster_fast. Without a cap, a query that starts
-// a new cluster is aligned to nearly every centroid, because chance 8-mer
-// matches put most centroids within the TopWordCount/2 floor.
-	default_opt(maxrejects, 8);
+	g_MaxAccepts = opt(maxaccepts);
 	g_MaxRejects = opt(maxrejects);
+	if (g_MaxAccepts == 0)
+		g_MaxAccepts = UINT_MAX;
+	if (g_MaxRejects == 0)
+		g_MaxRejects = UINT_MAX;
 // Mark -fulldp used. Workers read opt_fulldp and must not call opt().
 	opt(fulldp);
 	SetTrustNarrowMinL(opt(trust_narrow_minl));
@@ -597,13 +591,10 @@ void cmd_cluster()
 			Input.GetStrs(SortedOrder[QuerySeqIndex], QueryLabel, QuerySeq);
 
 			uint HitGlobal = UINT_MAX;
-			AlnData NewAD;
-			const RepairDecision Decision = RepairQuery(QueryLabel, QuerySeq,
-			  NewDB, NewToGlobal, MinFractId, Snap, HitGlobal, NewAD);
-
-			if (Decision == DEC_SNAP || Decision == DEC_NEW)
+			AlnData AD;
+			if (RepairQuery(QueryLabel, QuerySeq, NewDB, NewToGlobal, MinFractId,
+			  Snap, HitGlobal, AD))
 				{
-				const AlnData &AD = (Decision == DEC_SNAP ? Snap.HitAD : NewAD);
 				const uint TargetSeqIndex = HitGlobal;
 				++HitCount;
 				OnHit(AD, TargetSeqIndex);

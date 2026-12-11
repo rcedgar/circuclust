@@ -39,13 +39,14 @@ void SetSubstMx(const SeqDB &DB)
 			}
 		}
 
+// All letters, so that lower case scores the same as upper case.
 	for (uint i = 0; i < 256; ++i)
 		{
 		byte Ci = toupper(i);
 		for (uint j = 0; j < 256; ++j)
 			{
 			byte Cj = toupper(j);
-			g_SubstMx[Ci][Cj] = (Ci == Cj ? MATCH_SCORE : MISMATCH_SCORE);
+			g_SubstMx[i][j] = (Ci == Cj ? MATCH_SCORE : MISMATCH_SCORE);
 			}
 		}
 	}

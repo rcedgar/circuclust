@@ -50,7 +50,6 @@ HDRS = \
   xdpmem.h \
 
 OBJS = \
-  $(OBJDIR)/align.o \
   $(OBJDIR)/alignpair.o \
   $(OBJDIR)/alndata.o \
   $(OBJDIR)/alpha.o \
