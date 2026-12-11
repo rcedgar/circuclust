@@ -1,5 +1,5 @@
 #ifndef MY_VERSION
-#define MY_VERSION	"1.0"
+#define MY_VERSION	"2.0"
 #endif
 
 #define PROGRAM_NAME	"circuclust"
