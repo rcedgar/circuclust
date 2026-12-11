@@ -15,7 +15,7 @@ H	OR613652.1 Hepatitis delta virus isolate dFr3029, complete genome.	OR613647.1 
 H	OR613648.1 Hepatitis delta virus isolate dFr4701, complete genome.	OR613647.1 Hepatitis delta virus isolate dFr278i, complete genome.	+	91.1	0
 H	OR613645.1 Hepatitis delta virus isolate dFr2317, complete genome.	OR613647.1 Hepatitis delta virus isolate dFr278i, complete genome.	+	91.5	0
 H	OR613644.1 Hepatitis delta virus isolate dFr1083d, complete genome.	OR613640.1 Hepatitis delta virus isolate dFr55, complete genome.	+	90.7	0
-H	OR613641.1 Hepatitis delta virus isolate dFr489, complete genome.	OR613640.1 Hepatitis delta virus isolate dFr55, complete genome.	+	90.3	0
+H	OR613641.1 Hepatitis delta virus isolate dFr489, complete genome.	OR613640.1 Hepatitis delta virus isolate dFr55, complete genome.	+	90.4	0
 C	OR613636.1 Hepatitis delta virus isolate dFr6804, complete genome.	.	.
 H	OR613624.1 Hepatitis delta virus isolate dFr707, complete genome.	OR428249.1 Hepatitis delta virus isolate SN_PT_GT5, complete genome.	+	90.8	0
 C	OR613623.1 Hepatitis delta virus isolate dFr1972, complete genome.	.	.
@@ -42,22 +42,22 @@ C	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	.	.
 C	KY463677.1 Hepatitis delta virus isolate ETH2170-1, complete genome.	.	.
 C	OR613638.1 Hepatitis delta virus isolate dFr6739, complete genome.	.	.
 H	OR613631.1 Hepatitis delta virus isolate dFr4540, complete genome.	OK349688.1 Hepatitis delta virus isolate dFr2102, complete genome.	+	90.7	0
-H	OR613622.1 Hepatitis delta virus isolate dFr5969, complete genome.	OR613623.1 Hepatitis delta virus isolate dFr1972, complete genome.	+	92.3	0
+H	OR613622.1 Hepatitis delta virus isolate dFr5969, complete genome.	OR613623.1 Hepatitis delta virus isolate dFr1972, complete genome.	+	92.5	0
 H	OR613612.1 Hepatitis delta virus isolate dFr1075i, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.2	0
 C	OK349690.1 Hepatitis delta virus isolate dFr109, complete genome.	.	.
 H	PP271995.1 Hepatitis delta virus isolate 3051, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	90.1	0
 C	OR613658.1 Hepatitis delta virus isolate dFr7945, complete genome.	.	.
-H	OR613650.1 Hepatitis delta virus isolate dFr4679, complete genome.	OR613647.1 Hepatitis delta virus isolate dFr278i, complete genome.	+	90.6	0
-H	OR613620.1 Hepatitis delta virus isolate dFr2055, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.0	1688
-H	OR613617.1 Hepatitis delta virus isolate dFr90, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	90.6	1688
-H	OR613616.1 Hepatitis delta virus isolate dFr1870, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	90.9	1688
-H	OK349693.1 Hepatitis delta virus isolate dFr1446e, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	92.2	1688
+H	OR613650.1 Hepatitis delta virus isolate dFr4679, complete genome.	OR613647.1 Hepatitis delta virus isolate dFr278i, complete genome.	+	90.7	0
+H	OR613620.1 Hepatitis delta virus isolate dFr2055, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.2	0
+H	OR613617.1 Hepatitis delta virus isolate dFr90, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	90.7	0
+H	OR613616.1 Hepatitis delta virus isolate dFr1870, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.0	0
+H	OK349693.1 Hepatitis delta virus isolate dFr1446e, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	92.2	0
 C	OK349689.1 Hepatitis delta virus isolate dFr1689, complete genome.	.	.
-C	OR613665.1 Hepatitis delta virus isolate dFr240, complete genome.	.	.
-H	OR613664.1 Hepatitis delta virus isolate dFr836f, complete genome.	OR613665.1 Hepatitis delta virus isolate dFr240, complete genome.	+	90.2	0
+H	OR613665.1 Hepatitis delta virus isolate dFr240, complete genome.	OR613658.1 Hepatitis delta virus isolate dFr7945, complete genome.	+	90.1	0
+C	OR613664.1 Hepatitis delta virus isolate dFr836f, complete genome.	.	.
 H	OR613660.1 Hepatitis delta virus isolate dFr4635, complete genome.	OR613661.1 Hepatitis delta virus isolate dFr1015i, complete genome.	+	93.6	0
-H	OR613651.1 Hepatitis delta virus isolate dFr6807, complete genome.	OR613647.1 Hepatitis delta virus isolate dFr278i, complete genome.	+	90.4	0
-H	OR613621.1 Hepatitis delta virus isolate dFr348e, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.6	1687
+H	OR613651.1 Hepatitis delta virus isolate dFr6807, complete genome.	OR613647.1 Hepatitis delta virus isolate dFr278i, complete genome.	+	90.5	0
+H	OR613621.1 Hepatitis delta virus isolate dFr348e, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.8	0
 H	OR613614.1 Hepatitis delta virus isolate dFr1250d, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	90.9	0
 C	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	.	.
 H	OR613605.1 Hepatitis delta virus isolate dFr8094, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	93.9	0
@@ -70,8 +70,8 @@ C	MK890224.1 Hepatitis delta virus isolate P-04, complete genome.	.	.
 H	MG711671.1 Hepatitis delta virus isolate D2198, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	91.1	354
 C	PQ673680.1 Hepatitis delta virus isolate HDV06_GE_T0, complete genome.	.	.
 H	OR613630.1 Hepatitis delta virus isolate dFr2020b, complete genome.	OK349688.1 Hepatitis delta virus isolate dFr2102, complete genome.	+	91.9	0
-H	OR613619.1 Hepatitis delta virus isolate dFr369, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.4	1686
-H	OR613618.1 Hepatitis delta virus isolate dFr832j, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.7	1686
+H	OR613619.1 Hepatitis delta virus isolate dFr369, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.6	0
+H	OR613618.1 Hepatitis delta virus isolate dFr832j, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.9	0
 H	OR613601.1 Hepatitis delta virus isolate dFr970j, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	94.2	0
 H	OR613600.1 Hepatitis delta virus isolate dFr37336, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	94.1	0
 H	OR613597.1 Hepatitis delta virus isolate dFr4063, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	91.4	0
@@ -86,13 +86,13 @@ H	OR613611.1 Hepatitis delta virus isolate dFr4474, complete genome.	OR613610.1 
 H	OR613608.1 Hepatitis delta virus isolate dFr551h, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	93.1	0
 H	OR613596.1 Hepatitis delta virus isolate dFr723668, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	91.8	0
 H	OR613595.1 Hepatitis delta virus isolate dFr526710, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	92.0	0
-H	OK349691.1 Hepatitis delta virus isolate dFr2257, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.4	1685
+H	OK349691.1 Hepatitis delta virus isolate dFr2257, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.6	0
 H	MG711780.1 Hepatitis delta virus isolate SUE22D, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	91.4	359
 H	MG711730.1 Hepatitis delta virus isolate K6805, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	93.3	394
 C	PZ211825.1 Hepatitis delta virus isolate Participant212_BL_HDV-FG, complete genome.	.	.
 C	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	.	.
 H	OR613663.1 Hepatitis delta virus isolate dFr2049, complete genome.	OR613659.1 Hepatitis delta virus isolate dFr866, complete genome.	+	90.1	0
-H	OR613613.1 Hepatitis delta virus isolate dFr467, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.5	1684
+H	OR613613.1 Hepatitis delta virus isolate dFr467, complete genome.	OR613615.1 Hepatitis delta virus isolate dFr3103, complete genome.	+	91.7	0
 H	OR613607.1 Hepatitis delta virus isolate dFr3383, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	93.7	0
 H	OR613602.1 Hepatitis delta virus isolate dFr3795, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	93.5	0
 H	OR613599.1 Hepatitis delta virus isolate dFr3777, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	93.4	0
@@ -107,7 +107,7 @@ H	MH457154.1 Hepatitis delta virus isolate I11, complete genome.	MN984456.1 Hepa
 C	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	.	.
 C	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	.	.
 H	MG711767.1 Hepatitis delta virus isolate S5519, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.8	394
-H	MG711748.1 Hepatitis delta virus isolate S3046, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.0	34
+H	MG711748.1 Hepatitis delta virus isolate S3046, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.8	34
 H	HQ005367.1 Hepatitis delta virus isolate 8, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	98.5	1456
 C	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	.	.
 H	AB118834.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M19).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	100.0	0
@@ -115,7 +115,7 @@ H	OM169240.1 Hepatitis delta virus isolate HDV-LS_IB_49, complete genome.	OM1692
 H	OM169237.1 Hepatitis delta virus isolate HDV-LS_IB_24, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	98.0	0
 H	OR613627.1 Hepatitis delta virus isolate dFr4235, complete genome.	OK349688.1 Hepatitis delta virus isolate dFr2102, complete genome.	+	92.7	0
 H	OR613598.1 Hepatitis delta virus isolate dFr396113, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	91.7	0
-H	OR613561.1 Hepatitis delta virus isolate dFr2, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	90.8	1322
+H	OR613561.1 Hepatitis delta virus isolate dFr2, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	91.7	1322
 H	OR613529.1 Hepatitis delta virus isolate dFr1276e, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	96.5	0
 C	OR613515.1 Hepatitis delta virus isolate 2368b, complete genome.	.	.
 C	OR613490.1 Hepatitis delta virus isolate dFr601h, complete genome.	.	.
@@ -133,7 +133,7 @@ H	MG711805.1 Hepatitis delta virus isolate V73, complete genome.	MG711774.1 Hepa
 H	MG711797.1 Hepatitis delta virus isolate U20635, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	95.4	0
 H	MG711784.1 Hepatitis delta virus isolate SUE574A, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	93.4	397
 C	MG711709.1 Hepatitis delta virus isolate K1370, complete genome.	.	.
-H	MG711678.1 Hepatitis delta virus isolate D3703, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	94.7	0
+H	MG711678.1 Hepatitis delta virus isolate D3703, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	94.8	1682
 C	KY463682.1 Hepatitis delta virus isolate ETH4100-1, complete genome.	.	.
 H	KM110801.1 Hepatitis delta virus isolate SOG, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.3	0
 C	KJ744241.1 Hepatitis delta virus isolate D33, complete genome.	.	.
@@ -146,10 +146,10 @@ H	OR613609.1 Hepatitis delta virus isolate dFr1053f, complete genome.	OR613610.1
 H	OR613606.1 Hepatitis delta virus isolate dFr441713, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	93.1	0
 H	OR613604.1 Hepatitis delta virus isolate dFr442043, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	93.9	0
 H	OR613584.1 Hepatitis delta virus isolate dFr434g, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	93.7	0
-H	OR613565.1 Hepatitis delta virus isolate dFr6119, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.7	1322
-H	OR613562.1 Hepatitis delta virus isolate dFr1324c, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	90.6	1322
+H	OR613565.1 Hepatitis delta virus isolate dFr6119, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.6	1322
+H	OR613562.1 Hepatitis delta virus isolate dFr1324c, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	91.4	1322
 H	OR613533.1 Hepatitis delta virus isolate dFr2095b, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	91.2	0
-H	OR613521.1 Hepatitis delta virus isolate dFr3812, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	94.6	1
+H	OR613521.1 Hepatitis delta virus isolate dFr3812, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	94.7	0
 C	OR613493.1 Hepatitis delta virus isolate dFr407e, complete genome.	.	.
 H	OK349694.1 Hepatitis delta virus isolate dFr375d, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	92.4	0
 H	MN984457.1 Hepatitis delta virus isolate HDV_Kyr28, complete genome.	OR613515.1 Hepatitis delta virus isolate 2368b, complete genome.	+	90.5	0
@@ -163,7 +163,7 @@ C	MH457148.1 Hepatitis delta virus isolate E38-18159, complete genome.	.	.
 H	MH457142.1 Hepatitis delta virus isolate B01, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	95.9	0
 H	MG711753.1 Hepatitis delta virus isolate S3446, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	94.4	0
 H	MG711717.1 Hepatitis delta virus isolate K2885, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	93.4	0
-H	MG711700.1 Hepatitis delta virus isolate J2142, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.6	8
+H	MG711700.1 Hepatitis delta virus isolate J2142, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	94.1	8
 H	KM110795.1 Hepatitis delta virus isolate MBA, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.1	0
 H	KJ744253.1 Hepatitis delta virus isolate D60, complete genome.	MK890226.1 Hepatitis delta virus isolate QD-02, complete genome.	+	90.1	1
 H	KJ744245.1 Hepatitis delta virus isolate D39-A, complete genome.	MN984465.1 Hepatitis delta virus isolate HDV_Kyr38, complete genome.	+	93.1	0
@@ -191,7 +191,7 @@ H	OR613525.1 Hepatitis delta virus isolate dFr51, complete genome.	OR613524.1 He
 H	OR613518.1 Hepatitis delta virus isolate dFr297f, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	93.4	0
 H	OR613514.1 Hepatitis delta virus isolate dFr2035, complete genome.	OR613515.1 Hepatitis delta virus isolate 2368b, complete genome.	+	91.5	0
 H	OR613506.1 Hepatitis delta virus isolate dFr805h, complete genome.	MK890226.1 Hepatitis delta virus isolate QD-02, complete genome.	+	90.5	0
-H	OR613505.1 Hepatitis delta virus isolate dFr1776c, complete genome.	MK890226.1 Hepatitis delta virus isolate QD-02, complete genome.	+	92.0	1
+H	OR613505.1 Hepatitis delta virus isolate dFr1776c, complete genome.	MK890226.1 Hepatitis delta virus isolate QD-02, complete genome.	+	92.1	0
 H	MW556199.1 Hepatitis delta virus isolate Nsk-71189-mut1, complete genome.	MK890226.1 Hepatitis delta virus isolate QD-02, complete genome.	+	90.5	0
 H	MW556198.1 Hepatitis delta virus isolate Nsk-71189, complete genome.	MK890226.1 Hepatitis delta virus isolate QD-02, complete genome.	+	90.2	0
 H	NC_001653.2 Hepatitis delta virus, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	97.1	0
@@ -203,17 +203,17 @@ H	MN984408.1 Hepatitis delta virus isolate HDV_Kyr1564, complete genome.	MN98442
 H	MK890233.1 Hepatitis delta virus isolate QD-34, complete genome.	OR613490.1 Hepatitis delta virus isolate dFr601h, complete genome.	+	91.8	0
 H	MH457151.1 Hepatitis delta virus isolate I01, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	96.1	0
 H	MH457144.1 Hepatitis delta virus isolate E08-42059, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	91.0	0
-H	MG711793.1 Hepatitis delta virus isolate SUS325, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	94.8	0
+H	MG711793.1 Hepatitis delta virus isolate SUS325, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	95.0	1680
 H	MG711734.1 Hepatitis delta virus isolate K7554, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	90.5	394
-H	MG711704.1 Hepatitis delta virus isolate J2329, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.1	34
-H	MG711701.1 Hepatitis delta virus isolate J2183, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	90.2	34
+H	MG711704.1 Hepatitis delta virus isolate J2329, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.0	34
+H	MG711701.1 Hepatitis delta virus isolate J2183, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.1	34
 C	MG711690.1 Hepatitis delta virus isolate D9236, complete genome.	.	.
 C	MG711688.1 Hepatitis delta virus isolate D8929, complete genome.	.	.
 H	MG711683.1 Hepatitis delta virus isolate D7616, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.2	394
-H	MG711666.1 Hepatitis delta virus isolate A912, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.0	34
+H	MG711666.1 Hepatitis delta virus isolate A912, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.8	34
 C	KY463680.1 Hepatitis delta virus isolate ETH4060-1, complete genome.	.	.
 H	KM110790.1 Hepatitis delta virus isolate ASS, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	95.4	0
-H	KJ744255.1 Hepatitis delta virus isolate D66, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	90.1	0
+C	KJ744255.1 Hepatitis delta virus isolate D66, complete genome.	.	.
 H	KJ744230.1 Hepatitis delta virus isolate D15, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	95.6	0
 H	HQ005365.1 Hepatitis delta virus isolate 7, complete genome.	MH457148.1 Hepatitis delta virus isolate E38-18159, complete genome.	+	93.0	1455
 H	AY261459.1 Hepatitis D virus isolate TW2479-13, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	95.7	0
@@ -226,15 +226,15 @@ H	OM169234.1 Hepatitis delta virus isolate HDV-LS_IB_5, complete genome.	OM16924
 H	PQ673673.1 Hepatitis delta virus isolate OHDV02_CL_T0, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	91.4	0
 H	PQ673672.1 Hepatitis delta virus isolate OHDV01_AMD_T0, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	90.0	0
 H	PQ673668.1 Hepatitis delta virus isolate HDV013_IDM_T0, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	91.3	0
-H	PQ673663.1 Hepatitis delta virus isolate HDV08_ZYJ_T0, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	90.7	1320
+H	PQ673663.1 Hepatitis delta virus isolate HDV08_ZYJ_T0, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	91.6	1320
 H	OR613719.1 Hepatitis delta virus isolate dFr362762, complete genome.	OR613717.1 Hepatitis delta virus isolate dFr1294d, complete genome.	+	92.1	0
 H	OR613718.1 Hepatitis delta virus isolate dFr2665, complete genome.	OR613717.1 Hepatitis delta virus isolate dFr1294d, complete genome.	+	92.4	0
 C	OR613679.1 Hepatitis delta virus isolate dFr291063, complete genome.	.	.
 H	OR613590.1 Hepatitis delta virus isolate dFr1993b, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.2	0
 H	OR613589.1 Hepatitis delta virus isolate dFr708422, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	95.1	0
 H	OR613583.1 Hepatitis delta virus isolate dFr1504d, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.6	0
-H	OR613566.1 Hepatitis delta virus isolate dFr4590, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	91.4	1320
-H	OR613563.1 Hepatitis delta virus isolate dFr1095, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	91.7	1320
+H	OR613566.1 Hepatitis delta virus isolate dFr4590, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.2	1320
+H	OR613563.1 Hepatitis delta virus isolate dFr1095, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.5	1320
 H	OR613552.1 Hepatitis delta virus isolate dFr7249, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	90.7	0
 H	OR613537.1 Hepatitis delta virus isolate dFr1292c, complete genome.	HQ005369.1 Hepatitis delta virus isolate 4, complete genome.	+	90.9	227
 C	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	.	.
@@ -245,14 +245,14 @@ H	OR613519.1 Hepatitis delta virus isolate dFr886g, complete genome.	OR613524.1 
 C	OR613513.1 Hepatitis delta virus isolate dFr4843, complete genome.	.	.
 C	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	.	.
 H	OK349703.1 Hepatitis delta virus isolate dFr367e, complete genome.	OR613717.1 Hepatitis delta virus isolate dFr1294d, complete genome.	+	96.0	0
-H	MN984427.1 Hepatitis delta virus isolate HDV_Kyr893, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.7	1321
-H	MN984418.1 Hepatitis delta virus isolate HDV_Kyr476, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	91.6	0
+H	MN984427.1 Hepatitis delta virus isolate HDV_Kyr893, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.5	1321
+H	MN984418.1 Hepatitis delta virus isolate HDV_Kyr476, complete genome.	KJ744255.1 Hepatitis delta virus isolate D66, complete genome.	+	98.2	0
 H	MT649260.1 Hepatitis delta virus isolate 17500011, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	92.9	0
 C	MK890229.1 Hepatitis delta virus isolate QD-15, complete genome.	.	.
 C	MH844625.1 Hepatitis delta virus isolate Z-01, complete genome.	.	.
 C	MG711764.1 Hepatitis delta virus isolate S5404, complete genome.	.	.
-H	MG711762.1 Hepatitis delta virus isolate S5299, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.4	34
-H	MG711752.1 Hepatitis delta virus isolate S3327, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.5	17
+H	MG711762.1 Hepatitis delta virus isolate S5299, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.2	34
+H	MG711752.1 Hepatitis delta virus isolate S3327, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	94.4	17
 C	MG711750.1 Hepatitis delta virus isolate S3157, complete genome.	.	.
 H	MG711747.1 Hepatitis delta virus isolate S1273, complete genome.	MG711690.1 Hepatitis delta virus isolate D9236, complete genome.	+	93.9	1287
 H	MG711725.1 Hepatitis delta virus isolate K6275, complete genome.	MG711690.1 Hepatitis delta virus isolate D9236, complete genome.	+	93.3	0
@@ -262,10 +262,10 @@ H	MG711684.1 Hepatitis delta virus isolate D7710, complete genome.	MG711800.1 He
 H	MG711668.1 Hepatitis delta virus isolate B583, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	95.1	0
 H	MG711667.1 Hepatitis delta virus isolate A923, complete genome.	MG711690.1 Hepatitis delta virus isolate D9236, complete genome.	+	92.3	1646
 C	KM110799.1 Hepatitis delta virus isolate NAD, complete genome.	.	.
-H	KM110797.1 Hepatitis delta virus isolate Mebak61, complete genome.	KM110799.1 Hepatitis delta virus isolate NAD, complete genome.	+	90.3	1
-H	KJ744257.1 Hepatitis delta virus isolate D70, complete genome.	MN984462.1 Hepatitis delta virus isolate HDV_Kyr35, complete genome.	+	90.9	1680
+H	KM110797.1 Hepatitis delta virus isolate Mebak61, complete genome.	KM110799.1 Hepatitis delta virus isolate NAD, complete genome.	+	90.5	0
+H	KJ744257.1 Hepatitis delta virus isolate D70, complete genome.	MN984462.1 Hepatitis delta virus isolate HDV_Kyr35, complete genome.	+	90.9	0
 H	HQ005368.1 Hepatitis delta virus isolate 9, complete genome.	MH457148.1 Hepatitis delta virus isolate E38-18159, complete genome.	+	93.3	1455
-H	HQ005364.1 Hepatitis delta virus isolate 5, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	90.4	1456
+H	HQ005364.1 Hepatitis delta virus isolate 5, complete genome.	KJ744255.1 Hepatitis delta virus isolate D66, complete genome.	+	90.5	1455
 H	AB118824.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M8).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	94.0	0
 H	PZ211836.1 Hepatitis delta virus isolate Participant336_BL_HDV-FG, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	91.8	0
 H	PZ211834.1 Hepatitis delta virus isolate Participant318_BL_HDV-FG, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	90.3	0
@@ -301,19 +301,19 @@ H	MK234593.1 Hepatitis delta virus isolate TN14-11, complete genome.	OM169242.1 
 H	MK234592.1 Hepatitis delta virus isolate TN14-10, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	96.1	0
 H	MK234591.1 Hepatitis delta virus isolate TN14-5, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	96.1	0
 H	MG557658.1 Hepatitis delta virus isolate TN1, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	95.3	0
-H	MG711803.1 Hepatitis delta virus isolate U24119, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.1	0
-H	MG711801.1 Hepatitis delta virus isolate U22973, complete genome.	MG711750.1 Hepatitis delta virus isolate S3157, complete genome.	+	92.6	0
+H	MG711803.1 Hepatitis delta virus isolate U24119, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.2	1676
+H	MG711801.1 Hepatitis delta virus isolate U22973, complete genome.	MG711750.1 Hepatitis delta virus isolate S3157, complete genome.	+	92.8	1677
 H	MG711798.1 Hepatitis delta virus isolate U20694, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	90.1	305
-H	MG711794.1 Hepatitis delta virus isolate SUS363, complete genome.	MG711750.1 Hepatitis delta virus isolate S3157, complete genome.	+	92.9	0
-H	MG711775.1 Hepatitis delta virus isolate S996, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.1	0
+H	MG711794.1 Hepatitis delta virus isolate SUS363, complete genome.	MG711750.1 Hepatitis delta virus isolate S3157, complete genome.	+	93.2	1675
+H	MG711775.1 Hepatitis delta virus isolate S996, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.8	1667
 H	MG711763.1 Hepatitis delta virus isolate S5339, complete genome.	MG711690.1 Hepatitis delta virus isolate D9236, complete genome.	+	91.9	1641
 H	MG711749.1 Hepatitis delta virus isolate S3141, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	93.7	362
 H	MG711731.1 Hepatitis delta virus isolate K6904, complete genome.	MG711690.1 Hepatitis delta virus isolate D9236, complete genome.	+	93.6	0
-H	MG711726.1 Hepatitis delta virus isolate K6401, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.5	34
+H	MG711726.1 Hepatitis delta virus isolate K6401, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	94.4	34
 H	MG711716.1 Hepatitis delta virus isolate K2663, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.7	394
 H	MG711706.1 Hepatitis delta virus isolate K1224, complete genome.	MG711690.1 Hepatitis delta virus isolate D9236, complete genome.	+	91.9	1648
 H	MG711703.1 Hepatitis delta virus isolate J2309, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.8	394
-H	MG711698.1 Hepatitis delta virus isolate J2001, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.1	1679
+H	MG711698.1 Hepatitis delta virus isolate J2001, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.2	0
 C	MG711681.1 Hepatitis delta virus isolate D5604, complete genome.	.	.
 H	MG926378.1 Hepatitis delta virus isolate 2000056_243099, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	91.5	1
 C	KY861354.1 Hepatitis delta virus isolate 1038-64, complete genome.	.	.
@@ -321,12 +321,12 @@ H	KY495779.1 Hepatitis delta virus, complete genome.	HQ005369.1 Hepatitis delta 
 H	KM110800.1 Hepatitis delta virus isolate PYM16, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.8	0
 H	KT722840.1 Hepatitis delta virus isolate GZ37, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	93.7	0
 H	KJ744254.1 Hepatitis delta virus isolate D64, complete genome.	MN984462.1 Hepatitis delta virus isolate HDV_Kyr35, complete genome.	+	92.0	0
-H	KJ744249.1 Hepatitis delta virus isolate D51, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	91.7	1
+H	KJ744249.1 Hepatitis delta virus isolate D51, complete genome.	KJ744255.1 Hepatitis delta virus isolate D66, complete genome.	+	91.2	0
 C	KJ744233.1 Hepatitis delta virus isolate D21, complete genome.	.	.
 C	KJ744229.1 Hepatitis delta virus isolate D13, complete genome.	.	.
 H	KJ744220.1 Hepatitis delta virus isolate D7-A, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	93.7	0
 C	KJ744216.1 Hepatitis delta virus isolate D2-B, complete genome.	.	.
-H	KF660599.1 Hepatitis delta virus isolate C06, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	96.1	0
+H	KF660599.1 Hepatitis delta virus isolate C06, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	96.1	1679
 H	AY261460.1 Hepatitis D virus isolate TW2479-18, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	95.7	0
 H	AY261457.1 Hepatitis D virus isolate TW2479-12s, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	96.1	0
 H	AB118829.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M14).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	93.7	0
@@ -355,7 +355,7 @@ H	OR613580.1 Hepatitis delta virus isolate dFr659f, complete genome.	MG711800.1 
 C	OR613578.1 Hepatitis delta virus isolate dFr654f, complete genome.	.	.
 C	OR613577.1 Hepatitis delta virus isolate dFr44, complete genome.	.	.
 C	OR613575.1 Hepatitis delta virus isolate dFr1127c, complete genome.	.	.
-H	OR613564.1 Hepatitis delta virus isolate dFr4615, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	91.8	1318
+H	OR613564.1 Hepatitis delta virus isolate dFr4615, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.7	1318
 H	OR613553.1 Hepatitis delta virus isolate dFr5724, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	90.7	0
 H	OR613536.1 Hepatitis delta virus isolate dFr359g, complete genome.	OR613535.1 Hepatitis delta virus isolate dFr376d, complete genome.	+	92.8	0
 H	OR613526.1 Hepatitis delta virus isolate dFr9800, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	96.4	0
@@ -363,7 +363,7 @@ C	OR613511.1 Hepatitis delta virus isolate dFr75g, complete genome.	.	.
 H	OR613494.1 Hepatitis delta virus isolate dFr3160, complete genome.	OR613493.1 Hepatitis delta virus isolate dFr407e, complete genome.	+	91.2	0
 C	OR613491.1 Hepatitis delta virus isolate dFr4606, complete genome.	.	.
 H	PP209532.1 Hepatitis delta virus isolate IN63, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	95.5	0
-H	MZ671229.1 Hepatitis delta virus isolate Viet_HDV48, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	95.9	1678
+H	MZ671229.1 Hepatitis delta virus isolate Viet_HDV48, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	96.0	0
 H	MZ671223.1 Hepatitis delta virus isolate Viet_HDV289, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	92.7	0
 H	MT050453.1 Hepatitis delta virus isolate TN10, complete genome.	OR613669.1 Hepatitis delta virus isolate PHD10800375, complete genome.	+	97.4	0
 H	MN984459.1 Hepatitis delta virus isolate HDV_Kyr31, complete genome.	KJ744233.1 Hepatitis delta virus isolate D21, complete genome.	+	92.3	0
@@ -381,23 +381,23 @@ H	MN984409.1 Hepatitis delta virus isolate HDV_Kyr660, complete genome.	MN984436
 H	MK890232.1 Hepatitis delta virus isolate QD-22, complete genome.	MN984445.1 Hepatitis delta virus isolate HDV_Kyr9, complete genome.	+	95.0	0
 H	MK890227.1 Hepatitis delta virus isolate QD-07, complete genome.	MN984445.1 Hepatitis delta virus isolate HDV_Kyr9, complete genome.	+	93.4	0
 H	MH791030.1 Hepatitis delta virus isolate 63, complete genome.	MN984461.1 Hepatitis delta virus isolate HDV_Kyr34, complete genome.	+	96.3	0
-C	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	.	.
+H	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.0	1
 H	MH791028.1 Hepatitis delta virus isolate 54, complete genome.	MN984461.1 Hepatitis delta virus isolate HDV_Kyr34, complete genome.	+	93.0	0
-H	MH791027.1 Hepatitis delta virus isolate 52, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	95.2	0
+H	MH791027.1 Hepatitis delta virus isolate 52, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	90.5	0
 C	MH457149.1 Hepatitis delta virus isolate H07-10501, complete genome.	.	.
 H	MH457143.1 Hepatitis delta virus isolate B04, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	92.1	0
 H	MK124579.1 Hepatitis delta virus clone DC-1, complete genome.	KJ744233.1 Hepatitis delta virus isolate D21, complete genome.	+	92.9	0
 H	MG711770.1 Hepatitis delta virus isolate S5659, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.1	394
-H	MG711755.1 Hepatitis delta virus isolate S3893, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	90.5	0
+H	MG711755.1 Hepatitis delta virus isolate S3893, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	91.8	1677
 H	MG711727.1 Hepatitis delta virus isolate K6658, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.0	393
 H	MG711697.1 Hepatitis delta virus isolate J153, complete genome.	MG711690.1 Hepatitis delta virus isolate D9236, complete genome.	+	91.4	1647
-H	MG711694.1 Hepatitis delta virus isolate F886, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.2	5
+H	MG711694.1 Hepatitis delta virus isolate F886, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.5	5
 H	MG711672.1 Hepatitis delta virus isolate D2240, complete genome.	MG711690.1 Hepatitis delta virus isolate D9236, complete genome.	+	92.5	1652
 H	KY861353.1 Hepatitis delta virus isolate 886-24, complete genome.	OR613610.1 Hepatitis delta virus isolate dFr642071, complete genome.	+	92.5	358
 H	KY861350.1 Hepatitis delta virus isolate 220-01, complete genome.	MG711690.1 Hepatitis delta virus isolate D9236, complete genome.	+	91.9	1663
 H	KM110792.1 Hepatitis delta virus isolate Bobak66, complete genome.	KY861354.1 Hepatitis delta virus isolate 1038-64, complete genome.	+	90.7	1598
 H	KM110791.1 Hepatitis delta virus isolate BAL, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.1	0
-H	KJ744256.1 Hepatitis delta virus isolate D69, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	90.3	1
+H	KJ744256.1 Hepatitis delta virus isolate D69, complete genome.	KJ744255.1 Hepatitis delta virus isolate D66, complete genome.	+	90.6	0
 H	KJ744248.1 Hepatitis delta virus isolate D49, complete genome.	MN984462.1 Hepatitis delta virus isolate HDV_Kyr35, complete genome.	+	92.6	0
 H	KJ744235.1 Hepatitis delta virus isolate D24, complete genome.	KJ744233.1 Hepatitis delta virus isolate D21, complete genome.	+	94.1	0
 H	KJ744234.1 Hepatitis delta virus isolate D23, complete genome.	MN984445.1 Hepatitis delta virus isolate HDV_Kyr9, complete genome.	+	92.5	1
@@ -406,7 +406,7 @@ H	KJ744214.1 Hepatitis delta virus isolate D1, complete genome.	MN984436.1 Hepat
 H	HQ005371.1 Hepatitis delta virus isolate 2, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	93.3	1454
 H	HQ005370.1 Hepatitis delta virus isolate 1, complete genome.	MH457148.1 Hepatitis delta virus isolate E38-18159, complete genome.	+	90.6	1454
 C	GU177114.1 Hepatitis delta virus isolate HDV-DN79, complete genome.	.	.
-H	U81989.1 Hepatitis delta virus from Ethiopia genotype IC, complete genome.	KY463682.1 Hepatitis delta virus isolate ETH4100-1, complete genome.	+	91.3	1678
+H	U81989.1 Hepatitis delta virus from Ethiopia genotype IC, complete genome.	KY463682.1 Hepatitis delta virus isolate ETH4100-1, complete genome.	+	91.4	1678
 H	M21012.1 Hepatitis delta virus RNA, complete genome.	KJ744233.1 Hepatitis delta virus isolate D21, complete genome.	+	93.2	0
 H	AJ307077.1 Hepatitis delta virus complete genome, isolate W5.	KJ744233.1 Hepatitis delta virus isolate D21, complete genome.	+	92.9	0
 H	AB118842.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M32).	OR613669.1 Hepatitis delta virus isolate PHD10800375, complete genome.	+	96.3	1
@@ -421,8 +421,8 @@ H	PZ211808.1 Hepatitis delta virus isolate Participant103_BL_HDV-FG, complete ge
 H	PZ211806.1 Hepatitis delta virus isolate Participant084_BL_HDV-FG, complete genome.	OR613511.1 Hepatitis delta virus isolate dFr75g, complete genome.	+	90.6	0
 C	PZ211795.1 Hepatitis delta virus isolate Participant037_BL_HDV-FG, complete genome.	.	.
 C	PQ673677.1 Hepatitis delta virus isolate OHDV06_PG_T0, complete genome.	.	.
-H	PQ673664.1 Hepatitis delta virus isolate HDV09_IN_T0, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	92.7	1677
-H	PQ673662.1 Hepatitis delta virus isolate HDV07_BL_T0, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	91.9	1677
+H	PQ673664.1 Hepatitis delta virus isolate HDV09_IN_T0, complete genome.	PZ211797.1 Hepatitis delta virus isolate Participant056_BL_HDV-FG, complete genome.	+	91.4	0
+H	PQ673662.1 Hepatitis delta virus isolate HDV07_BL_T0, complete genome.	OR613524.1 Hepatitis delta virus isolate dFr2448, complete genome.	+	90.2	0
 H	PQ514005.1 Hepatitis delta virus isolate HDV01_SR_T0, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	95.2	1677
 H	OR613720.1 Hepatitis delta virus isolate dFr503g, complete genome.	OR613717.1 Hepatitis delta virus isolate dFr1294d, complete genome.	+	92.5	0
 H	OR613714.1 Hepatitis delta virus isolate dFr708i, complete genome.	GU177114.1 Hepatitis delta virus isolate HDV-DN79, complete genome.	+	90.5	0
@@ -448,14 +448,14 @@ H	OR613508.1 Hepatitis delta virus isolate dFr1014d, complete genome.	OR613511.1
 H	OR613507.1 Hepatitis delta virus isolate dFr4770, complete genome.	OR613511.1 Hepatitis delta virus isolate dFr75g, complete genome.	+	90.4	0
 H	OR613501.1 Hepatitis delta virus isolate KA, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	93.7	1677
 H	OR613492.1 Hepatitis delta virus isolate dFr1165i, complete genome.	OR613493.1 Hepatitis delta virus isolate dFr407e, complete genome.	+	91.5	0
-H	OR613489.1 Hepatitis delta virus isolate dFr4499, complete genome.	MH844625.1 Hepatitis delta virus isolate Z-01, complete genome.	+	90.4	0
+H	OR613489.1 Hepatitis delta virus isolate dFr4499, complete genome.	MH844625.1 Hepatitis delta virus isolate Z-01, complete genome.	+	90.5	0
 C	OL825606.1 Hepatitis delta virus isolate HDV-1p-Hamburg, complete genome.	.	.
 H	MZ671224.1 Hepatitis delta virus isolate Viet_HDV273, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.8	1
 H	MZ671222.1 Hepatitis delta virus isolate Viet_HDV30, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	93.4	0
 C	MN984466.1 Hepatitis delta virus isolate HDV_Kyr39, complete genome.	.	.
-H	MN984454.1 Hepatitis delta virus isolate HDV_Kyr18, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	90.7	1318
+H	MN984454.1 Hepatitis delta virus isolate HDV_Kyr18, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	91.6	1318
 H	MN984441.1 Hepatitis delta virus isolate HDV_Kyr5, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.3	1
-H	MN984435.1 Hepatitis delta virus isolate HDV_Kyr1528, complete genome.	MN984436.1 Hepatitis delta virus isolate HDV_Kyr1281, complete genome.	+	91.8	1677
+H	MN984435.1 Hepatitis delta virus isolate HDV_Kyr1528, complete genome.	MN984436.1 Hepatitis delta virus isolate HDV_Kyr1281, complete genome.	+	91.8	0
 C	MN984431.1 Hepatitis delta virus isolate HDV_Kyr669, complete genome.	.	.
 H	MN984410.1 Hepatitis delta virus isolate HDV_Kyr436, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	93.4	0
 H	MT649278.1 Hepatitis delta virus isolate 17500144, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	93.5	0
@@ -472,7 +472,7 @@ H	MG926382.1 Hepatitis delta virus isolate 2000356_243558, complete genome.	MN98
 H	KY463681.1 Hepatitis delta virus isolate ETH2056-1, complete genome.	KY463677.1 Hepatitis delta virus isolate ETH2170-1, complete genome.	+	91.7	0
 H	KM110798.1 Hepatitis delta virus isolate MNN, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	93.8	0
 H	KM110794.1 Hepatitis delta virus isolate Bobak118, complete genome.	KY861354.1 Hepatitis delta virus isolate 1038-64, complete genome.	+	91.7	1597
-H	KM110793.1 Hepatitis delta virus isolate Bobak115, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	91.3	1318
+H	KM110793.1 Hepatitis delta virus isolate Bobak115, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.2	1318
 H	KJ744250.1 Hepatitis delta virus isolate D52, complete genome.	KJ744233.1 Hepatitis delta virus isolate D21, complete genome.	+	91.9	0
 C	KJ744231.1 Hepatitis delta virus isolate D17, complete genome.	.	.
 H	KJ744223.1 Hepatitis delta virus isolate D7-D, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	94.3	0
@@ -487,7 +487,7 @@ H	AB118848.1 Hepatitis delta virus DNA, complete genome, strain:Nagasaki(JA-N1).
 H	AB118847.1 Hepatitis delta virus DNA, complete genome, strain:Tokyo(JA-T).	OR613669.1 Hepatitis delta virus isolate PHD10800375, complete genome.	+	97.6	1
 H	AB118846.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M37).	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	96.2	1
 H	AB118837.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M23).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	90.6	0
-H	AB118836.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M44).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	94.0	1
+H	AB118836.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M44).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	94.2	0
 H	AB118826.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M11).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	94.0	0
 H	AB118828.1 Hepatitis D virus DNA, complete genome, strain:Miyako(JA-M13).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	97.1	0
 C	PZ211826.1 Hepatitis delta virus isolate Participant225_BL_HDV-FG, complete genome.	.	.
@@ -499,18 +499,18 @@ H	OR613721.1 Hepatitis delta virus isolate dFr6048, complete genome.	OR613717.1 
 H	OR613716.1 Hepatitis delta virus isolate dFr5506, complete genome.	OR613717.1 Hepatitis delta virus isolate dFr1294d, complete genome.	+	90.5	0
 C	OR613594.1 Hepatitis delta virus isolate dFr725c, complete genome.	.	.
 C	OR613572.1 Hepatitis delta virus isolate dFr882b, complete genome.	.	.
-H	OR613567.1 Hepatitis delta virus isolate dFr891e, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	92.1	1316
+H	OR613567.1 Hepatitis delta virus isolate dFr891e, complete genome.	MG711774.1 Hepatitis delta virus isolate S993, complete genome.	+	93.0	1316
 C	OR613497.1 Hepatitis delta virus isolate dFr6022, complete genome.	.	.
 H	OR613495.1 Hepatitis delta virus isolate dFr3496, complete genome.	OR613493.1 Hepatitis delta virus isolate dFr407e, complete genome.	+	91.6	0
 C	OK349701.1 Hepatitis delta virus isolate dFr6493, complete genome.	.	.
 C	OK349684.1 Hepatitis delta virus isolate dFr7103, complete genome.	.	.
-H	MN984460.1 Hepatitis delta virus isolate HDV_Kyr33, complete genome.	MN984431.1 Hepatitis delta virus isolate HDV_Kyr669, complete genome.	+	90.6	0
+H	MN984460.1 Hepatitis delta virus isolate HDV_Kyr33, complete genome.	MN984431.1 Hepatitis delta virus isolate HDV_Kyr669, complete genome.	+	90.7	1676
 H	MN984453.1 Hepatitis delta virus isolate HDV_Kyr17, complete genome.	KJ744233.1 Hepatitis delta virus isolate D21, complete genome.	+	92.2	0
 H	MN984437.1 Hepatitis delta virus isolate HDV_Kyr1, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	92.0	0
 H	MN984428.1 Hepatitis delta virus isolate HDV_Kyr1290, complete genome.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	91.6	0
 H	MN984424.1 Hepatitis delta virus isolate HDV_Kyr1279, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	90.6	0
-H	MT583806.1 Hepatitis delta virus isolate HD1-2001167-cg, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	95.0	0
-H	MT583805.1 Hepatitis delta virus isolate HD1-2001149-cg, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	90.3	1676
+H	MT583806.1 Hepatitis delta virus isolate HD1-2001167-cg, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	91.5	0
+H	MT583805.1 Hepatitis delta virus isolate HD1-2001149-cg, complete genome.	HQ005369.1 Hepatitis delta virus isolate 4, complete genome.	+	91.5	226
 H	MT649289.1 Hepatitis delta virus isolate 17500394, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	95.0	0
 H	MT649280.1 Hepatitis delta virus isolate 17500153, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	91.3	0
 H	MT649277.1 Hepatitis delta virus isolate 17500141, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	93.2	0
@@ -542,14 +542,14 @@ C	KJ744228.1 Hepatitis delta virus isolate D10-B, complete genome.	.	.
 H	KJ744225.1 Hepatitis delta virus isolate D9-A, complete genome.	MN984445.1 Hepatitis delta virus isolate HDV_Kyr9, complete genome.	+	90.4	1
 H	KJ744217.1 Hepatitis delta virus isolate D2-C, complete genome.	KJ744216.1 Hepatitis delta virus isolate D2-B, complete genome.	+	99.1	0
 H	HM046802.1 Hepatitis delta virus isolate JN, complete genome.	KJ744233.1 Hepatitis delta virus isolate D21, complete genome.	+	92.6	0
-H	AB118845.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M36).	OR613669.1 Hepatitis delta virus isolate PHD10800375, complete genome.	+	93.9	0
+H	AB118845.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M36).	OR613669.1 Hepatitis delta virus isolate PHD10800375, complete genome.	+	93.7	0
 H	AB118844.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M34).	OR613669.1 Hepatitis delta virus isolate PHD10800375, complete genome.	+	96.4	1
 H	AB118843.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M33).	OR613669.1 Hepatitis delta virus isolate PHD10800375, complete genome.	+	96.4	1
 H	AB118841.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M31).	OR613669.1 Hepatitis delta virus isolate PHD10800375, complete genome.	+	95.1	1
 H	AB118827.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M12).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	93.7	0
 H	AB118818.1 Hepatitis delta virus genomic RNA, complete genome, strain:Miyako(JA-M2).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	94.0	0
 H	PZ211835.1 Hepatitis delta virus isolate Participant326_BL_HDV-FG, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	94.6	1675
-H	PZ211832.1 Hepatitis delta virus isolate Participant269_BL_HDV-FG, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	90.9	0
+H	PZ211832.1 Hepatitis delta virus isolate Participant269_BL_HDV-FG, complete genome.	KJ744255.1 Hepatitis delta virus isolate D66, complete genome.	+	91.6	0
 H	PZ211829.1 Hepatitis delta virus isolate Participant237_BL_HDV-FG, complete genome.	OR613511.1 Hepatitis delta virus isolate dFr75g, complete genome.	+	91.9	1
 H	PZ211821.1 Hepatitis delta virus isolate Participant189_BL_HDV-FG, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	94.5	1675
 H	PZ211813.1 Hepatitis delta virus isolate Participant128_BL_HDV-FG, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	92.3	0
@@ -558,10 +558,10 @@ H	PZ211811.1 Hepatitis delta virus isolate Participant124_BL_HDV-FG, complete ge
 H	PZ211804.1 Hepatitis delta virus isolate Participant073_BL_HDV-FG, complete genome.	PZ211797.1 Hepatitis delta virus isolate Participant056_BL_HDV-FG, complete genome.	+	94.5	1
 H	PZ211802.1 Hepatitis delta virus isolate Participant070_BL_HDV-FG, complete genome.	PZ211803.1 Hepatitis delta virus isolate Participant071_BL_HDV-FG, complete genome.	+	93.1	0
 H	OM169248.1 Hepatitis delta virus isolate HDV-XJ_A_83, complete genome.	OR613511.1 Hepatitis delta virus isolate dFr75g, complete genome.	+	92.2	0
-H	PQ673671.1 Hepatitis delta virus isolate HDV016_PG_T0, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	94.1	1675
+H	PQ673671.1 Hepatitis delta virus isolate HDV016_PG_T0, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	91.5	1675
 H	PQ673660.1 Hepatitis delta virus isolate HDV04_OI_T0, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	95.2	1675
-H	PQ673659.1 Hepatitis delta virus isolate HDV03_GA_T0, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	93.5	1675
-H	PP271986.1 Hepatitis delta virus isolate 3361, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	91.6	0
+H	PQ673659.1 Hepatitis delta virus isolate HDV03_GA_T0, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	93.1	1675
+H	PP271986.1 Hepatitis delta virus isolate 3361, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	91.4	0
 H	OR613666.1 Hepatitis delta virus isolate PHD10800085, complete genome.	OR613669.1 Hepatitis delta virus isolate PHD10800375, complete genome.	+	96.6	0
 H	OR613556.1 Hepatitis delta virus isolate dFr995, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	91.8	0
 H	OR613510.1 Hepatitis delta virus isolate dFr1467h, complete genome.	OR613511.1 Hepatitis delta virus isolate dFr75g, complete genome.	+	94.1	0
@@ -577,24 +577,24 @@ H	MZ671227.1 Hepatitis delta virus isolate Viet_HDV127, complete genome.	OR61353
 H	MN984429.1 Hepatitis delta virus isolate HDV_Kyr1296, complete genome.	MN984462.1 Hepatitis delta virus isolate HDV_Kyr35, complete genome.	+	95.5	0
 H	MN984423.1 Hepatitis delta virus isolate HDV_Kyr605, complete genome.	MN984461.1 Hepatitis delta virus isolate HDV_Kyr34, complete genome.	+	90.7	1675
 H	MN984407.1 Hepatitis delta virus isolate HDV_Kyr1376, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	91.8	1
-H	MT583798.1 Hepatitis delta virus isolate HD1-2000570-cg, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	93.9	1675
+H	MT583798.1 Hepatitis delta virus isolate HD1-2000570-cg, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	90.6	1675
 H	MT649274.1 Hepatitis delta virus isolate 17500115, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	93.3	0
 H	MT649272.1 Hepatitis delta virus isolate 17500104, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	93.4	0
 H	MT649271.1 Hepatitis delta virus isolate 17500103, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	92.1	0
 H	MT649264.1 Hepatitis delta virus isolate 17500032, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	93.6	0
 H	MK890230.1 Hepatitis delta virus isolate QD-16, complete genome.	MN984445.1 Hepatitis delta virus isolate HDV_Kyr9, complete genome.	+	94.2	0
-H	MH457153.1 Hepatitis delta virus isolate I07, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	94.1	1675
+H	MH457153.1 Hepatitis delta virus isolate I07, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	91.0	1675
 H	MH457152.1 Hepatitis delta virus isolate I02, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	95.2	1675
 H	MG711802.1 Hepatitis delta virus isolate U23181, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	94.8	1281
 H	MG711761.1 Hepatitis delta virus isolate S5154, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	95.4	1659
-H	MG711746.1 Hepatitis delta virus isolate S1086, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	93.2	1642
+H	MG711746.1 Hepatitis delta virus isolate S1086, complete genome.	MG711681.1 Hepatitis delta virus isolate D5604, complete genome.	+	91.7	0
 H	MG711692.1 Hepatitis delta virus isolate D9492, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	93.0	1642
 H	MG711663.1 Hepatitis delta virus isolate A176, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	92.1	1281
-H	MG926380.1 Hepatitis delta virus isolate 2000138_243520, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	91.1	0
+H	MG926380.1 Hepatitis delta virus isolate 2000138_243520, complete genome.	PZ211797.1 Hepatitis delta virus isolate Participant056_BL_HDV-FG, complete genome.	+	91.7	1
 H	MG926379.1 UNVERIFIED: Hepatitis delta virus isolate 2000074_243110, complete genome.	KJ744216.1 Hepatitis delta virus isolate D2-B, complete genome.	+	90.8	1
 H	KJ744227.1 Hepatitis delta virus isolate D10-A, complete genome.	KJ744228.1 Hepatitis delta virus isolate D10-B, complete genome.	+	97.6	0
 H	KJ744224.1 Hepatitis delta virus isolate D8, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	91.0	1
-H	HF679404.1 Hepatitis D Virus genotype 3, clone 010-OBCCl2, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	92.9	0
+H	HF679404.1 Hepatitis D Virus genotype 3, clone 010-OBCCl2, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	93.0	0
 H	AY633627.1 Hepatitis delta virus isolate IR-1, complete genome.	MN984436.1 Hepatitis delta virus isolate HDV_Kyr1281, complete genome.	+	91.2	0
 C	EF514905.2 Hepatitis delta virus isolate OA, complete genome.	.	.
 H	EF514907.1 Hepatitis delta virus isolate ZA, complete genome.	EF514905.2 Hepatitis delta virus isolate OA, complete genome.	+	97.1	0
@@ -603,39 +603,39 @@ H	EF514904.1 Hepatitis delta virus isolate NK, complete genome.	EF514905.2 Hepat
 H	EF514903.1 Hepatitis delta virus isolate CB, complete genome.	EF514905.2 Hepatitis delta virus isolate OA, complete genome.	+	95.9	0
 H	X85253.1 Hepatitis D virus complete genome containing delta antigen ORF.	MN984456.1 Hepatitis delta virus isolate HDV_Kyr24, complete genome.	+	91.5	1
 H	PZ211833.1 Hepatitis delta virus isolate Participant304_BL_HDV-FG, complete genome.	PZ211797.1 Hepatitis delta virus isolate Participant056_BL_HDV-FG, complete genome.	+	94.1	0
-H	PZ211830.1 Hepatitis delta virus isolate Participant249_BL_HDV-FG, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	93.9	1674
+H	PZ211830.1 Hepatitis delta virus isolate Participant249_BL_HDV-FG, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	91.3	1674
 H	PZ211820.1 Hepatitis delta virus isolate Participant159_BL_HDV-FG, complete genome.	PZ211807.1 Hepatitis delta virus isolate Participant094_BL_HDV-FG, complete genome.	+	92.3	0
 C	PZ211815.1 Hepatitis delta virus isolate Participant141_BL_HDV-FG, complete genome.	.	.
-H	PZ211810.1 Hepatitis delta virus isolate Participant106_BL_HDV-FG, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	94.3	1674
+H	PZ211810.1 Hepatitis delta virus isolate Participant106_BL_HDV-FG, complete genome.	OR613532.1 Hepatitis delta virus isolate dFr647h, complete genome.	+	90.4	0
 H	PZ211800.1 Hepatitis delta virus isolate Participant061_BL_HDV-FG, complete genome.	PZ211807.1 Hepatitis delta virus isolate Participant094_BL_HDV-FG, complete genome.	+	90.9	0
 H	PZ211794.1 Hepatitis delta virus isolate Participant035_BL_HDV-FG, complete genome.	PZ211815.1 Hepatitis delta virus isolate Participant141_BL_HDV-FG, complete genome.	+	96.0	0
 C	PZ211790.1 Hepatitis delta virus isolate Participant014_BL_HDV-FG, complete genome.	.	.
 H	OM169231.1 Hepatitis delta virus isolate HDV-CDC_243, complete genome.	PZ211824.1 Hepatitis delta virus isolate Participant203_BL_HDV-FG, complete genome.	+	90.3	0
 C	OM169228.1 Hepatitis delta virus isolate HDV-CDC_40, complete genome.	.	.
 H	PQ673676.1 Hepatitis delta virus isolate OHDV05_MAA_T0, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	95.6	1674
-H	PP271993.1 Hepatitis delta virus isolate 2648, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	93.0	0
+H	PP271993.1 Hepatitis delta virus isolate 2648, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	92.8	0
 H	PP271991.1 Hepatitis delta virus isolate 3306, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	93.3	0
-H	PP271988.1 Hepatitis delta virus isolate 3399, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	93.4	0
+H	PP271988.1 Hepatitis delta virus isolate 3399, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	93.2	0
 H	OR613592.1 Hepatitis delta virus isolate dFr903f, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	92.6	1280
 H	OR613569.1 Hepatitis delta virus isolate dFr6194, complete genome.	OR613572.1 Hepatitis delta virus isolate dFr882b, complete genome.	+	90.5	0
-H	OR613548.1 Hepatitis delta virus isolate dFr1027i, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	91.0	1674
+H	OR613548.1 Hepatitis delta virus isolate dFr1027i, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	91.5	1674
 H	OR613547.1 Hepatitis delta virus isolate dFr7089, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	94.2	1674
 H	OR613546.1 Hepatitis delta virus isolate dFr125e, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	92.8	1674
 H	OR613539.1 Hepatitis delta virus isolate dFr1025j, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.6	0
-H	OR613500.1 Hepatitis delta virus isolate KC, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	93.3	0
+H	OR613500.1 Hepatitis delta virus isolate KC, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	93.4	1674
 C	OR613498.1 Hepatitis delta virus isolate dFr271, complete genome.	.	.
-H	OR613496.1 Hepatitis delta virus isolate dFr3935, complete genome.	OR613497.1 Hepatitis delta virus isolate dFr6022, complete genome.	+	91.0	1
+H	OR613496.1 Hepatitis delta virus isolate dFr3935, complete genome.	OR613497.1 Hepatitis delta virus isolate dFr6022, complete genome.	+	91.3	1
 H	OK349700.1 Hepatitis delta virus isolate dFr1011e, complete genome.	OK349701.1 Hepatitis delta virus isolate dFr6493, complete genome.	+	90.8	0
 C	OK349697.1 Hepatitis delta virus isolate dFr563, complete genome.	.	.
 H	MW556201.1 Hepatitis delta virus isolate Nsk-71402-1, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	94.8	1674
-H	MZ671228.1 Hepatitis delta virus isolate Viet_HDV89, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.7	0
+H	MZ671228.1 Hepatitis delta virus isolate Viet_HDV89, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.7	1
 H	MZ671226.1 Hepatitis delta virus isolate Viet_HDV107, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.4	1
-H	MZ671218.1 Hepatitis delta virus isolate Viet_HDV188, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	90.0	0
+H	MZ671218.1 Hepatitis delta virus isolate Viet_HDV188, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	91.2	0
 H	MZ671216.1 Hepatitis delta virus isolate Viet_HDV246, complete genome.	PZ211815.1 Hepatitis delta virus isolate Participant141_BL_HDV-FG, complete genome.	+	91.1	1
 C	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	.	.
 H	MZ671212.1 Hepatitis delta virus isolate Viet_HDV44, complete genome.	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	+	94.0	0
 H	MZ671211.1 Hepatitis delta virus isolate Viet_HDV174, complete genome.	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	+	95.2	0
-H	MN984438.1 Hepatitis delta virus isolate HDV_Kyr2, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.0	1669
+H	MN984438.1 Hepatitis delta virus isolate HDV_Kyr2, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.6	1
 H	MN984434.1 Hepatitis delta virus isolate HDV_Kyr1026, complete genome.	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	+	93.5	0
 H	MN984433.1 Hepatitis delta virus isolate HDV_Kyr1014, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	90.7	1
 H	MT583804.1 Hepatitis delta virus isolate HD1-2001073-cg, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	95.4	1674
@@ -646,7 +646,7 @@ H	MT649284.1 Hepatitis delta virus isolate 17500175, complete genome.	MT649286.1
 H	MT649279.1 Hepatitis delta virus isolate 17500148, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	93.8	0
 H	MT649266.1 Hepatitis delta virus isolate 17500070, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	92.6	0
 H	MG711789.1 Hepatitis delta virus isolate SUE876A, complete genome.	OR613679.1 Hepatitis delta virus isolate dFr291063, complete genome.	+	93.0	392
-H	MG711769.1 Hepatitis delta virus isolate S5570, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	92.4	1642
+H	MG711769.1 Hepatitis delta virus isolate S5570, complete genome.	MG711681.1 Hepatitis delta virus isolate D5604, complete genome.	+	90.7	0
 H	MG711757.1 Hepatitis delta virus isolate S4268, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	94.2	1642
 H	MG711756.1 Hepatitis delta virus isolate S3925, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	94.2	0
 H	MG711720.1 Hepatitis delta virus isolate K4928, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	93.7	366
@@ -656,32 +656,32 @@ H	MG711665.1 Hepatitis delta virus isolate A763, complete genome.	MG711759.1 Hep
 C	KY463679.1 Hepatitis delta virus isolate ETH3790-1, complete genome.	.	.
 H	KM110796.1 Hepatitis delta virus isolate MBJ, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	94.4	0
 H	KJ744243.1 Hepatitis delta virus isolate D37-A, complete genome.	KJ744231.1 Hepatitis delta virus isolate D17, complete genome.	+	90.1	0
-H	KJ744226.1 Hepatitis delta virus isolate D9-B, complete genome.	KJ744231.1 Hepatitis delta virus isolate D17, complete genome.	+	90.1	0
+H	KJ744226.1 Hepatitis delta virus isolate D9-B, complete genome.	KJ744255.1 Hepatitis delta virus isolate D66, complete genome.	+	91.4	0
 H	KJ744218.1 Hepatitis delta virus isolate D5-A, complete genome.	KJ744228.1 Hepatitis delta virus isolate D10-B, complete genome.	+	92.9	0
 C	KF660598.1 Hepatitis delta virus isolate C03, complete genome.	.	.
-H	HF679405.1 Hepatitis D Virus genotype 3, clone 010-OBC Cl11, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	92.9	0
+H	HF679405.1 Hepatitis D Virus genotype 3, clone 010-OBC Cl11, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	93.0	0
 H	AY648957.1 Hepatitis delta virus isolate TW5132#24, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.1	1
-H	AY648956.1 Hepatitis delta virus isolate TW1435#47, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.5	1669
+H	AY648956.1 Hepatitis delta virus isolate TW1435#47, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.0	1
 H	AB118849.1 Hepatitis delta virus DNA, complete genome, strain:Nagasaki(JA-N2).	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.8	1
 H	AB118840.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M29).	AB118835.1 Hepatitis delta virus DNA, complete genome, strain:Miyako(JA-M20).	+	93.4	0
-H	PZ211818.1 Hepatitis delta virus isolate Participant153_BL_HDV-FG, complete genome.	MN984431.1 Hepatitis delta virus isolate HDV_Kyr669, complete genome.	+	94.7	0
-H	PZ211816.1 Hepatitis delta virus isolate Participant144_BL_HDV-FG, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	94.8	1673
+H	PZ211818.1 Hepatitis delta virus isolate Participant153_BL_HDV-FG, complete genome.	MN984431.1 Hepatitis delta virus isolate HDV_Kyr669, complete genome.	+	94.8	1673
+H	PZ211816.1 Hepatitis delta virus isolate Participant144_BL_HDV-FG, complete genome.	HQ005369.1 Hepatitis delta virus isolate 4, complete genome.	+	91.3	223
 H	PZ211814.1 Hepatitis delta virus isolate Participant131_BL_HDV-FG, complete genome.	PZ211795.1 Hepatitis delta virus isolate Participant037_BL_HDV-FG, complete genome.	+	92.6	0
 H	PZ211799.1 Hepatitis delta virus isolate Participant058_BL_HDV-FG, complete genome.	PZ211815.1 Hepatitis delta virus isolate Participant141_BL_HDV-FG, complete genome.	+	91.0	0
 H	PZ211792.1 Hepatitis delta virus isolate Participant024_BL_HDV-FG, complete genome.	PZ211826.1 Hepatitis delta virus isolate Participant225_BL_HDV-FG, complete genome.	+	92.2	0
 H	OM169232.1 Hepatitis delta virus isolate HDV-CDC_225, complete genome.	OR613511.1 Hepatitis delta virus isolate dFr75g, complete genome.	+	91.9	0
 H	OM169230.1 Hepatitis delta virus isolate HDV-CDC_222, complete genome.	OR613511.1 Hepatitis delta virus isolate dFr75g, complete genome.	+	92.1	0
 H	PQ673669.1 Hepatitis delta virus isolate HDV014_PN_T0, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	92.2	0
-H	PQ673665.1 Hepatitis delta virus isolate HDV010_KI_T0, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	92.9	1673
-H	PQ673658.1 Hepatitis delta virus isolate HDV02_TV_T0, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	94.5	1673
+H	PQ673665.1 Hepatitis delta virus isolate HDV010_KI_T0, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	92.1	0
+H	PQ673658.1 Hepatitis delta virus isolate HDV02_TV_T0, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	91.2	1673
 H	OR613715.1 Hepatitis delta virus isolate dFr255170, complete genome.	OK349701.1 Hepatitis delta virus isolate dFr6493, complete genome.	+	90.7	0
 H	OR613683.1 Hepatitis delta virus isolate dFr508210, complete genome.	OK349698.1 Hepatitis delta virus isolate dFr2158, complete genome.	+	91.6	0
 H	OR613579.1 Hepatitis delta virus isolate dFr619j, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	92.0	0
 H	OR613576.1 Hepatitis delta virus isolate dFr954h, complete genome.	OR613577.1 Hepatitis delta virus isolate dFr44, complete genome.	+	92.7	0
 H	OR613574.1 Hepatitis delta virus isolate dFr1303h, complete genome.	OR613568.1 Hepatitis delta virus isolate dFr676e, complete genome.	+	90.3	0
 H	OK349704.1 Hepatitis delta virus isolate dFr3895, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	93.3	1673
-H	MN984446.1 Hepatitis delta virus isolate HDV_Kyr10, complete genome.	MN984422.1 Hepatitis delta virus isolate HDV_Kyr683, complete genome.	+	90.9	1
-H	MN984444.1 Hepatitis delta virus isolate HDV_Kyr8, complete genome.	MN984431.1 Hepatitis delta virus isolate HDV_Kyr669, complete genome.	+	91.0	0
+H	MN984446.1 Hepatitis delta virus isolate HDV_Kyr10, complete genome.	KJ744255.1 Hepatitis delta virus isolate D66, complete genome.	+	91.1	0
+H	MN984444.1 Hepatitis delta virus isolate HDV_Kyr8, complete genome.	MN984431.1 Hepatitis delta virus isolate HDV_Kyr669, complete genome.	+	90.9	0
 H	MT649285.1 Hepatitis delta virus isolate 17500185, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	93.1	0
 H	MT649283.1 Hepatitis delta virus isolate 17500161, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	92.2	0
 H	MT649282.1 Hepatitis delta virus isolate 17500160, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	91.6	0
@@ -697,10 +697,10 @@ H	AY648958.1 Hepatitis delta virus isolate TW1573#4, complete genome.	OR613534.1
 C	U81988.1 Hepatitis delta virus from Somalia genotype IC, complete genome.	.	.
 H	AF425644.1 Hepatitis D virus isolate TWD2577-66 genotype I, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.6	1
 C	AB037949.1 Hepatitis D virus genomic RNA, complete genome, isolate:VnzD8624.	.	.
-H	PZ211791.1 Hepatitis delta virus isolate Participant017_BL_HDV-FG, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	91.7	1672
-H	PQ673666.1 Hepatitis delta virus isolate HDV011_KO_T0, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	92.1	1672
+H	PZ211791.1 Hepatitis delta virus isolate Participant017_BL_HDV-FG, complete genome.	PZ211815.1 Hepatitis delta virus isolate Participant141_BL_HDV-FG, complete genome.	+	91.3	0
+H	PQ673666.1 Hepatitis delta virus isolate HDV011_KO_T0, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	91.6	0
 H	PP271990.1 Hepatitis delta virus isolate 3369, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	92.9	0
-H	PP271987.1 Hepatitis delta virus isolate 2644, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	92.4	0
+H	PP271987.1 Hepatitis delta virus isolate 2644, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	92.5	0
 H	OR613710.1 Hepatitis delta virus isolate dFr657f, complete genome.	OK349701.1 Hepatitis delta virus isolate dFr6493, complete genome.	+	96.2	0
 C	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	.	.
 H	OR613708.1 Hepatitis delta virus isolate dFr9286, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	95.7	0
@@ -708,7 +708,7 @@ H	OR613700.1 Hepatitis delta virus isolate dFr326165, complete genome.	OR613709.
 H	OR613695.1 Hepatitis delta virus isolate dFr642335, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.7	0
 H	OR613686.1 Hepatitis delta virus isolate dFr2333, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	90.1	0
 H	OR613593.1 Hepatitis delta virus isolate dFr1458f, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	94.3	1278
-H	OR613545.1 Hepatitis delta virus isolate dFr1967, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.3	0
+H	OR613545.1 Hepatitis delta virus isolate dFr1967, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.3	1
 H	OR613543.1 Hepatitis delta virus isolate R62543, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.3	0
 C	OR613503.1 Hepatitis delta virus isolate dFr4269, complete genome.	.	.
 H	OR613502.1 Hepatitis delta virus isolate KB, complete genome.	MT649286.1 Hepatitis delta virus isolate 17500188, complete genome.	+	94.0	1672
@@ -717,13 +717,13 @@ H	NC_076103.1 Hepatitis D virus genomic RNA, complete genome, isolate:VnzD8349.	
 H	MZ671225.1 Hepatitis delta virus isolate Viet_HDV55, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.5	1
 H	MZ671217.1 Hepatitis delta virus isolate Viet_HDV17, complete genome.	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	+	92.4	0
 H	MZ671215.1 Hepatitis delta virus isolate Viet_HDV270, complete genome.	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	+	90.6	0
-H	MZ671214.1 Hepatitis delta virus isolate Viet_HDV288, complete genome.	PZ211815.1 Hepatitis delta virus isolate Participant141_BL_HDV-FG, complete genome.	+	90.4	1
-H	MN984469.1 Hepatitis delta virus isolate HDV_Kyr42, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	96.1	1672
+H	MZ671214.1 Hepatitis delta virus isolate Viet_HDV288, complete genome.	PZ211815.1 Hepatitis delta virus isolate Participant141_BL_HDV-FG, complete genome.	+	90.5	1
+H	MN984469.1 Hepatitis delta virus isolate HDV_Kyr42, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	90.9	1
 C	MN984467.1 Hepatitis delta virus isolate HDV_Kyr40, complete genome.	.	.
 H	MN984458.1 Hepatitis delta virus isolate HDV_Kyr30, complete genome.	PZ211826.1 Hepatitis delta virus isolate Participant225_BL_HDV-FG, complete genome.	+	92.5	1
-C	MN984451.1 Hepatitis delta virus isolate HDV_Kyr15, complete genome.	.	.
-H	MN984439.1 Hepatitis delta virus isolate HDV_Kyr3, complete genome.	MN984451.1 Hepatitis delta virus isolate HDV_Kyr15, complete genome.	+	98.9	0
-H	MN984420.1 Hepatitis delta virus isolate HDV_Kyr731, complete genome.	MN984451.1 Hepatitis delta virus isolate HDV_Kyr15, complete genome.	+	98.6	0
+H	MN984451.1 Hepatitis delta virus isolate HDV_Kyr15, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	90.0	1
+H	MN984439.1 Hepatitis delta virus isolate HDV_Kyr3, complete genome.	PZ211815.1 Hepatitis delta virus isolate Participant141_BL_HDV-FG, complete genome.	+	90.3	1
+H	MN984420.1 Hepatitis delta virus isolate HDV_Kyr731, complete genome.	PZ211815.1 Hepatitis delta virus isolate Participant141_BL_HDV-FG, complete genome.	+	90.2	1
 H	MG711795.1 Hepatitis delta virus isolate SUS380, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	92.3	0
 H	MG711785.1 Hepatitis delta virus isolate SUE584D, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	90.2	1630
 H	MG711765.1 Hepatitis delta virus isolate S5413, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.4	391
@@ -732,12 +732,12 @@ H	MG711738.1 Hepatitis delta virus isolate K911, complete genome.	MG711759.1 Hep
 H	MG711699.1 Hepatitis delta virus isolate J2112, complete genome.	OR613678.1 Hepatitis delta virus isolate dFr337180, complete genome.	+	91.6	354
 H	MG711696.1 Hepatitis delta virus isolate J1030, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	94.8	1278
 H	MG711680.1 Hepatitis delta virus isolate D4068, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	90.9	359
-H	MG926377.1 Hepatitis delta virus isolate 2000027_241471, complete genome.	MN984451.1 Hepatitis delta virus isolate HDV_Kyr15, complete genome.	+	98.2	0
+H	MG926377.1 Hepatitis delta virus isolate 2000027_241471, complete genome.	PZ211815.1 Hepatitis delta virus isolate Participant141_BL_HDV-FG, complete genome.	+	90.6	1
 H	KF660600.1 Hepatitis delta virus isolate C15, complete genome.	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	+	92.4	0
 H	HQ005372.1 Hepatitis delta virus isolate 3, complete genome.	PZ211824.1 Hepatitis delta virus isolate Participant203_BL_HDV-FG, complete genome.	+	91.6	1445
 H	KC590319.1 Hepatitis delta virus isolate Brazil-1, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	93.3	0
 H	HF679406.1 Hepatitis D Virus genotype 3, clone BR2-ENB, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	94.2	0
-H	PQ673679.1 Hepatitis delta virus isolate OHDV08_SY_T0, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	95.0	1671
+H	PQ673679.1 Hepatitis delta virus isolate OHDV08_SY_T0, complete genome.	PZ211831.1 Hepatitis delta virus isolate Participant253_BL_HDV-FG, complete genome.	+	90.6	1671
 H	PQ673661.1 Hepatitis delta virus isolate HDV05_GC_T0, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	94.9	1671
 H	OR613704.1 Hepatitis delta virus isolate dFr6046, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	94.2	0
 H	OR613702.1 Hepatitis delta virus isolate dFr701g, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.4	0
@@ -745,7 +745,7 @@ H	OR613699.1 Hepatitis delta virus isolate dFr176257, complete genome.	OR613709.
 H	OR613694.1 Hepatitis delta virus isolate dFr4131, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.4	0
 H	OR613692.1 Hepatitis delta virus isolate dFr6002, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.2	0
 H	OR613591.1 Hepatitis delta virus isolate dFr4090, complete genome.	OK349687.1 Hepatitis delta virus isolate dFr4350, complete genome.	+	94.6	1671
-H	OR613550.1 Hepatitis delta virus isolate dFr845f, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	94.4	1671
+H	OR613550.1 Hepatitis delta virus isolate dFr845f, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	91.5	1671
 H	OR613544.1 Hepatitis delta virus isolate dFr3743, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.0	0
 H	OR613540.1 Hepatitis delta virus isolate F11449, complete genome.	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	+	91.8	1671
 H	OK349699.1 Hepatitis delta virus isolate dFr7024, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.3	0
@@ -764,16 +764,16 @@ H	OR613703.1 Hepatitis delta virus isolate dFr5694, complete genome.	OR613709.1 
 H	OR613698.1 Hepatitis delta virus isolate dFr2415, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	92.7	0
 H	OR613697.1 Hepatitis delta virus isolate dFr2202b, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.6	0
 H	OR613688.1 Hepatitis delta virus isolate dFr353368, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	92.2	0
-H	OR613549.1 Hepatitis delta virus isolate dFr808f, complete genome.	MH791029.1 Hepatitis delta virus isolate 56, complete genome.	+	93.8	1670
+H	OR613549.1 Hepatitis delta virus isolate dFr808f, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	91.0	1670
 H	OR613541.1 Hepatitis delta virus isolate F45522, complete genome.	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	+	92.4	1670
 C	OR613516.1 Hepatitis delta virus isolate dFr4, complete genome.	.	.
 C	NC_076395.1 Rodent deltavirus isolate 1481, complete genome.	.	.
-H	MZ671221.1 Hepatitis delta virus isolate Viet_HDV225, complete genome.	MN984445.1 Hepatitis delta virus isolate HDV_Kyr9, complete genome.	+	92.2	0
+H	MZ671221.1 Hepatitis delta virus isolate Viet_HDV225, complete genome.	MN984445.1 Hepatitis delta virus isolate HDV_Kyr9, complete genome.	+	92.5	1
 H	MZ671220.1 Hepatitis delta virus isolate Viet_HDV203, complete genome.	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	+	90.3	0
-H	MZ671219.1 Hepatitis delta virus isolate Viet_HDV284, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.8	0
+H	MZ671219.1 Hepatitis delta virus isolate Viet_HDV284, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.8	1
 H	MK598011.2 Rodent deltavirus isolate 0946, complete genome.	NC_076395.1 Rodent deltavirus isolate 1481, complete genome.	+	96.4	0
 H	MK598010.2 Rodent deltavirus isolate 1056, complete genome.	NC_076395.1 Rodent deltavirus isolate 1481, complete genome.	+	98.2	0
-H	MN984426.1 Hepatitis delta virus isolate HDV_Kyr493, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.8	0
+H	MN984426.1 Hepatitis delta virus isolate HDV_Kyr493, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.8	1
 H	MG711783.1 Hepatitis delta virus isolate SUE446, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	91.1	356
 H	MG711773.1 Hepatitis delta virus isolate S6334, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.1	391
 H	MG711758.1 Hepatitis delta virus isolate S4656, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	91.2	394
@@ -782,8 +782,8 @@ H	MG711735.1 Hepatitis delta virus isolate K7795, complete genome.	OR613709.1 He
 H	MG711733.1 Hepatitis delta virus isolate K7228, complete genome.	MG711709.1 Hepatitis delta virus isolate K1370, complete genome.	+	92.8	0
 C	MG711724.1 Hepatitis delta virus isolate K6249, complete genome.	.	.
 H	MG711685.1 Hepatitis delta virus isolate D7946, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	94.5	390
-H	KF660602.1 Hepatitis delta virus isolate U18, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.3	0
-H	KF660601.1 Hepatitis delta virus isolate M18, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.0	0
+H	KF660602.1 Hepatitis delta virus isolate U18, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.3	1
+H	KF660601.1 Hepatitis delta virus isolate M18, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	91.0	1
 C	PZ211823.1 Hepatitis delta virus isolate Participant200_BL_HDV-FG, complete genome.	.	.
 H	OM169250.1 Hepatitis delta virus isolate HDV-CDC_41, complete genome.	MT583808.1 Hepatitis delta virus isolate HD1-2001190-cg, complete genome.	+	91.0	0
 H	PX056658.1 Hepatitis delta virus isolate pSNUBH-HDV02, complete genome.	PZ211790.1 Hepatitis delta virus isolate Participant014_BL_HDV-FG, complete genome.	+	90.5	0
@@ -793,14 +793,14 @@ H	OR613706.1 Hepatitis delta virus isolate dFr2778, complete genome.	OR613709.1 
 H	OR613705.1 Hepatitis delta virus isolate dFr189434, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	94.1	0
 H	OR613684.1 Hepatitis delta virus isolate dCm6012, complete genome.	MG711724.1 Hepatitis delta virus isolate K6249, complete genome.	+	90.9	1279
 H	OR613504.1 Hepatitis delta virus isolate dFr2828, complete genome.	PZ211824.1 Hepatitis delta virus isolate Participant203_BL_HDV-FG, complete genome.	+	91.0	0
-H	MN984440.1 Hepatitis delta virus isolate HDV_Kyr4, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	92.0	1669
-H	MH457146.1 Hepatitis delta virus isolate E24-20723, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	92.0	1669
+H	MN984440.1 Hepatitis delta virus isolate HDV_Kyr4, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	92.1	0
+H	MH457146.1 Hepatitis delta virus isolate E24-20723, complete genome.	OR428250.1 Hepatitis delta virus isolate OL_PT_GT1, complete genome.	+	92.1	0
 H	MG711781.1 Hepatitis delta virus isolate SUE238, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	91.9	356
 H	MG711768.1 Hepatitis delta virus isolate S5538, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	92.5	391
 C	MG711754.1 Hepatitis delta virus isolate S3848, complete genome.	.	.
 H	MG711729.1 Hepatitis delta virus isolate K6786, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	92.8	391
 H	MG711711.1 Hepatitis delta virus isolate K1827, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.6	374
-H	MG711687.1 Hepatitis delta virus isolate D8574, complete genome.	MG711709.1 Hepatitis delta virus isolate K1370, complete genome.	+	93.2	0
+H	MG711687.1 Hepatitis delta virus isolate D8574, complete genome.	MG711709.1 Hepatitis delta virus isolate K1370, complete genome.	+	93.3	12
 H	MG711670.1 Hepatitis delta virus isolate D2195, complete genome.	MG711724.1 Hepatitis delta virus isolate K6249, complete genome.	+	92.0	1280
 C	OM169229.1 Hepatitis delta virus isolate HDV-CDC_42, complete genome.	.	.
 H	OR613701.1 Hepatitis delta virus isolate dFr1393c, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.6	0
@@ -834,24 +834,24 @@ H	MG711723.1 Hepatitis delta virus isolate K6236, complete genome.	OR613709.1 He
 H	KM110802.1 Hepatitis delta virus isolate MUM, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.0	0
 H	PZ211837.1 Hepatitis delta virus isolate Participant360_Unknown_HDV-FG, complete genome.	PZ211823.1 Hepatitis delta virus isolate Participant200_BL_HDV-FG, complete genome.	+	93.2	0
 H	OR613689.1 Hepatitis delta virus isolate dFr597560, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.4	0
-H	MG711673.1 Hepatitis delta virus isolate D2248, complete genome.	MG711709.1 Hepatitis delta virus isolate K1370, complete genome.	+	92.8	1642
+H	MG711673.1 Hepatitis delta virus isolate D2248, complete genome.	MG711709.1 Hepatitis delta virus isolate K1370, complete genome.	+	92.8	1656
 H	KM110804.1 Hepatitis delta virus isolate PYG56, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.7	0
 C	MG711791.1 Hepatitis delta virus isolate SUK74, complete genome.	.	.
 C	PZ211793.1 Hepatitis delta virus isolate Participant034_BL_HDV-FG, complete genome.	.	.
 H	OR613693.1 Hepatitis delta virus isolate dFr931210, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	93.1	0
-H	OR613542.1 Hepatitis delta virus isolate RS18610, complete genome.	MZ671213.1 Hepatitis delta virus isolate Viet_HDV277, complete genome.	+	90.9	1662
+H	OR613542.1 Hepatitis delta virus isolate RS18610, complete genome.	OR613534.1 Hepatitis delta virus isolate dFr2316, complete genome.	+	90.1	0
 C	PX619211.1 Hepatitis delta virus isolate Yunnan-Bat-NJ49, complete genome.	.	.
 C	KY463678.1 Hepatitis delta virus isolate ETH2280-1, complete genome.	.	.
 H	KY861351.1 Hepatitis delta virus isolate 515-74, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	93.7	946
 C	OR613558.1 Hepatitis delta virus isolate DRC13168, complete genome.	.	.
 C	MG711713.1 Hepatitis delta virus isolate K2126, complete genome.	.	.
-H	MG711778.1 Hepatitis delta virus isolate SUE1048A2, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	91.1	1637
+H	MG711778.1 Hepatitis delta virus isolate SUE1048A2, complete genome.	MG711681.1 Hepatitis delta virus isolate D5604, complete genome.	+	90.3	1644
 H	MG711721.1 Hepatitis delta virus isolate K5972, complete genome.	MG711681.1 Hepatitis delta virus isolate D5604, complete genome.	+	92.5	2
-H	MG711722.1 Hepatitis delta virus isolate K6027, complete genome.	MG711681.1 Hepatitis delta virus isolate D5604, complete genome.	+	91.9	4
+H	MG711722.1 Hepatitis delta virus isolate K6027, complete genome.	MG711759.1 Hepatitis delta virus isolate S4910, complete genome.	+	91.3	1625
 H	MG711689.1 Hepatitis delta virus isolate D9180, complete genome.	OR613709.1 Hepatitis delta virus isolate dFr2650, complete genome.	+	90.9	391
-C	MG711714.1 Hepatitis delta virus isolate K2167, complete genome.	.	.
-H	MT583796.1 Hepatitis delta virus isolate HD1-2000372-pg, complete genome.	MN984431.1 Hepatitis delta virus isolate HDV_Kyr669, complete genome.	+	94.2	1604
-C	MT583794.1 Hepatitis delta virus isolate HD1-2000322-pg, complete genome.	.	.
+H	MG711714.1 Hepatitis delta virus isolate K2167, complete genome.	MG711754.1 Hepatitis delta virus isolate S3848, complete genome.	+	90.4	20
+H	MT583796.1 Hepatitis delta virus isolate HD1-2000372-pg, complete genome.	MN984431.1 Hepatitis delta virus isolate HDV_Kyr669, complete genome.	+	95.7	1640
+H	MT583794.1 Hepatitis delta virus isolate HD1-2000322-pg, complete genome.	PZ211825.1 Hepatitis delta virus isolate Participant212_BL_HDV-FG, complete genome.	+	91.7	1
 H	PP271989.1 Hepatitis delta virus isolate 2574, complete genome.	PP271992.1 Hepatitis delta virus isolate 3351, complete genome.	+	90.8	0
 H	KY861355.1 Hepatitis delta virus isolate 1134, complete genome.	MG711800.1 Hepatitis delta virus isolate U22731, complete genome.	+	92.2	373
 H	AY261458.1 Hepatitis D virus isolate TW2479-53, complete genome.	OM169242.1 Hepatitis delta virus isolate HDV-LS_IB_45, complete genome.	+	91.6	0

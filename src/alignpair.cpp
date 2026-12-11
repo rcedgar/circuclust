@@ -19,7 +19,8 @@ Bioinformatics 1999
 https://doi.org/10.1093/bioinformatics/15.11.930
 ***/
 
-float ViterbiFastMem(XDPMem &Mem, const string &A, const string &B, PathInfo &PI);
+float ViterbiFastMem(XDPMem &Mem, const string &A, const string &B,
+  const TermGaps &TG, PathInfo &PI);
 void AlignPairStrand(const string &LabelQ, const string &SeqQ,
   const string &LabelT, const string &SeqT, bool Plus, AlnData &AD);
 void RevCompSeq(const byte *Seq, unsigned L, byte *RCSeq);
@@ -167,11 +168,57 @@ static float FixPath(const string &Q, const string &T,
 	return FractId;
 	}
 
-// Fill AD from a Viterbi path of Q2 (Q doubled) against T.
-static void PathToAln(const string &LabelQ, const string &Q,
-  const string &LabelT, const string &T, const PathInfo &PI, AlnData &AD)
+static bool HasCut(const BandSeed &S)
 	{
-	PI.GetPathStr(AD.m_DoublePath);
+	return S.CutQ != UINT_MAX;
+	}
+
+static string RotateStr(const string &s, uint Pos)
+	{
+	return s.substr(Pos) + s.substr(0, Pos);
+	}
+
+// Convert a path of Q and T rotated to start at CutQ and CutT to the
+// equivalent path of Q2 (Q doubled) against T.
+static void CutPathToDoublePath(const string &CutPath, uint QL, uint TL,
+  uint CutQ, uint CutT, string &DoublePath)
+	{
+// Find the column with the first letter of T.
+	const uint FirstT = (TL - CutT)%TL;
+	uint Col = 0;
+	uint QPos = 0;
+	uint TPos = 0;
+	for (;; ++Col)
+		{
+		asserta(Col < SIZE(CutPath));
+		const char c = CutPath[Col];
+		if (c != 'D' && TPos == FirstT)
+			break;
+		if (c != 'I')
+			++QPos;
+		if (c != 'D')
+			++TPos;
+		}
+	const uint Start = (CutQ + QPos)%QL;
+	DoublePath = string(Start, 'D') + RotateStr(CutPath, Col) +
+	  string(QL - Start, 'D');
+	}
+
+// Fill AD from a Viterbi path, of Q and T rotated to start at S.CutQ and
+// S.CutT if there is a cut, otherwise of Q2 (Q doubled) against T.
+static void PathToAln(const string &LabelQ, const string &Q,
+  const string &LabelT, const string &T, const BandSeed &S,
+  const PathInfo &PI, AlnData &AD)
+	{
+	if (HasCut(S))
+		{
+		string CutPath;
+		PI.GetPathStr(CutPath);
+		CutPathToDoublePath(CutPath, SIZE(Q), SIZE(T), S.CutQ, S.CutT,
+		  AD.m_DoublePath);
+		}
+	else
+		PI.GetPathStr(AD.m_DoublePath);
 
 	uint StartPosQ = UINT_MAX;
 	string QRow;
@@ -189,17 +236,35 @@ static void PathToAln(const string &LabelQ, const string &Q,
 	AD.m_TRow = TRow;
 	}
 
-static void FullDP(const string &Q2, const string &T, PathInfo &PI)
+// A is Q2 or the rotated query, and B the target, rotated if there is a cut.
+static void FullDP(const string &A, const string &B, const BandSeed &S,
+  PathInfo &PI)
 	{
-// One buffer per thread, reused. The traceback matrix is (2*QL)*TL bytes,
-// ~45MB for 5kb genomes, and allocating it per alignment was costly.
+// One buffer per thread, reused. The traceback matrix is (2*QL)*TL bytes for
+// Q2, ~45MB for 5kb genomes, and allocating it per alignment was costly.
 	static thread_local XDPMem Mem;
-	ViterbiFastMem(Mem, Q2, T, PI);
+	ViterbiFastMem(Mem, A, B, HasCut(S) ? TERM_GAPS_CUT : TERM_GAPS_DOUBLED, PI);
 
 // Release big buffers (long sequences are rare and come first in a
 // length-sorted input), so threads do not each keep hundreds of MB.
-	if (double(SIZE(Q2))*double(SIZE(T)) > 32e6)
+	if (double(SIZE(A))*double(SIZE(B)) > 32e6)
 		Mem.Clear();
+	}
+
+// Sequences to align: both rotated to start at the cut, or Q2 and T.
+static void GetDPSeqs(const string &Q, const string &T, const BandSeed &S,
+  string &A, string &B)
+	{
+	if (HasCut(S))
+		{
+		A = RotateStr(Q, S.CutQ);
+		B = RotateStr(T, S.CutT);
+		}
+	else
+		{
+		A = Q + Q;
+		B = T;
+		}
 	}
 
 void AlignPairPlusOnly(const string &LabelQ, const string &Q,
@@ -207,13 +272,23 @@ void AlignPairPlusOnly(const string &LabelQ, const string &Q,
 	{
 	AD.Clear();
 
-// Q2 is tandem duplication of Q
-	string Q2 = Q + Q;
+	BandSeed S;
+	SeedBand(Q, T, 0, S);
+	string A, B;
+	GetDPSeqs(Q, T, S, A, B);
 
 	PathInfo *PI = ObjMgr::GetPathInfo();
-	FullDP(Q2, T, *PI);
-	PathToAln(LabelQ, Q, LabelT, T, *PI, AD);
+	FullDP(A, B, S, *PI);
+	PathToAln(LabelQ, Q, LabelT, T, S, *PI, AD);
 	ObjMgr::Down(PI);
+	}
+
+static bool BandDP(const string &A, const string &B, int Lo, int Hi, uint QL,
+  const BandSeed &S, PathInfo &PI, bool &Touched)
+	{
+	if (HasCut(S))
+		return ViterbiBandCut(A, B, Lo, Hi, S, PI, Touched);
+	return ViterbiBandMem(A, B, Lo, Hi, QL, PI, Touched);
 	}
 
 static uint64 g_BandedCount;
@@ -269,7 +344,7 @@ void GetBandStats(uint64 &Banded, uint64 &Full, uint64 &SeedRejected,
 	}
 
 /***
-For -cluster and -align with -id: align Q (reverse-complemented if !Plus) to T. Returns
+For -cluster and -search with -id: align Q (reverse-complemented if !Plus) to T. Returns
 AD.m_FractId >= MinFractId. With -fulldp, always uses full DP.
 
 The k-mer seed (bandalign.cpp) may show the pair cannot reach MinFractId;
@@ -332,17 +407,18 @@ bool AlignPairStrandId(const string &LabelQ, const string &SeqQ,
 		}
 	}
 
-	string Q2 = Q + Q;
+	string A, B;
+	GetDPSeqs(Q, SeqT, S, A, B);
 	PathInfo *PI = ObjMgr::GetPathInfo();
 	bool Done = false;
 	if (SR == SEED_OK)
 		{
 		bool Touched = false;
-		bool Ok = ViterbiBandMem(Q2, SeqT, S.Lo, S.Hi, QL, *PI, Touched);
+		bool Ok = BandDP(A, B, S.Lo, S.Hi, QL, S, *PI, Touched);
 		bool NarrowDecides = false;
 		if (Ok && !Touched)
 			{
-			PathToAln(LabelQ, Q, LabelT, SeqT, *PI, AD);
+			PathToAln(LabelQ, Q, LabelT, SeqT, S, *PI, AD);
 			if (AD.m_FractId >= MinFractId)
 				Done = true;
 			else
@@ -359,10 +435,10 @@ bool AlignPairStrandId(const string &LabelQ, const string &SeqQ,
 			}
 		else if (!Done && Wider)
 			{
-			Ok = ViterbiBandMem(Q2, SeqT, S.WideLo, S.WideHi, QL, *PI, Touched);
+			Ok = BandDP(A, B, S.WideLo, S.WideHi, QL, S, *PI, Touched);
 			if (Ok && !Touched)
 				{
-				PathToAln(LabelQ, Q, LabelT, SeqT, *PI, AD);
+				PathToAln(LabelQ, Q, LabelT, SeqT, S, *PI, AD);
 				Done = true;
 				}
 			}
@@ -377,8 +453,8 @@ bool AlignPairStrandId(const string &LabelQ, const string &SeqQ,
 		}
 	else
 		{
-		FullDP(Q2, SeqT, *PI);
-		PathToAln(LabelQ, Q, LabelT, SeqT, *PI, AD);
+		FullDP(A, B, S, *PI);
+		PathToAln(LabelQ, Q, LabelT, SeqT, S, *PI, AD);
 #pragma omp atomic
 		++g_FullCount;
 		}

@@ -8,7 +8,15 @@
 
 /***
 Seeded, banded version of ViterbiFastMem(Q2, T) for circular alignment, where
-Q2 is the query doubled. Used by -cluster.
+Q2 is the query doubled, or of the two circles cut at a shared exact match.
+
+0. Cut. Aligning Q2 to T treats T as linear, so a difference at the point
+   where T happens to be cut is not aligned well. If there is an HSP which is
+   too strong to be a chance match, both circles are instead cut in the middle
+   of its longest exact match, where no alignment would put a gap, and aligned
+   globally. The result does not depend on where the input sequences were
+   cut, and the matrix is half the size. Q2 is used only if there is no
+   such HSP.
 
 1. Word-count bound (GetMinSharedWords). Any target whose alignment can
    reach MinFractId must share at least this many words with the query.
@@ -36,8 +44,6 @@ extern float **g_SubstMx;
 extern unsigned opt_w;
 unsigned GetWord(const byte *Seq);
 
-static const float TERM_GAP_OPEN = -2.0;
-static const float TERM_GAP_EXT = -0.5;
 static const float GAP_OPEN = -10.0;
 static const float GAP_EXT = -1.0;
 
@@ -110,6 +116,7 @@ struct SeedMem
 	vector<uint> Runs;		// diagonal -> number of runs >= RUN_WORDS
 	vector<int> LastT;		// diagonal -> last target pos voting
 	vector<uint> RunLen;	// diagonal -> current run length
+	vector<uint> HspScore;	// diagonal -> best HSP score
 	vector<int> HspEnd;		// diagonal -> last target pos of an HSP found on it
 	vector<uint> TouchedWords;
 	};
@@ -119,11 +126,20 @@ static const int HSP_MATCH = 1;
 static const int HSP_MISMATCH = -1;
 static const int HSP_XDROP = 16;
 
+// Min HSP score for a cut. The best chance HSP of two unrelated 2kb sequences
+// scores about 15, and one in 1e8 such pairs has 30.
+static const int MIN_CUT_HSP = 30;
+
+// Min HSP score for a diagonal to be included in the narrow band, however far
+// from the strongest. Expect < 0.01 chance HSPs with this score in unrelated
+// 8kb sequences.
+static const uint MIN_BAND_HSP = 20;
+
 // Extend the exact run T[Lo..Hi] on diagonal d (query pos = (t + d) % QL)
-// in both directions; returns the HSP score and sets End to its last
-// target position.
+// in both directions; returns the HSP score and sets Start and End to its
+// first and last target positions.
 static int ExtendHsp(const byte *Q, uint QL, const byte *T, uint TL, uint d,
-  int Lo, int Hi, int &End)
+  int Lo, int Hi, int &Start, int &End)
 	{
 	int Score = (Hi - Lo + 1)*HSP_MATCH;
 
@@ -145,16 +161,42 @@ static int ExtendHsp(const byte *Q, uint QL, const byte *T, uint TL, uint d,
 
 	Best = 0;
 	s = 0;
+	Start = Lo;
 	for (int i = Lo - 1; i >= 0; --i)
 		{
 		s += (toupper(T[i]) == toupper(Q[(i + d)%QL]) ? HSP_MATCH : HSP_MISMATCH);
 		if (s > Best)
+			{
 			Best = s;
+			Start = i;
+			}
 		else if (Best - s > HSP_XDROP)
 			break;
 		}
 	Score += Best;
 	return Score;
+	}
+
+// Target position in the middle of the longest exact match in an HSP.
+static uint GetHspCut(const byte *Q, uint QL, const byte *T, uint d,
+  int Start, int End)
+	{
+	int BestLen = 0;
+	int Cut = Start;
+	int Len = 0;
+	for (int i = Start; i <= End; ++i)
+		{
+		if (toupper(T[i]) == toupper(Q[(i + d)%QL]))
+			++Len;
+		else
+			Len = 0;
+		if (Len > BestLen)
+			{
+			BestLen = Len;
+			Cut = i - Len/2;
+			}
+		}
+	return (uint) Cut;
 	}
 
 static uint DictSize()
@@ -170,7 +212,7 @@ static uint DictSize()
 Returns SEED_REJECT if no diagonal window can hold MinWords votes (pair
 cannot reach MinFractId), SEED_NONE if there is no usable seed, else
 SEED_OK with diagonal extents [Lo, Hi] (run cluster around the strongest
-run diagonal) and [WideLo, WideHi] (all run diagonals in the best window).
+run diagonal, and significant HSPs) and [WideLo, WideHi] (all run diagonals in the best window).
 Lo is in [0, QL) and Hi >= Lo, Hi may exceed QL - 1 if the extent wraps;
 likewise for the wide extent.
 ***/
@@ -182,6 +224,8 @@ SeedResult SeedBand(const string &Q, const string &T, double MinFractId,
 	const uint QL = SIZE(Q);
 	const uint TL = SIZE(T);
 	S.MaxHspScore = 0;
+	S.CutQ = UINT_MAX;
+	S.CutT = UINT_MAX;
 	if (QL < k || TL < k)
 		return SEED_NONE;
 
@@ -194,8 +238,12 @@ SeedResult SeedBand(const string &Q, const string &T, double MinFractId,
 	M.LastT.assign(QL, -2);
 	M.RunLen.assign(QL, 0);
 	M.HspEnd.assign(QL, -1);
+	M.HspScore.assign(QL, 0);
 	M.TouchedWords.clear();
 	int MaxHsp = 0;
+	uint MaxHspDiag = 0;
+	int MaxHspStart = 0;
+	int MaxHspEnd = 0;
 
 // Circular query words: start positions 0..QL-1 in Q2.
 	string Q2 = Q + Q.substr(0, k - 1);
@@ -234,20 +282,37 @@ SeedResult SeedBand(const string &Q, const string &T, double MinFractId,
 				const int Lo = (int) tp - (int) RUN_WORDS + 1;
 				if (Lo > M.HspEnd[d])
 					{
+					int Start = 0;
 					int End = 0;
 					int Score = ExtendHsp((const byte *) Q.c_str(), QL, t, TL, d,
-					  Lo, (int) (tp + k - 1), End);
+					  Lo, (int) (tp + k - 1), Start, End);
 					M.HspEnd[d] = End;
+					if ((uint) Score > M.HspScore[d])
+						M.HspScore[d] = (uint) Score;
 					if (Score > MaxHsp)
+						{
 						MaxHsp = Score;
+						MaxHspDiag = d;
+						MaxHspStart = Start;
+						MaxHspEnd = End;
+						}
 					}
 				}
 			}
 		}
 	S.MaxHspScore = (uint) MaxHsp;
+	if (MaxHsp >= MIN_CUT_HSP)
+		{
+		S.CutT = GetHspCut((const byte *) Q.c_str(), QL, t, MaxHspDiag,
+		  MaxHspStart, MaxHspEnd);
+		S.CutQ = (S.CutT + MaxHspDiag)%QL;
+		}
 
 	for (uint i = 0; i < SIZE(M.TouchedWords); ++i)
 		M.Head[M.TouchedWords[i]] = -1;
+
+	if (MinFractId <= 0)
+		return SEED_NONE;
 
 // Best circular window of width Wd.
 	uint Wd = GetMaxDiagSpread(QL, TL, MinFractId);
@@ -269,7 +334,6 @@ SeedResult SeedBand(const string &Q, const string &T, double MinFractId,
 			}
 		}
 
-	if (MinFractId > 0)
 		{
 		double MinWords = GetMinMatchedWords(QL, TL, MinFractId) -
 		  CountInvalidWords(t, TL);
@@ -310,12 +374,30 @@ SeedResult SeedBand(const string &Q, const string &T, double MinFractId,
 				WideLast = x;
 			}
 
-	S.Lo = (int) BestStart + First;
-	S.Hi = (int) BestStart + Last;
-	if (S.Lo >= (int) QL)
+// The narrow band also covers significant HSPs on other diagonals, which are
+// segments of the alignment displaced by long or many gaps. Without them its
+// path could be accepted though a better one exists. Offsets from the
+// strongest diagonal are taken the shorter way round the circle.
+	int FirstOffset = First - Best;
+	int LastOffset = Last - Best;
+	for (int x = 0; x < (int) Wd; ++x)
+		if (M.HspScore[(BestStart + x) % QL] >= MIN_BAND_HSP)
+			{
+			int Offset = x - Best;
+			if (Offset > (int) QL/2)
+				Offset -= QL;
+			else if (Offset < -(int) QL/2)
+				Offset += QL;
+			FirstOffset = min(FirstOffset, Offset);
+			LastOffset = max(LastOffset, Offset);
+			}
+	const int BestDiag = (int) ((BestStart + Best) % QL);
+	S.Lo = BestDiag + FirstOffset;
+	S.Hi = BestDiag + LastOffset;
+	if (S.Lo < 0)
 		{
-		S.Lo -= QL;
-		S.Hi -= QL;
+		S.Lo += QL;
+		S.Hi += QL;
 		}
 	S.WideLo = (int) BestStart + WideFirst;
 	S.WideHi = (int) BestStart + WideLast;
@@ -367,8 +449,9 @@ static int FindIv(const vector<BandIv> &Ivs, int d)
 	return -1;
 	}
 
-bool ViterbiBandMem(const string &A, const string &B, int SeedLo, int SeedHi,
-  uint QL, PathInfo &PI, bool &Touched)
+// Band is diagonals SeedLo to SeedHi, plus a margin, repeated at +/-QL.
+static bool ViterbiBand(const string &A, const string &B, int SeedLo, int SeedHi,
+  uint QL, const TermGaps &TG, PathInfo &PI, bool &Touched)
 	{
 	static thread_local BandMem Mem;
 	const int LA = (int) SIZE(A);
@@ -437,8 +520,8 @@ bool ViterbiBandMem(const string &A, const string &B, int SeedLo, int SeedHi,
 	for (int j = 1; j <= LB; ++j)
 		{
 		float MPrev = (j == 1 ? 0.0f : MINUS_INFINITY);
-		float Ext = Mem.I0[j-1] + TERM_GAP_EXT;
-		float Open = MPrev + TERM_GAP_OPEN;
+		float Ext = Mem.I0[j-1] + TG.Ext;
+		float Open = MPrev + TG.Open;
 		if (Open >= Ext)
 			{
 			Mem.I0[j] = Open;
@@ -454,8 +537,8 @@ bool ViterbiBandMem(const string &A, const string &B, int SeedLo, int SeedHi,
 	// D column 0: from M[i-1][0] (0 at i=1, else -inf), ties to M.
 		{
 		float MPrev = (i == 1 ? 0.0f : MINUS_INFINITY);
-		float Ext = Mem.D0[i-1] + TERM_GAP_EXT;
-		float Open = MPrev + TERM_GAP_OPEN;
+		float Ext = Mem.D0[i-1] + TG.Ext;
+		float Open = MPrev + TG.Open;
 		if (Open >= Ext)
 			{
 			Mem.D0[i] = Open;
@@ -474,8 +557,8 @@ bool ViterbiBandMem(const string &A, const string &B, int SeedLo, int SeedHi,
 			if (n >= 0)
 				MPrev = PrevM[Ivs[n].Base + (i - 1 - LB) - Ivs[n].Lo];
 			}
-		float Ext = Mem.DL[i-1] + TERM_GAP_EXT;
-		float Open = MPrev + TERM_GAP_OPEN;
+		float Ext = Mem.DL[i-1] + TG.Ext;
+		float Open = MPrev + TG.Open;
 		if (Open >= Ext)
 			{
 			Mem.DL[i] = Open;
@@ -621,8 +704,8 @@ bool ViterbiBandMem(const string &A, const string &B, int SeedLo, int SeedHi,
 // Row LA: I chain from M[LA][j-1], strict > as ViterbiFastMem.
 	for (int j = 1; j <= LB; ++j)
 		{
-		float Ext = Mem.IL[j-1] + TERM_GAP_EXT;
-		float Open = Mem.LastRowM[j-1] + TERM_GAP_OPEN;
+		float Ext = Mem.IL[j-1] + TG.Ext;
+		float Open = Mem.LastRowM[j-1] + TG.Open;
 		if (j == 1)
 			{
 		// ViterbiFastMem leaves DPI[LA][1] at -inf.
@@ -738,4 +821,39 @@ bool ViterbiBandMem(const string &A, const string &B, int SeedLo, int SeedHi,
 		}
 	PI.Reverse();
 	return true;
+	}
+
+bool ViterbiBandMem(const string &Q2, const string &T, int Lo, int Hi,
+  uint QL, PathInfo &PI, bool &Touched)
+	{
+	return ViterbiBand(Q2, T, Lo, Hi, QL, TERM_GAPS_DOUBLED, PI, Touched);
+	}
+
+/***
+Diagonals are relative to the cut, which is on diagonal 0. Target letters from
+CutT to the end of T keep their diagonals. Those before CutT come after a
+whole turn of both circles, which adds QL - TL. The path starts on diagonal 0
+and ends on QL - TL.
+
+Seed diagonals are modulo QL, so a small negative diagonal may be at the far
+end of a wide range. The repeats at +/-QL cover it; otherwise they are only
+corners of the matrix.
+***/
+bool ViterbiBandCut(const string &QC, const string &TC, int Lo, int Hi,
+  const BandSeed &S, PathInfo &PI, bool &Touched)
+	{
+	const int QL = (int) SIZE(QC);
+	const int TL = (int) SIZE(TC);
+
+// Diagonals are modulo QL, choose the turn that is closest to the band.
+	int CutDiag = ((int) S.CutQ - (int) (S.CutT%QL) + QL)%QL;
+	if (CutDiag < Lo && Lo - CutDiag > CutDiag + QL - Hi)
+		CutDiag += QL;
+	else if (CutDiag > Hi && CutDiag - Hi > Lo - (CutDiag - QL))
+		CutDiag -= QL;
+
+	const int Turn = QL - TL;
+	const int CutLo = min(Lo - CutDiag, 0) + min(Turn, 0);
+	const int CutHi = max(Hi - CutDiag, 0) + max(Turn, 0);
+	return ViterbiBand(QC, TC, CutLo, CutHi, QL, TERM_GAPS_CUT, PI, Touched);
 	}

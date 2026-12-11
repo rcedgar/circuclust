@@ -40,6 +40,8 @@ Options for both methods:
 
 `-align` is a deprecated alias for `-search`. Its `-tsvout` keeps the original format: query label, target label, start, strand, percent identity, with no records for queries without hits.
 
+Both sequences are treated as circular: identity does not depend on where they were cut to make the linear sequences in the input. For this, both are cut in the middle of a long exact match before they are aligned. Only if there is no match which is too long to be due to chance, the query is doubled and aligned to the linear target instead.
+
 Cluster using UCLUST algorithm with circular global alignment.
   Input is sorted by decreasing length before clustering (ties keep input order),
   both plus and minus strands are checked,

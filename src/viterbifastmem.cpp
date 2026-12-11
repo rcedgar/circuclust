@@ -2,18 +2,20 @@
 #include "xdpmem.h"
 #include "tracebit.h"
 #include "pathinfo.h"
+#include "bandalign.h"
 
 //const float MATCH_SCORE = 1.0;
 //const float MISMATCH_SCORE = -2.0;
-const float TERM_GAP_OPEN = -2.0;
-const float TERM_GAP_EXT = -0.5;
 const float GAP_OPEN = -10.0;
 const float GAP_EXT = -1.0;
 
 extern float **g_SubstMx;
 
-float ViterbiFastMem(XDPMem &Mem, const string &A, const string &B, PathInfo &PI)
+float ViterbiFastMem(XDPMem &Mem, const string &A, const string &B,
+  const TermGaps &TG, PathInfo &PI)
 	{
+	const float TERM_GAP_OPEN = TG.Open;
+	const float TERM_GAP_EXT = TG.Ext;
 	const uint LA = SIZE(A);
 	const uint LB = SIZE(B);
 // Traceback is LA*LB bytes; Q2 x T for two 10kb sequences is 2e8.

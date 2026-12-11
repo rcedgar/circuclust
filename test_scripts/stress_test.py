@@ -28,10 +28,8 @@ import time
 
 import synth as sy
 
+# name: description, see check_known
 KNOWN = {
-    "target_cut":
-        "identity depends on where the circular target is cut: too low if "
-        "letters missing from the query are at the start or end of the target",
 }
 
 TESTS = []
@@ -334,27 +332,43 @@ def search_target_cut(c):
     rng = c.rng
     L = 1000
     s = sy.rand_seq(rng, L)
-    db, want, where = [], {}, {}
+    db, want = [], {}
     for x in (5, 20, 50, 100):
         t = sy.rand_seq(rng, x) + s
         for name, n in (("first", 0), ("split", x // 2), ("last", x), ("middle", x + 500)):
             l = "x%d_%s" % (x, name)
             db.append((l, sy.rotate(t, n)))
-            want[l], where[l] = 100.0 * L / (L + x), name
+            want[l] = 100.0 * L / (L + x)
     c.fasta("db.fa", db)
     c.fasta("q.fa", [("q0", s), ("q300", sy.rotate(s, 300)), ("qrc", sy.revcomp(s))])
     for opts in ("", "-id 0.8 -maxaccepts 0 -maxrejects 0"):
         for l, hits in c.search("q", "db", opts).items():
             c.check(len(hits) == len(db), "%s: %d of %d targets" % (l, len(hits), len(db)))
             for h in hits:
-                ok = abs(h.pctid - want[h.t]) < 0.4
-                msg = "%s: expected %.1f%%" % (h, want[h.t])
-                if where[h.t] == "middle" and h.pctid <= want[h.t]:
-                    c.check(ok, msg)
-                elif h.pctid > want[h.t]:
-                    c.check_known("target_head", ok, msg)
-                else:
-                    c.check_known("target_cut", ok, msg)
+                c.check(abs(h.pctid - want[h.t]) < 0.4,
+                        "%s: expected %.1f%%" % (h, want[h.t]))
+
+
+@test
+def search_cut_invariance(c):
+    """Cutting the query and the target at other points, or reversing both,
+    does not change identity, also with insertions and deletions of up to 60."""
+    rng = c.rng
+    for rep in range(12):
+        s = sy.rand_seq(rng, rng.randint(600, 1500))
+        m = sy.mutate_subs(rng, s, rng.randint(0, len(s) // 12))
+        m = sy.mutate_indels(rng, m, rng.randint(0, 4), 60)[0]
+        c.fasta("q.fa", [("q%d" % i, sy.shuffle_circle(rng, s)[0]) for i in range(4)] + [("q", s)])
+        # Include cuts next to and inside differences: every 1/30 of the length.
+        c.fasta("db.fa", [("t%d" % i, sy.rotate(m, i * len(m) // 30)) for i in range(30)]
+                + [("r%d" % i, sy.shuffle_circle(rng, m)[0]) for i in range(5)])
+        for opts in ("", "-id 0.5 -maxaccepts 0 -maxrejects 0"):
+            res = c.search("q", "db", opts)
+            pct = [h.pctid for hits in res.values() for h in hits]
+            c.check(len(pct) == 5 * 35, "%d hits of %d" % (len(pct), 5 * 35))
+            # Alignments with equal scores may differ in identity by a few columns.
+            c.check(max(pct) - min(pct) <= 100.0 * 8 / len(s), "identity %.1f to %.1f%% depending "
+                    "on the cut" % (min(pct), max(pct)))
 
 
 @test
@@ -927,6 +941,7 @@ def input_options(c):
     c.run("-rotate x.fa -output o.fa -plusonly -fulldp -rotate_longorf")
     c.run("-search x.fa -db x.fa -fulldp -noself -hsp_minscore 30 -tsvout o.tsv",
           unused=["hsp_minscore"])
+    c.run("-cluster x.fa -id 0.9 -overhangs o.txt -maxoverhangs 1000 -tsvout o.tsv")
     c.run("-cluster x.fa -id 0.9 -noself -tsvout o.tsv", unused=["noself"])
     c.run("-rotate x.fa -output o.fa -maxaccepts 4 -maxrejects 32",
           unused=["maxaccepts", "maxrejects"])
